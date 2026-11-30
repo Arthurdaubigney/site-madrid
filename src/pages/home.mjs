@@ -1,4 +1,4 @@
-import { P, FAQ } from "./shared.mjs";
+import { P, FAQ, PLACES } from "./shared.mjs";
 
 export default [{
   path: "/",
@@ -12,7 +12,7 @@ export default [{
     lead: "Somos anticuarios y vamos a su casa. Valoramos y compramos muebles, cuadros, plata, bronces, porcelana, joyas, monedas y pieles antiguas en Madrid, en la Comunidad y en toda España.",
     img: "salon-tesse",
     secondary: ["Qué compramos", P.compra],
-    facts: ["Tasación gratuita a domicilio", "Madrid y toda España", "Compra directa y discreta"],
+    facts: ["Tasación gratuita a domicilio", "Nos desplazamos a toda España", "Compra directa y discreta"],
     phone: true,
   },
   blocks: [
@@ -47,9 +47,9 @@ export default [{
       h2: "Cómo trabajamos <em>a domicilio</em>",
       intro: "Un proceso corto, sin compromiso y con una sola persona de contacto desde el primer mensaje.",
       items: [
-        { h3: "Nos escribe o nos llama", p: "Fotografías, medidas y lo que sepa de la pieza." },
-        { h3: "Primera valoración", p: "Estudiamos las imágenes y le respondemos sin coste." },
-        { h3: "Vamos a su casa", p: "Vemos la pieza en persona y la fotografiamos." },
+        { h3: "Nos escribe o nos llama", p: "Cuéntenos qué tiene y envíenos fotografías para saber si puede interesarnos." },
+        { h3: "Fijamos la visita", p: "Si la pieza es de interés, acordamos el día y la hora." },
+        { h3: "Vamos a su casa", p: "Examinamos la pieza en persona y la fotografiamos." },
         { h3: "Valoración u oferta", p: "Usted recibe el informe o la oferta y decide con calma." },
       ],
     },
@@ -70,15 +70,7 @@ export default [{
       intro: "Algunas de las piezas que valoramos, desde bronces del siglo XVI hasta retratos y porcelana del XVIII.",
       imgs: ["goya-maria-luisa", "bronce-mono", "sevres-elefante", "comoda-laca"],
     },
-    {
-      t: "links", alt: true, id: "zonas",
-      h2: "Dónde <em>trabajamos</em>",
-      intro: "Nos desplazamos a domicilio por toda la Comunidad de Madrid y por España.",
-      items: [
-        { label: "Madrid y Comunidad de Madrid", p: "Chamberí, Retiro, Chamartín, Pozuelo, La Moraleja, Las Rozas, Majadahonda y Boadilla.", href: P.comunidad },
-        { label: "Toda España", p: "Valoración por fotografías y desplazamiento para piezas y colecciones.", href: P.espana },
-      ],
-    },
+    { ...PLACES, alt: true },
   ],
   faq: [FAQ.gratis, FAQ.domicilio, FAQ.fotos, FAQ.vender, FAQ.espana],
   faqMore: ["Ver todas las preguntas", P.faq],

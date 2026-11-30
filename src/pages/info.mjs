@@ -80,7 +80,7 @@ export default [
   hero: {
     eyebrow: "Contacto",
     h1: "Contacte con nosotros y solicite su <em>tasación gratuita</em>",
-    lead: "Cuéntenos qué pieza desea valorar. Respondemos con una valoración orientativa y, si procede, vamos a su domicilio en Madrid o en toda España.",
+    lead: "Cuéntenos qué pieza desea valorar y envíenos unas fotografías: nos ayudan a saber si puede interesarnos. Si es así, vamos a su domicilio en Madrid o en cualquier punto de España.",
     img: "reloj-brockbank", ratio: "portrait",
   },
   blocks: [
@@ -88,8 +88,8 @@ export default [
       t: "facts", h2: "Cómo contactar",
       items: [
         { h3: "Por teléfono", p: `Llame al <a href="${phoneHref(PHONES[0])}">${phoneText(PHONES[0])}</a> o al <a href="${phoneHref(PHONES[1])}">${phoneText(PHONES[1])}</a> y le atendemos.` },
-        { h3: "Con fotografías", p: "Use el formulario y adjunte imágenes de la pieza, sus medidas y lo que sepa de su origen." },
-        { h3: "A domicilio", p: "Vamos a su casa en Madrid y en toda España cuando la pieza o la colección lo justifican." },
+        { h3: "Con fotografías", p: "Use el formulario y adjunte fotografías de la pieza, sus medidas y lo que sepa de su origen. Nos sirven para saber si nos interesa y organizar la visita." },
+        { h3: "A domicilio", p: "Nos desplazamos a su casa en Madrid y en toda España." },
       ],
     },
   ],

@@ -401,3 +401,14 @@ a.card:hover{border-color:var(--gold)}
 .legal-data a{overflow-wrap:anywhere}
 .hero__phone{margin:var(--s5) 0 0;font-size:17px;color:var(--muted)}
 .hero__phone a{color:var(--ink);font-weight:600;font-size:18px}
+
+/* Madrid y toda España: ciudades por las que nos desplazamos */
+.places .grid{align-items:center;row-gap:var(--s7)}
+.places__text{grid-column:1/7}
+.places__text h2{margin-bottom:var(--s4);max-width:16ch}
+.chips{grid-column:7/13;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{border:1px solid rgba(168,120,42,.5);border-radius:999px;padding:9px 18px;font-size:16px;background:var(--bg);transition:border-color var(--d-fast) var(--ease),background var(--d-fast) var(--ease)}
+.chips li:hover{border-color:var(--accent)}
+.chips .chip--more{border-style:dashed;background:transparent;color:var(--muted)}
+.chips li:first-child{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+@media (max-width:1023px){.places__text,.chips{grid-column:1/-1}}

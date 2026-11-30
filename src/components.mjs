@@ -98,7 +98,7 @@ export function footer() {
 export function tallyForm({ title = "Solicite su <em>tasación gratuita</em>", lead } = {}) {
   const intro =
     lead ||
-    "Cuéntenos qué pieza desea valorar y adjunte unas fotografías. Le respondemos con una valoración orientativa y, si procede, concertamos una visita a domicilio sin coste.";
+    "Cuéntenos qué pieza desea valorar y adjunte unas fotografías. Nos ayudan a saber si la pieza puede interesarnos. Si es así, concertamos una visita a su domicilio sin coste.";
   const frame = TALLY_FORM_ID
     ? `<div class="tally" data-tally>
         <iframe data-tally-src="https://tally.so/embed/${esc(TALLY_FORM_ID)}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="560" scrolling="no" title="Formulario de solicitud de tasación gratuita" frameborder="0" marginheight="0" marginwidth="0"></iframe>
@@ -116,8 +116,8 @@ export function tallyForm({ title = "Solicite su <em>tasación gratuita</em>", l
       <h2 id="form-h">${title}</h2>
       <p class="lead">${esc(intro)}</p>
       <ul class="ticks">
-        <li>Valoración orientativa gratuita y sin compromiso</li>
-        <li>Visita a domicilio en Madrid y desplazamiento a toda España</li>
+        <li>Primera visita a domicilio gratuita y sin compromiso</li>
+        <li>Nos desplazamos por Madrid y toda España</li>
         <li>Confidencialidad absoluta sobre la pieza y su propietario</li>
       </ul>
       <p class="form__tel">También puede llamarnos: ${phoneLinks()}</p>
@@ -185,6 +185,12 @@ const blocks = {
   links(b) {
     const items = b.items.map((i) => `<li><a class="rowlink" href="${i.href}"><span><strong>${i.label}</strong><span>${i.p}</span></span>${arrow}</a></li>`).join("");
     return `${secOpen(b)}<div class="wrap grid"><div class="sec__head"><h2>${b.h2}</h2>${b.intro ? `<p class="lead">${b.intro}</p>` : ""}</div><ul class="rowlinks">${items}</ul></div></section>`;
+  },
+
+  places(b) {
+    const chips = b.chips.map((c) => `<li>${esc(c)}</li>`).join("") + `<li class="chip--more">${esc(b.more)}</li>`;
+    const links = (b.links || []).map(([label, href], i) => button(label, href, i === 0 ? "primary" : "secondary", { arrowIcon: i === 0 })).join("");
+    return `${secOpen(b, " places")}<div class="wrap grid"><div class="places__text"><h2>${b.h2}</h2><p class="lead">${b.intro}</p><p class="actions">${links}</p></div><ul class="chips" aria-label="Ciudades por las que nos desplazamos">${chips}</ul></div></section>`;
   },
 
   doc(b) {

@@ -1,16 +1,16 @@
-import { P, FAQ, crumb, stepsTasacion } from "./shared.mjs";
+import { P, FAQ, crumb, stepsTasacion, PLACES } from "./shared.mjs";
 
 export default [
 {
   path: P.tasacion,
   title: "Tasación de antigüedades a domicilio en Madrid y España",
-  description: "Tasación de antigüedades a domicilio en Madrid y toda España: muebles, cuadros, plata, joyas y objetos de colección. Valoración gratuita y sin compromiso.",
+  description: "Tasación de antigüedades a domicilio en Madrid y toda España: muebles, cuadros, plata, joyas y objetos de colección. Primera visita gratuita y sin compromiso.",
   crumbs: crumb(["Tasación de antigüedades", P.tasacion]),
   service: { name: "Tasación de antigüedades a domicilio", type: "Tasación de antigüedades", free: true },
   hero: {
     eyebrow: "Anticuarios a domicilio",
     h1: "Tasación de antigüedades a domicilio en <em>Madrid</em>",
-    lead: "Vamos a su casa a ver sus muebles, cuadros, joyas y objetos antiguos. La valoración orientativa por fotografías es gratuita y, si la pieza lo merece, la examinamos en persona.",
+    lead: "Vamos a su casa a ver sus muebles, cuadros, joyas y objetos antiguos. La primera visita es gratuita y sin compromiso. Antes puede enviarnos unas fotografías para que veamos si la pieza puede interesarnos.",
     img: "secreter-weisweiler", ratio: "portrait",
     secondary: ["Cómo funciona", "#como"],
     phone: true,
@@ -28,10 +28,10 @@ export default [
     },
     {
       t: "facts", alt: true,
-      h2: "Tres formas de valorar una pieza",
+      h2: "Cómo valoramos una pieza",
       items: [
-        { h3: "Valoración orientativa", p: "A partir de fotografías, sin coste ni compromiso. Le damos una primera horquilla de valor y le decimos si merece un examen en persona." },
-        { h3: "Tasación a domicilio", p: "Vamos a su vivienda, examinamos la pieza y la fotografiamos. La primera visita en Madrid es gratuita." },
+        { h3: "Primer contacto", p: "Nos cuenta qué tiene y nos envía fotografías. Con ellas vemos si la pieza puede interesarnos y organizamos la visita." },
+        { h3: "Tasación a domicilio", p: "Vamos a su vivienda, examinamos la pieza en persona y la fotografiamos. La primera visita en Madrid es gratuita." },
         { h3: "Informe de valoración", p: "Documento por escrito para seguros, herencias, particiones, donaciones o ventas. Se presupuesta antes de empezar." },
       ],
     },
@@ -50,8 +50,9 @@ export default [
       intro: "Muebles, pintura, plata, bronces, porcelana, relojes y objetos de arte.",
       imgs: ["salon-luis-xv", "retrato-terborch", "sopera-lamerie", "reloj-lenoir"],
     },
+    { ...PLACES, alt: true },
     {
-      t: "links", alt: true,
+      t: "links",
       h2: "Siga leyendo",
       items: [
         { label: "Compra de antigüedades", p: "Si después de la tasación quiere vender, le hacemos una oferta.", href: P.compra },
@@ -106,14 +107,15 @@ export default [
     {
       t: "steps", h2: "Cómo se desarrolla una compra",
       items: [
-        { h3: "Fotografías y datos", p: "Nos envía imágenes, medidas y lo que sepa de la pieza." },
+        { h3: "Fotografías y datos", p: "Nos envía fotografías, medidas y lo que sepa de la pieza, para que veamos si nos interesa." },
         { h3: "Tasación a domicilio", p: "Vamos a verla en persona y fijamos su valor." },
         { h3: "Oferta de compra", p: "Le presentamos una oferta por escrito. Puede aceptarla o no." },
         { h3: "Formalización", p: "Si acepta, firmamos la compraventa y nos llevamos la pieza." },
       ],
     },
+    { ...PLACES },
     {
-      t: "facts", h2: "Compramos con garantías",
+      t: "facts", alt: true, h2: "Compramos con garantías",
       items: [
         { h3: "Discreción", p: "Ni la pieza ni su propietario se difunden. Trabajamos con confidencialidad desde el primer mensaje." },
         { h3: "Sin intermediarios", p: "Habla con quien ve la pieza y con quien decide la compra." },
@@ -177,6 +179,7 @@ export default [
       list: ["Clasificación de muebles, cuadros, objetos y enseres", "Compra de las piezas de valor", "Retirada y gestión del resto con empresas especializadas", "Vivienda vacía y lista para vender o alquilar"],
       img: "salon-luis-xv",
     },
+    { ...PLACES, alt: true },
     {
       t: "wall",
       h2: "Bienes que valoramos en una herencia",

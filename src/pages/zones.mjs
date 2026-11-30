@@ -40,7 +40,7 @@ export default [
       items: [
         { label: "Compra de antigüedades", p: "Qué compramos y cómo es el proceso.", href: P.compra },
         { label: "Tasación de herencias", p: "Inventario, valoración y vaciado de viviendas.", href: P.herencias },
-        { label: "Anticuarios a domicilio en toda España", p: "Valoración por fotografías y desplazamiento.", href: P.espana },
+        { label: "Anticuarios a domicilio en toda España", p: "Nos desplazamos a su domicilio en toda España.", href: P.espana },
       ],
     },
   ],
@@ -49,13 +49,13 @@ export default [
 {
   path: P.espana,
   title: "Anticuarios a domicilio en toda España | Tasación | Aldaba",
-  description: "Anticuarios a domicilio en toda España: valoración por fotografías, desplazamiento a su casa y traslado cuidado de obras de arte. Tasación sin compromiso.",
+  description: "Anticuarios a domicilio en toda España: nos desplazamos a su casa en cualquier provincia, también para colecciones y herencias. Primera visita sin compromiso.",
   crumbs: crumb(["Tasación de antigüedades", P.tasacion], ["Toda España", P.espana]),
   service: { name: "Anticuarios a domicilio en toda España", type: "Tasación y compra de antigüedades", free: true, area: [{ "@type": "Country", name: "España" }] },
   hero: {
     eyebrow: "Toda España",
     h1: "Anticuarios a domicilio en <em>toda España</em>",
-    lead: "Vamos a su casa estén donde estén sus piezas. Empezamos por las fotografías y, cuando la pieza o la colección lo justifican, nos desplazamos a verlas.",
+    lead: "Nos desplazamos por toda España. Vamos a su casa estén donde estén sus piezas o su colección: usted nos cuenta qué tiene, nos envía unas fotografías y acordamos la visita.",
     img: "goya-toros", ratio: "land",
     phone: true,
   },
@@ -64,17 +64,17 @@ export default [
       t: "split", side: "right", ratio: "land",
       h2: "Vamos a donde estén sus piezas",
       paras: [
-        "Si su pieza o su colección está en Barcelona, Valencia, Sevilla, Bilbao, Málaga, Zaragoza, las islas o cualquier otro punto de España, el proceso empieza igual: nos envía fotografías y le damos una valoración orientativa sin coste.",
-        "Si la pieza lo merece, nos desplazamos a verla en persona. Para las compras coordinamos el embalaje y el transporte con empresas especializadas en obras de arte.",
+        "Si su pieza o su colección está en Barcelona, Valencia, Sevilla, Bilbao, Málaga, Zaragoza, las islas o cualquier otro punto de España, vamos a verla. Usted nos cuenta qué tiene y nos envía unas fotografías: nos ayudan a saber si puede interesarnos y a organizar el viaje.",
+        "Allí examinamos la pieza en persona, que es cuando determinamos su valor. Para las compras coordinamos el embalaje y el transporte con empresas especializadas en obras de arte.",
       ],
-      list: ["Valoración orientativa por fotografías, sin coste", "Desplazamiento a viviendas y colecciones", "Embalaje y transporte coordinados"],
+      list: ["Desplazamiento a viviendas, fincas y colecciones", "Valoración siempre en persona, en su domicilio", "Embalaje y transporte coordinados"],
       img: "paisaje-koch",
     },
-    { t: "steps", h2: "Cómo valoramos a distancia", items: stepsTasacion },
+    { t: "steps", h2: "Cómo trabajamos en toda España", items: stepsTasacion },
     {
       t: "facts", alt: true, h2: "Qué conviene saber",
       items: [
-        { h3: "Fotografías claras", p: "Con buenas imágenes de la pieza, de sus marcas y de su estado, la primera valoración suele ser muy ajustada." },
+        { h3: "Las fotografías", p: "Nos ayudan a saber si la pieza puede interesarnos y a preparar el viaje. El valor lo determinamos siempre viéndola en persona." },
         { h3: "Desplazamiento", p: "Se acuerda antes de viajar y depende de la pieza y de la ubicación. Siempre se le informa con antelación." },
         { h3: "Traslado cuidado", p: "Embalaje a medida y transporte con seguro para piezas frágiles, de gran tamaño o de especial valor." },
       ],
