@@ -5,7 +5,7 @@ export const SITE = {
   short: "Aldaba",
   // Dominio público definitivo. Mientras no exista, se usa un dominio de reserva (.example).
   // Se puede fijar al compilar:  SITE_URL=https://www.midominio.es npm run build
-  url: (process.env.SITE_URL || "https://aldaba-anticuarios.example").replace(/\/$/, ""),
+  url: (process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://aldaba-anticuarios.example")).replace(/\/$/, ""),
   lang: "es-ES",
   locality: "Madrid",
   region: "Comunidad de Madrid",

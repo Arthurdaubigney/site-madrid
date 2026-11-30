@@ -415,3 +415,18 @@ a.card:hover{border-color:var(--gold)}
 
 .steps--3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:900px){.steps--3{grid-template-columns:1fr}}
+
+/* Móvil: zonas táctiles de al menos 44 px */
+@media (max-width:1023px){
+  .hero__phone a,.form__tel a,.foot__tel a,.sheet__tel a{display:inline-block;padding:11px 3px;min-height:44px}
+  .foot__col a{display:flex;align-items:center;min-height:44px;padding:0}
+  .foot__col li{margin-bottom:0}
+  .crumbs a{display:inline-flex;align-items:center;min-height:44px;padding:0}
+  .credits li{padding:6px 0}
+  .credits a{display:inline-block;padding:8px 0;min-height:44px}
+  .foot__legal a{display:inline-flex;align-items:center;min-height:44px}
+}
+@media (max-width:639px){
+  .phones>span[aria-hidden]{display:none}
+  .phones a{margin-right:16px}
+}
