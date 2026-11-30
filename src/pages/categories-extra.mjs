@@ -7,7 +7,7 @@ const pages = [
   title: "Compra de joyería española antigua: perlas y damasquinado",
   description: "Compramos joyas españolas antiguas a domicilio en Madrid y España: perlas de Mallorca, damasquinado de Toledo, azabache, coral y camafeos. Tasación gratuita.",
   eyebrow: "Joyería española", h1: "Compra de joyería española antigua a <em>domicilio</em>",
-  lead: "Vamos a su casa a ver perlas de Mallorca, damasquinado de Toledo, azabache, coral, camafeos y joyas de época. Piezas que cuentan la tradición artesana de cada región española.",
+  lead: "Compramos y valoramos perlas de Mallorca, damasquinado de Toledo, azabache, coral, camafeos y joyas de época. Piezas que cuentan la tradición artesana de cada región española.",
   hero: "joya-colgante-perlas", heroRatio: "portrait",
   h2: "Perlas de Mallorca, Toledo y joyería regional", img: "joya-collar-perlas", ratio: "square",
   paras: [
@@ -34,7 +34,7 @@ const pages = [
   title: "Compra de monedas españolas antiguas a domicilio | Aldaba",
   description: "Compramos monedas españolas de todas las épocas, materiales y tiradas, de Al-Ándalus a las pesetas, a domicilio en Madrid y toda España. Tasación gratuita.",
   eyebrow: "Numismática española", h1: "Compra de monedas españolas antiguas a <em>domicilio</em>",
-  lead: "Vamos a su casa a ver monedas españolas de todas las épocas, materiales y tiradas: de los visigodos y Al-Ándalus a los Reyes Católicos, los reales de a ocho y las pesetas.",
+  lead: "Compramos y valoramos monedas españolas de todas las épocas, materiales y tiradas: de los visigodos y Al-Ándalus a los Reyes Católicos, los reales de a ocho y las pesetas.",
   hero: "moneda-excelentes", heroRatio: "land",
   h2: "Una colección, una moneda o un tesorillo", img: "moneda-cuatro-reales", ratio: "square",
   paras: [
@@ -77,7 +77,7 @@ const pages = [
   title: "Compra de abrigos de piel y pieles antiguas a domicilio",
   description: "Compramos abrigos de piel, capas, estolas y manguitos antiguos y vintage a domicilio en Madrid y toda España. Tasación gratuita, sin compromiso y discreta.",
   eyebrow: "Pieles y abrigos de piel", h1: "Compra de abrigos de piel y pieles antiguas a <em>domicilio</em>",
-  lead: "Vamos a su casa a ver abrigos de piel, capas, estolas, manguitos y cuellos antiguos o vintage. Miramos la piel, la confección y la conservación.",
+  lead: "Compramos y valoramos abrigos de piel, capas, estolas, manguitos y cuellos antiguos o vintage. Miramos la piel, la confección y la conservación.",
   hero: "piel-capa-negra", heroRatio: "portrait",
   h2: "Abrigos, capas y complementos de piel", img: "piel-capa-rojiza", ratio: "portrait",
   paras: [

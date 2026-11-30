@@ -28,7 +28,7 @@ const cats = [
   title: "Compra de muebles antiguos y vargueños a domicilio en Madrid",
   description: "Compramos muebles antiguos a domicilio en Madrid y toda España, con interés por vargueños y muebles renacentistas españoles. Tasación gratuita y discreta.",
   eyebrow: "Muebles españoles y europeos", h1: "Compra de muebles antiguos y renacentistas españoles a <em>domicilio</em>",
-  lead: "Vamos a su casa a ver vargueños, bargueños, taquillones, sillones de fraileros y arcones del Renacimiento español, además de cómodas, consolas y secreteres europeos.",
+  lead: "Compramos y valoramos vargueños, bargueños, taquillones, sillones de fraileros y arcones del Renacimiento español, además de cómodas, consolas y secreteres europeos.",
   hero: "vargueno-taquillon", heroRatio: "portrait",
   first: [
     {
@@ -70,7 +70,7 @@ const cats = [
   wall: ["secreter-porcelana", "sillon-heurtaut", "salon-luis-xv", "comoda-laca"],
   related: [["Pintura antigua", "Óleos y tablas de escuelas europeas.", P.pintura], ["Bronces y esculturas", "Bronces, mármoles y terracotas.", P.bronces], ["Tasación de antigüedades", "Cómo es una tasación a domicilio.", P.tasacion]],
   faq: [
-    { q: "¿Compran vargueños y muebles renacentistas españoles?", a: "Sí, nos interesan especialmente. Vamos a su casa a ver vargueños, bargueños, taquillones, arcones y sillería española, y miramos el soporte, la taracea y los herrajes." },
+    { q: "¿Compran vargueños y muebles renacentistas españoles?", a: "Sí, nos interesan especialmente. Compramos y valoramos vargueños, bargueños, taquillones, arcones y sillería española, y miramos el soporte, la taracea y los herrajes." },
     { q: "¿Compran muebles que necesitan restauración?", a: "Sí. Valoramos el estado real del mueble y le explicamos cuánto influye una restauración pendiente en su valor." },
     { q: "¿Valoran un conjunto de sillería o un salón completo?", a: "Sí. Un conjunto coherente suele valer más que la suma de sus piezas, y lo tasamos como conjunto cuando procede." },
     FAQ.fotos, FAQ.gratis,
@@ -81,7 +81,7 @@ const cats = [
   title: "Compra de pintura antigua a domicilio en Madrid y España",
   description: "Compramos cuadros antiguos a domicilio en Madrid y toda España: óleos y tablas de escuelas españolas y europeas, siglos XVI al XIX. Tasación gratuita.",
   eyebrow: "Pintura clásica", h1: "Compra de pintura antigua a <em>domicilio</em>",
-  lead: "Vamos a su casa a ver óleos sobre lienzo, tabla y cobre de escuelas españolas y europeas, de los siglos XVI al XIX. Miramos la atribución, el soporte y la procedencia.",
+  lead: "Compramos y valoramos óleos sobre lienzo, tabla y cobre de escuelas españolas y europeas, de los siglos XVI al XIX. Miramos la atribución, el soporte y la procedencia.",
   hero: "goya-martinez", heroRatio: "portrait",
   h2: "Del retrato cortesano al bodegón y el paisaje", img: "bodegon-fantin", ratio: "land",
   paras: [
@@ -108,7 +108,7 @@ const cats = [
   title: "Compra de plata antigua a domicilio en Madrid y toda España",
   description: "Compramos plata antigua a domicilio en Madrid y toda España: soperas, juegos de té, candelabros y bandejas con marcas de platero. Tasación gratuita.",
   eyebrow: "Platería antigua", h1: "Compra de plata antigua a <em>domicilio</em>",
-  lead: "Vamos a su casa a ver soperas, juegos de té, candelabros, bandejas y cubiertos de plata europea. Leemos las marcas, miramos al platero y el estado.",
+  lead: "Compramos y valoramos soperas, juegos de té, candelabros, bandejas y cubiertos de plata europea. Leemos las marcas, miramos al platero y el estado.",
   hero: "sopera-roettiers", heroRatio: "land",
   h2: "Platería civil y de mesa", img: "sopera-percier", ratio: "land",
   paras: [
@@ -135,7 +135,7 @@ const cats = [
   title: "Compra de bronces y esculturas antiguas a domicilio | Aldaba",
   description: "Compramos bronces, mármoles y esculturas antiguas a domicilio en Madrid y toda España. Miramos fundición, patina y autoría. Tasación gratuita y discreta.",
   eyebrow: "Escultura y bronce", h1: "Compra de bronces y esculturas antiguas a <em>domicilio</em>",
-  lead: "Vamos a su casa a ver bronces patinados, bustos de mármol, terracotas y esculturas de taller o de autor. Miramos la fundición, la patina y la autoría.",
+  lead: "Compramos y valoramos bronces patinados, bustos de mármol, terracotas y esculturas de taller o de autor. Miramos la fundición, la patina y la autoría.",
   hero: "bronce-hercules", heroRatio: "portrait",
   h2: "Bronces de taller, mármoles y bustos", img: "busto-moro", ratio: "portrait",
   paras: [
@@ -162,7 +162,7 @@ const cats = [
   title: "Compra de porcelana antigua a domicilio | Sèvres y Meissen",
   description: "Compramos porcelana antigua a domicilio en Madrid y toda España: Sèvres, Meissen, Buen Retiro y otras manufacturas europeas. Tasación gratuita y discreta.",
   eyebrow: "Porcelana europea", h1: "Compra de porcelana y cerámica antigua a <em>domicilio</em>",
-  lead: "Vamos a su casa a ver Sèvres, Meissen, Buen Retiro, Capodimonte y otras manufacturas europeas, además de porcelana de Compañía de Indias. Leemos marcas y miramos el estado.",
+  lead: "Compramos y valoramos Sèvres, Meissen, Buen Retiro, Capodimonte y otras manufacturas europeas, además de porcelana de Compañía de Indias. Leemos marcas y miramos el estado.",
   hero: "sevres-elefante", heroRatio: "portrait",
   h2: "Manufacturas europeas y piezas de colección", img: "sevres-parisenfants", ratio: "portrait",
   paras: [
@@ -189,7 +189,7 @@ const cats = [
   title: "Compra de relojes antiguos españoles a domicilio | Aldaba",
   description: "Compramos relojes antiguos españoles, de sobremesa y de pared, y también tabaqueras, cofres y esmaltes, a domicilio en Madrid y España. Tasación gratuita.",
   eyebrow: "Relojes y objetos de vitrina", h1: "Compra de relojes antiguos españoles y objetos de arte a <em>domicilio</em>",
-  lead: "Vamos a su casa a ver relojes de sobremesa, de péndola y de pared de relojeros españoles, además de tabaqueras, cofres y esmaltes. Su valor depende de la firma, el mecanismo y la caja.",
+  lead: "Compramos y valoramos relojes de sobremesa, de péndola y de pared de relojeros españoles, además de tabaqueras, cofres y esmaltes. Su valor depende de la firma, el mecanismo y la caja.",
   hero: "reloj-bellver-porcelana", heroRatio: "portrait",
   first: [
     {

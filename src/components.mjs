@@ -62,7 +62,7 @@ export function footer() {
       <div class="foot__brand">
         <a class="brand brand--foot" href="/" aria-label="${esc(SITE.brand)}, inicio">${mark}<span class="brand__text"><span class="brand__name">${esc(SITE.short)}</span><span class="brand__sub">Anticuarios a domicilio</span></span></a>
         <p>Anticuarios a domicilio en Madrid y toda España. Tasación, compra de antigüedades y valoración de herencias, con discreción.</p>
-        <p class="foot__place">Vamos a su casa en Madrid y toda España.</p>
+        <p class="foot__place">Anticuarios a domicilio en Madrid y toda España.</p>
         <p class="foot__tel">Teléfono: ${phoneLinks()}</p>
       </div>
       <div class="foot__col"><h3>Servicios</h3><ul>
@@ -98,7 +98,7 @@ export function footer() {
 export function tallyForm({ title = "Solicite su <em>tasación gratuita</em>", lead } = {}) {
   const intro =
     lead ||
-    "Cuéntenos qué pieza desea valorar y adjunte unas fotografías. Nos ayudan a saber si la pieza puede interesarnos. Si es así, concertamos una visita a su domicilio sin coste.";
+    "Cuéntenos qué pieza desea valorar y adjunte unas fotografías. Estudiamos su solicitud y, si nos interesa, le contactamos para acordar los siguientes pasos, sin coste ni compromiso.";
   const frame = TALLY_FORM_ID
     ? `<div class="tally" data-tally>
         <iframe data-tally-src="https://tally.so/embed/${esc(TALLY_FORM_ID)}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="560" scrolling="no" title="Formulario de solicitud de tasación gratuita" frameborder="0" marginheight="0" marginwidth="0"></iframe>
@@ -116,7 +116,7 @@ export function tallyForm({ title = "Solicite su <em>tasación gratuita</em>", l
       <h2 id="form-h">${title}</h2>
       <p class="lead">${esc(intro)}</p>
       <ul class="ticks">
-        <li>Primera visita a domicilio gratuita y sin compromiso</li>
+        <li>Estudio de su solicitud gratuito y sin compromiso</li>
         <li>Nos desplazamos por Madrid y toda España</li>
         <li>Confidencialidad absoluta sobre la pieza y su propietario</li>
       </ul>
@@ -154,7 +154,7 @@ const blocks = {
 
   steps(b) {
     const items = b.items.map((i, n) => `<li class="step"><span class="step__n" aria-hidden="true">${String(n + 1).padStart(2, "0")}</span><h3>${i.h3}</h3><p>${i.p}</p></li>`).join("");
-    return `${secOpen({ ...b, dark: b.dark !== false })}<div class="wrap"><div class="sec__head"><h2>${b.h2}</h2>${b.intro ? `<p class="lead">${b.intro}</p>` : ""}</div><ol class="steps">${items}</ol></div></section>`;
+    return `${secOpen({ ...b, dark: b.dark !== false })}<div class="wrap"><div class="sec__head"><h2>${b.h2}</h2>${b.intro ? `<p class="lead">${b.intro}</p>` : ""}</div><ol class="steps steps--${b.items.length}">${items}</ol></div></section>`;
   },
 
   facts(b) {

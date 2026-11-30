@@ -3,13 +3,13 @@ import { P, FAQ, PLACES } from "./shared.mjs";
 export default [{
   path: "/",
   title: "Anticuarios a domicilio en Madrid y toda España | Aldaba",
-  description: "Somos anticuarios y vamos a su casa: tasación gratuita, compra de muebles, cuadros, joyas y antigüedades, y valoración de herencias en Madrid y toda España.",
+  description: "Somos anticuarios a domicilio: tasación gratuita, compra de muebles, cuadros, joyas y antigüedades, y valoración de herencias en Madrid y toda España.",
   ogImage: "salon-tesse",
   crumbs: [],
   hero: {
     eyebrow: "Compra y tasación de antigüedades",
     h1: "Anticuarios a domicilio en <em>Madrid y toda España</em>",
-    lead: "Somos anticuarios y vamos a su casa. Valoramos y compramos muebles, cuadros, plata, bronces, porcelana, joyas, monedas y pieles antiguas en Madrid, en la Comunidad y en toda España.",
+    lead: "Somos anticuarios a domicilio. Valoramos y compramos muebles, cuadros, plata, bronces, porcelana, joyas, monedas y pieles antiguas en Madrid, en la Comunidad y en toda España.",
     img: "salon-tesse",
     secondary: ["Qué compramos", P.compra],
     facts: ["Tasación gratuita a domicilio", "Nos desplazamos a toda España", "Compra directa y discreta"],
@@ -44,20 +44,19 @@ export default [{
     },
     {
       t: "steps", id: "como-trabajamos",
-      h2: "Cómo trabajamos <em>a domicilio</em>",
-      intro: "Un proceso corto, sin compromiso y con una sola persona de contacto desde el primer mensaje.",
+      h2: "Cómo <em>funciona</em>",
+      intro: "Un proceso corto y sin compromiso, con una sola persona de contacto desde el primer mensaje.",
       items: [
-        { h3: "Nos escribe o nos llama", p: "Cuéntenos qué tiene y envíenos fotografías para saber si puede interesarnos." },
-        { h3: "Fijamos la visita", p: "Si la pieza es de interés, acordamos el día y la hora." },
-        { h3: "Vamos a su casa", p: "Examinamos la pieza en persona y la fotografiamos." },
-        { h3: "Valoración u oferta", p: "Usted recibe el informe o la oferta y decide con calma." },
+        { h3: "Formulario y fotografías", p: "Rellene el formulario y adjunte unas fotografías nítidas de sus piezas, con todo lo que sepa de su historia." },
+        { h3: "Estudio de su solicitud", p: "Nuestros anticuarios la estudian: identificación, época, autoría, estado de conservación, rareza y demanda del mercado." },
+        { h3: "Le contactamos", p: "Si su solicitud nos interesa, un anticuario le llama para hablar de los siguientes pasos, en Madrid o en cualquier punto de España." },
       ],
     },
     {
       t: "split", id: "anticuarios", moment: true, side: "right", ratio: "portrait",
-      h2: "Somos anticuarios y vamos a <em>su casa</em>",
+      h2: "Anticuarios a <em>domicilio</em>",
       paras: [
-        "Trabajamos siempre a domicilio. Vamos a su vivienda, vemos la pieza en su sitio, le explicamos qué es y qué puede valer y, si quiere vender, le hacemos una oferta.",
+        "Trabajamos siempre a domicilio, en Madrid y en toda España. Estudiamos su solicitud y, si la pieza nos interesa, la examinamos en persona, le explicamos qué es y qué puede valer y, si quiere vender, le hacemos una oferta.",
         "Todo lo que nos cuenta, la pieza, su propietario y su dirección, se trata con reserva.",
       ],
       list: ["Valoración por escrito cuando la necesita", "Sin intermediarios entre usted y quien compra", "Sin compromiso: usted decide si vende"],

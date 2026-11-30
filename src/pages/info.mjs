@@ -12,13 +12,13 @@ export default [
 {
   path: P.nosotros,
   title: "Quiénes somos | Anticuarios a domicilio en Madrid | Aldaba",
-  description: "Somos anticuarios y trabajamos siempre a domicilio: vamos a su casa en Madrid y en toda España a ver, valorar y comprar sus antigüedades con discreción.",
+  description: "Somos anticuarios y trabajamos siempre a domicilio en Madrid y en toda España: estudiamos, valoramos y compramos antigüedades con discreción y claridad.",
   schema: "about",
   crumbs: crumb(["Quiénes somos", P.nosotros]),
   hero: {
     eyebrow: "Quiénes somos",
-    h1: "Somos anticuarios y vamos a <em>su casa</em>",
-    lead: "Compramos y valoramos antigüedades a domicilio en Madrid y en toda España. No tenemos tienda: nos desplazamos a su vivienda, vemos cada pieza en su sitio y hablamos con claridad.",
+    h1: "Somos anticuarios a <em>domicilio</em>",
+    lead: "Compramos y valoramos antigüedades a domicilio en Madrid y en toda España. No tenemos tienda: trabajamos a domicilio, examinamos cada pieza donde está y hablamos con claridad.",
     img: "salon-tesse", ratio: "portrait",
     phone: true,
   },
@@ -64,7 +64,7 @@ export default [
   hero: {
     eyebrow: "Preguntas frecuentes",
     h1: "Preguntas frecuentes sobre tasación y compra de antigüedades",
-    lead: "Respuestas claras a lo que más nos preguntan sobre el coste, la visita a domicilio, la discreción, las herencias y la venta de antigüedades.",
+    lead: "Respuestas claras a lo que más nos preguntan sobre el coste, el trabajo a domicilio, la discreción, las herencias y la venta de antigüedades.",
     img: "sevres-elefante", ratio: "portrait",
   },
   blocks: [],
@@ -80,7 +80,7 @@ export default [
   hero: {
     eyebrow: "Contacto",
     h1: "Contacte con nosotros y solicite su <em>tasación gratuita</em>",
-    lead: "Cuéntenos qué pieza desea valorar y envíenos unas fotografías: nos ayudan a saber si puede interesarnos. Si es así, vamos a su domicilio en Madrid o en cualquier punto de España.",
+    lead: "Cuéntenos qué pieza desea valorar y adjunte unas fotografías nítidas. Estudiamos su solicitud y, si nos interesa, le contactamos, en Madrid o en cualquier punto de España.",
     img: "reloj-brockbank", ratio: "portrait",
   },
   blocks: [
@@ -88,8 +88,8 @@ export default [
       t: "facts", h2: "Cómo contactar",
       items: [
         { h3: "Por teléfono", p: `Llame al <a href="${phoneHref(PHONES[0])}">${phoneText(PHONES[0])}</a> o al <a href="${phoneHref(PHONES[1])}">${phoneText(PHONES[1])}</a> y le atendemos.` },
-        { h3: "Con fotografías", p: "Use el formulario y adjunte fotografías de la pieza, sus medidas y lo que sepa de su origen. Nos sirven para saber si nos interesa y organizar la visita." },
-        { h3: "A domicilio", p: "Nos desplazamos a su casa en Madrid y en toda España." },
+        { h3: "Con fotografías", p: "Use el formulario y adjunte fotografías de la pieza, sus medidas y lo que sepa de su origen. Estudiamos su solicitud y, si nos interesa, le contactamos." },
+        { h3: "En Madrid y toda España", p: "Somos anticuarios a domicilio: nos desplazamos por Madrid y por toda España." },
       ],
     },
   ],

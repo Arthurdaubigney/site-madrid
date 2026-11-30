@@ -24,7 +24,7 @@ export const businessNode = (page) => ({
   areaServed,
   knowsAbout: ["Antigüedades", "Muebles antiguos", "Vargueños y muebles renacentistas españoles", "Pintura antigua", "Plata antigua", "Bronces y esculturas", "Porcelana antigua", "Relojes antiguos", "Joyería española", "Numismática española", "Pieles y abrigos de piel"],
   makesOffer: [
-    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Tasación de antigüedades a domicilio", serviceType: "Tasación de antigüedades" }, price: "0", priceCurrency: "EUR", description: "Primera visita a domicilio gratuita y sin compromiso" },
+    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Tasación de antigüedades a domicilio", serviceType: "Tasación de antigüedades" }, price: "0", priceCurrency: "EUR", description: "Estudio de la solicitud gratuito y sin compromiso" },
     { "@type": "Offer", itemOffered: { "@type": "Service", name: "Compra de antigüedades a domicilio", serviceType: "Compra de antigüedades" } },
     { "@type": "Offer", itemOffered: { "@type": "Service", name: "Tasación de herencias y vaciado de viviendas", serviceType: "Tasación de herencias" } },
   ],
@@ -42,7 +42,7 @@ function schemaGraph(page) {
   if (page.faq) webPage.mainEntity = page.faq.map((f) => ({ "@type": "Question", name: f.q.replace(/<[^>]+>/g, ""), acceptedAnswer: { "@type": "Answer", text: f.a.replace(/<[^>]+>/g, "") } }));
   graph.push(webPage);
   if (page.service) {
-    graph.push({ "@type": "Service", "@id": `${url}#servicio`, name: page.service.name, serviceType: page.service.type, description: page.description, provider: { "@id": BIZ_ID, "@type": "ProfessionalService", name: SITE.brand }, areaServed: page.service.area || areaServed, url, ...(page.service.free ? { offers: { "@type": "Offer", price: "0", priceCurrency: "EUR", description: "Primera visita a domicilio gratuita" } } : {}) });
+    graph.push({ "@type": "Service", "@id": `${url}#servicio`, name: page.service.name, serviceType: page.service.type, description: page.description, provider: { "@id": BIZ_ID, "@type": "ProfessionalService", name: SITE.brand }, areaServed: page.service.area || areaServed, url, ...(page.service.free ? { offers: { "@type": "Offer", price: "0", priceCurrency: "EUR", description: "Estudio de la solicitud gratuito y sin compromiso" } } : {}) });
   }
   if (page.crumbs?.length > 1) {
     graph.push({ "@type": "BreadcrumbList", itemListElement: page.crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: abs(c.href) })) });

@@ -4,13 +4,13 @@ export default [
 {
   path: P.tasacion,
   title: "Tasación de antigüedades a domicilio en Madrid y España",
-  description: "Tasación de antigüedades a domicilio en Madrid y toda España: muebles, cuadros, plata, joyas y objetos de colección. Primera visita gratuita y sin compromiso.",
+  description: "Tasación de antigüedades a domicilio en Madrid y toda España: muebles, cuadros, plata, joyas y monedas. Estudio de su solicitud gratuito y sin compromiso.",
   crumbs: crumb(["Tasación de antigüedades", P.tasacion]),
   service: { name: "Tasación de antigüedades a domicilio", type: "Tasación de antigüedades", free: true },
   hero: {
     eyebrow: "Anticuarios a domicilio",
     h1: "Tasación de antigüedades a domicilio en <em>Madrid</em>",
-    lead: "Vamos a su casa a ver sus muebles, cuadros, joyas y objetos antiguos. La primera visita es gratuita y sin compromiso. Antes puede enviarnos unas fotografías para que veamos si la pieza puede interesarnos.",
+    lead: "Tasamos muebles, cuadros, joyas, monedas y objetos antiguos a domicilio. Rellene el formulario con unas fotografías: estudiamos su solicitud, sin coste ni compromiso, y si nos interesa le contactamos.",
     img: "secreter-weisweiler", ratio: "portrait",
     secondary: ["Cómo funciona", "#como"],
     phone: true,
@@ -30,8 +30,8 @@ export default [
       t: "facts", alt: true,
       h2: "Cómo valoramos una pieza",
       items: [
-        { h3: "Primer contacto", p: "Nos cuenta qué tiene y nos envía fotografías. Con ellas vemos si la pieza puede interesarnos y organizamos la visita." },
-        { h3: "Tasación a domicilio", p: "Vamos a su vivienda, examinamos la pieza en persona y la fotografiamos. La primera visita en Madrid es gratuita." },
+        { h3: "Estudio de su solicitud", p: "Con las fotografías y los datos que nos envía, vemos si la pieza puede interesarnos. Es gratuito y sin compromiso." },
+        { h3: "Examen en persona", p: "Si la pieza nos interesa, la examinamos en su domicilio y la fotografiamos. Es entonces cuando determinamos su valor." },
         { h3: "Informe de valoración", p: "Documento por escrito para seguros, herencias, particiones, donaciones o ventas. Se presupuesta antes de empezar." },
       ],
     },
@@ -57,7 +57,7 @@ export default [
       items: [
         { label: "Compra de antigüedades", p: "Si después de la tasación quiere vender, le hacemos una oferta.", href: P.compra },
         { label: "Tasación de herencias", p: "Inventario y valoración de los bienes de una herencia.", href: P.herencias },
-        { label: "Anticuarios a domicilio en la Comunidad de Madrid", p: "Vamos a su domicilio en Madrid capital y en toda la región.", href: P.comunidad },
+        { label: "Anticuarios a domicilio en la Comunidad de Madrid", p: "Madrid capital y toda la región.", href: P.comunidad },
       ],
     },
   ],
@@ -83,7 +83,7 @@ export default [
       t: "split", side: "right", ratio: "portrait",
       h2: "Vender una antigüedad sin salir de casa",
       paras: [
-        "Vamos a su vivienda, examinamos la pieza, la valoramos y le hacemos una oferta por ella o por el conjunto. Así evita desplazamientos, plazos de subasta y la incertidumbre de una venta entre particulares.",
+        "Nos cuenta qué tiene, estudiamos su solicitud y, si nos interesa, examinamos la pieza y le hacemos una oferta por ella o por el conjunto. Así evita desplazamientos, plazos de subasta y la incertidumbre de una venta entre particulares.",
         "Si la oferta no le convence, no pasa nada: la tasación y la compra son independientes y usted decide.",
       ],
       list: ["Una sola persona de contacto", "Oferta por escrito y sin presión", "Retirada de las piezas coordinada con usted"],
@@ -107,10 +107,9 @@ export default [
     {
       t: "steps", h2: "Cómo se desarrolla una compra",
       items: [
-        { h3: "Fotografías y datos", p: "Nos envía fotografías, medidas y lo que sepa de la pieza, para que veamos si nos interesa." },
-        { h3: "Tasación a domicilio", p: "Vamos a verla en persona y fijamos su valor." },
-        { h3: "Oferta de compra", p: "Le presentamos una oferta por escrito. Puede aceptarla o no." },
-        { h3: "Formalización", p: "Si acepta, firmamos la compraventa y nos llevamos la pieza." },
+        { h3: "Formulario y fotografías", p: "Rellene el formulario y adjunte unas fotografías nítidas de sus piezas, con todo lo que sepa de su historia." },
+        { h3: "Estudio de su solicitud", p: "Nuestros anticuarios la estudian: identificación, época, autoría, estado de conservación, rareza y demanda del mercado." },
+        { h3: "Le contactamos", p: "Si su solicitud nos interesa, un anticuario le llama. Tras examinar la pieza, le presentamos una oferta por escrito y usted decide." },
       ],
     },
     { ...PLACES },
@@ -146,7 +145,7 @@ export default [
       h2: "Una herencia con piezas de valor",
       paras: [
         "Al heredar una vivienda con muebles, cuadros, plata, joyas o porcelana suele surgir la misma pregunta: qué vale cada cosa y cómo se reparte. Le ayudamos a responderla sin prisas.",
-        "Visitamos la vivienda, hacemos un inventario de lo que tiene interés, lo fotografiamos y lo valoramos. Después le entregamos una relación por escrito que sirve de base para el reparto entre herederos.",
+        "Estudiamos su solicitud y, si nos interesa, hacemos un inventario de lo que tiene interés, lo fotografiamos y lo valoramos. Después le entregamos una relación por escrito que sirve de base para el reparto entre herederos.",
       ],
       list: ["Inventario fotográfico de los bienes de interés", "Valoración de cada pieza", "Relación por escrito para notario, abogado o gestor", "Oferta de compra del conjunto o de piezas sueltas"],
       img: "cofre-esmalte",
@@ -154,10 +153,9 @@ export default [
     {
       t: "steps", id: "proceso", h2: "Cómo trabajamos en una herencia",
       items: [
-        { h3: "Primer contacto", p: "Nos cuenta qué hay en la vivienda y quiénes intervienen en el reparto." },
-        { h3: "Visita e inventario", p: "Recorremos la vivienda y fotografiamos las piezas de interés." },
-        { h3: "Informe de valoración", p: "Recibe una relación con el valor de cada pieza, lista para el reparto." },
-        { h3: "Propuesta de compra", p: "Si los herederos desean vender, presentamos una oferta por las piezas." },
+        { h3: "Formulario y fotografías", p: "Cuéntenos qué hay en la vivienda, quiénes intervienen en el reparto y adjunte fotografías de lo que quiera que veamos." },
+        { h3: "Estudio de su solicitud", p: "Nuestros anticuarios estudian lo que nos envía: identificación, época, autoría, estado, rareza y demanda del mercado." },
+        { h3: "Le contactamos", p: "Si la herencia nos interesa, un anticuario le llama para acordar el inventario, la valoración y, si lo desean, la compra y el vaciado." },
       ],
     },
     {

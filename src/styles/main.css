@@ -412,3 +412,6 @@ a.card:hover{border-color:var(--gold)}
 .chips .chip--more{border-style:dashed;background:transparent;color:var(--muted)}
 .chips li:first-child{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 @media (max-width:1023px){.places__text,.chips{grid-column:1/-1}}
+
+.steps--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.steps--3{grid-template-columns:1fr}}
