@@ -98,7 +98,7 @@ export function footer() {
 export function tallyForm({ title = "Solicite su <em>tasación gratuita</em>", lead } = {}) {
   const intro =
     lead ||
-    "Cuéntenos qué pieza desea valorar y adjunte unas fotografías. Estudiamos su solicitud y, si nos interesa, le contactamos para acordar los siguientes pasos, sin coste ni compromiso.";
+    "Rellene el formulario y adjunte unas fotografías nítidas de su pieza. Estudiamos su solicitud y, si nos interesa, le contactamos para acordar los siguientes pasos, sin coste ni compromiso.";
   const frame = TALLY_FORM_ID
     ? `<div class="tally" data-tally>
         <iframe data-tally-src="https://tally.so/embed/${esc(TALLY_FORM_ID)}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="560" scrolling="no" title="Formulario de solicitud de tasación gratuita" frameborder="0" marginheight="0" marginwidth="0"></iframe>
@@ -107,7 +107,7 @@ export function tallyForm({ title = "Solicite su <em>tasación gratuita</em>", l
     : `<div class="tally tally--fallback" data-tally>
         <!-- TALLY: pegue su ID en src/config.mjs (TALLY_FORM_ID) y vuelva a ejecutar "npm run build". -->
         <h3>Escríbanos o llámenos</h3>
-        <p>Escríbanos con unas fotografías de la pieza, sus medidas y cualquier dato que conozca de su origen.</p>
+        <p>Escríbanos y adjunte unas fotografías nítidas de la pieza: las estudiaremos.</p>
         <a class="btn btn--primary" href="mailto:${SITE.email}?subject=Solicitud%20de%20tasaci%C3%B3n">Enviar solicitud por correo${arrow}</a>
       </div>`;
   return `<section class="sec sec--alt form" id="formulario" aria-labelledby="form-h">

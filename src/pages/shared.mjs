@@ -24,7 +24,7 @@ export const P = {
 };
 
 export const stepsTasacion = [
-  { h3: "Formulario y fotografías", p: "Rellene el formulario y adjunte unas fotografías nítidas de sus piezas, con todo lo que sepa de su historia." },
+  { h3: "Formulario y fotografías", p: "Rellene el formulario y adjunte unas fotografías nítidas de sus piezas." },
   { h3: "Estudio de su solicitud", p: "Nuestros anticuarios la estudian: identificación, época, autoría, estado de conservación, rareza y demanda del mercado." },
   { h3: "Le contactamos", p: "Si su solicitud nos interesa, un anticuario le llama para hablar de los siguientes pasos, en Madrid o en cualquier punto de España." },
 ];
@@ -33,7 +33,7 @@ export const FAQ = {
   gratis: { q: "¿La tasación es gratuita?", a: "El estudio de su solicitud y el primer contacto son gratuitos y sin compromiso. Si necesita un informe de valoración por escrito, por ejemplo para un seguro o una herencia, se lo presupuestamos antes de empezar. Fuera de Madrid, cualquier desplazamiento se acuerda antes de viajar." },
   domicilio: { q: "¿Trabajan a domicilio?", a: "Sí, somos anticuarios a domicilio y nos desplazamos por Madrid y por toda España. Todo empieza con el formulario y unas fotografías: estudiamos su solicitud y, si nos interesa, le contactamos para acordar los siguientes pasos." },
   local: { q: "¿Tienen tienda o local abierto al público?", a: "No. Somos anticuarios a domicilio: trabajamos en Madrid y en toda España y examinamos las piezas en el lugar donde están." },
-  fotos: { q: "¿Para qué sirven las fotografías y cuáles debo enviar?", a: "Nos permiten estudiar su solicitud y ver si la pieza puede interesarnos; el valor lo determinamos siempre examinándola en persona. Envíe una vista general, el detalle de firmas, marcas, etiquetas o sellos, la parte posterior o inferior y cualquier desperfecto, con las medidas y lo que sepa de su procedencia." },
+  fotos: { q: "¿Para qué sirven las fotografías y cuáles debo enviar?", a: "Nos permiten estudiar su solicitud y ver si la pieza puede interesarnos; el valor lo determinamos siempre examinándola en persona. Envíe una vista general, el detalle de firmas, marcas, etiquetas o sellos, la parte posterior o inferior y cualquier desperfecto." },
   discrecion: { q: "¿Cómo tratan la información?", a: "Con discreción. No publicamos ni difundimos datos del propietario ni de la pieza, y trabajamos con confidencialidad desde el primer mensaje." },
   vender: { q: "¿Estoy obligado a vender si me hacen una oferta?", a: "No. La tasación y la oferta son independientes y no le comprometen. Puede conservar la pieza, venderla a otro comprador o aceptar nuestra propuesta." },
   valor: { q: "¿Qué hace que una antigüedad tenga valor?", a: "Influyen la autoría o la escuela, la época, la calidad de ejecución, el estado, las restauraciones, la procedencia y la demanda del mercado. Una pieza antigua no siempre es valiosa, y se lo decimos con claridad." },

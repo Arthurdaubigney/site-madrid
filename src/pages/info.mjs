@@ -27,7 +27,7 @@ export default [
       t: "split", side: "right", ratio: "portrait", moment: false,
       h2: "Anticuarios a domicilio",
       paras: [
-        "Trabajamos siempre en casa del cliente. Eso nos permite ver las piezas en su lugar, con su luz y su historia, y evitarle desplazamientos y trámites.",
+        "Trabajamos siempre en casa del cliente. Eso nos permite ver las piezas en su lugar y evitarle desplazamientos y trámites.",
         "Atendemos a particulares y familias que quieren saber qué tienen en casa, vender una pieza, valorar una colección o repartir una herencia: muebles, cuadros, plata, bronces, porcelana, joyas, monedas, pieles y objetos de colección.",
       ],
       img: "busto-moro",
@@ -37,7 +37,7 @@ export default [
       items: [
         { h3: "Vemos la pieza en persona", p: "Siempre que es posible, la vemos en su lugar. Una fotografía orienta, pero verla de cerca es lo que decide." },
         { h3: "Claridad", p: "Le explicamos cómo hemos llegado al valor y le decimos con franqueza cuándo una pieza tiene poco valor de mercado." },
-        { h3: "Discreción", p: "Lo que nos cuenta, la pieza, su propietario y su ubicación, se trata con reserva." },
+        { h3: "Discreción", p: "Lo que nos envía, la pieza, su propietario y su ubicación, se trata con reserva." },
       ],
     },
     {
@@ -80,7 +80,7 @@ export default [
   hero: {
     eyebrow: "Contacto",
     h1: "Contacte con nosotros y solicite su <em>tasación gratuita</em>",
-    lead: "Cuéntenos qué pieza desea valorar y adjunte unas fotografías nítidas. Estudiamos su solicitud y, si nos interesa, le contactamos, en Madrid o en cualquier punto de España.",
+    lead: "Rellene el formulario y adjunte unas fotografías nítidas de la pieza que desea valorar. Estudiamos su solicitud y, si nos interesa, le contactamos, en Madrid o en cualquier punto de España.",
     img: "reloj-brockbank", ratio: "portrait",
   },
   blocks: [
@@ -88,7 +88,7 @@ export default [
       t: "facts", h2: "Cómo contactar",
       items: [
         { h3: "Por teléfono", p: `Llame al <a href="${phoneHref(PHONES[0])}">${phoneText(PHONES[0])}</a> o al <a href="${phoneHref(PHONES[1])}">${phoneText(PHONES[1])}</a> y le atendemos.` },
-        { h3: "Con fotografías", p: "Use el formulario y adjunte fotografías de la pieza, sus medidas y lo que sepa de su origen. Estudiamos su solicitud y, si nos interesa, le contactamos." },
+        { h3: "Con fotografías", p: "Use el formulario y adjunte unas fotografías nítidas de la pieza. Estudiamos su solicitud y, si nos interesa, le contactamos." },
         { h3: "En Madrid y toda España", p: "Somos anticuarios a domicilio: nos desplazamos por Madrid y por toda España." },
       ],
     },
@@ -145,7 +145,7 @@ export default [
       t: "doc", h1: "Política de privacidad",
       sections: [
         ["Responsable del tratamiento", `<p>El responsable es el titular identificado en el <a href="/aviso-legal/">aviso legal</a>. Puede contactar a través del <a href="/contacto/#formulario">formulario de contacto</a>.</p>`],
-        ["Qué datos tratamos y para qué", "<p>Cuando solicita una tasación o nos escribe, tratamos los datos que usted facilita (nombre, medio de contacto, descripción y fotografías de la pieza) para responder a su solicitud, valorar la pieza y, en su caso, formular una oferta de compra.</p>"],
+        ["Qué datos tratamos y para qué", "<p>Cuando solicita una tasación o nos escribe, tratamos los datos que usted facilita (nombre y apellidos, correo electrónico, teléfono, código postal y fotografías de la pieza) para responder a su solicitud, valorar la pieza y, en su caso, formular una oferta de compra.</p>"],
         ["Base jurídica y conservación", "<p>La base jurídica es su consentimiento y la aplicación de medidas precontractuales a su petición. Conservamos los datos el tiempo necesario para atender su solicitud y durante los plazos legales aplicables.</p>"],
         ["Servicio de formularios", "<p>El formulario de contacto se presta a través de Tally, que actúa como encargado del tratamiento. Los datos que usted introduce se transmiten a ese servicio para que nos lleguen. Consulte su política de privacidad para más información.</p>"],
         ["Sus derechos", "<p>Puede ejercer sus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiéndonos a través del formulario de contacto. Si considera que no hemos tratado sus datos correctamente, puede reclamar ante la autoridad de protección de datos competente.</p>"],

@@ -47,7 +47,7 @@ export default [{
       h2: "Cómo <em>funciona</em>",
       intro: "Un proceso corto y sin compromiso, con una sola persona de contacto desde el primer mensaje.",
       items: [
-        { h3: "Formulario y fotografías", p: "Rellene el formulario y adjunte unas fotografías nítidas de sus piezas, con todo lo que sepa de su historia." },
+        { h3: "Formulario y fotografías", p: "Rellene el formulario y adjunte unas fotografías nítidas de sus piezas." },
         { h3: "Estudio de su solicitud", p: "Nuestros anticuarios la estudian: identificación, época, autoría, estado de conservación, rareza y demanda del mercado." },
         { h3: "Le contactamos", p: "Si su solicitud nos interesa, un anticuario le llama para hablar de los siguientes pasos, en Madrid o en cualquier punto de España." },
       ],
@@ -57,7 +57,7 @@ export default [{
       h2: "Anticuarios a <em>domicilio</em>",
       paras: [
         "Trabajamos siempre a domicilio, en Madrid y en toda España. Estudiamos su solicitud y, si la pieza nos interesa, la examinamos en persona, le explicamos qué es y qué puede valer y, si quiere vender, le hacemos una oferta.",
-        "Todo lo que nos cuenta, la pieza, su propietario y su dirección, se trata con reserva.",
+        "Todo lo que nos envía, la pieza, su propietario y su dirección, se trata con reserva.",
       ],
       list: ["Valoración por escrito cuando la necesita", "Sin intermediarios entre usted y quien compra", "Sin compromiso: usted decide si vende"],
       img: "bronce-hercules",

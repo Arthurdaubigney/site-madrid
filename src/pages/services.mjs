@@ -83,7 +83,7 @@ export default [
       t: "split", side: "right", ratio: "portrait",
       h2: "Vender una antigüedad sin salir de casa",
       paras: [
-        "Nos cuenta qué tiene, estudiamos su solicitud y, si nos interesa, examinamos la pieza y le hacemos una oferta por ella o por el conjunto. Así evita desplazamientos, plazos de subasta y la incertidumbre de una venta entre particulares.",
+        "Nos envía el formulario con fotografías, estudiamos su solicitud y, si nos interesa, examinamos la pieza y le hacemos una oferta por ella o por el conjunto. Así evita desplazamientos, plazos de subasta y la incertidumbre de una venta entre particulares.",
         "Si la oferta no le convence, no pasa nada: la tasación y la compra son independientes y usted decide.",
       ],
       list: ["Una sola persona de contacto", "Oferta por escrito y sin presión", "Retirada de las piezas coordinada con usted"],
@@ -107,7 +107,7 @@ export default [
     {
       t: "steps", h2: "Cómo se desarrolla una compra",
       items: [
-        { h3: "Formulario y fotografías", p: "Rellene el formulario y adjunte unas fotografías nítidas de sus piezas, con todo lo que sepa de su historia." },
+        { h3: "Formulario y fotografías", p: "Rellene el formulario y adjunte unas fotografías nítidas de sus piezas." },
         { h3: "Estudio de su solicitud", p: "Nuestros anticuarios la estudian: identificación, época, autoría, estado de conservación, rareza y demanda del mercado." },
         { h3: "Le contactamos", p: "Si su solicitud nos interesa, un anticuario le llama. Tras examinar la pieza, le presentamos una oferta por escrito y usted decide." },
       ],
@@ -153,7 +153,7 @@ export default [
     {
       t: "steps", id: "proceso", h2: "Cómo trabajamos en una herencia",
       items: [
-        { h3: "Formulario y fotografías", p: "Cuéntenos qué hay en la vivienda, quiénes intervienen en el reparto y adjunte fotografías de lo que quiera que veamos." },
+        { h3: "Formulario y fotografías", p: "Rellene el formulario y adjunte unas fotografías nítidas de lo que quiera que veamos de la vivienda." },
         { h3: "Estudio de su solicitud", p: "Nuestros anticuarios estudian lo que nos envía: identificación, época, autoría, estado, rareza y demanda del mercado." },
         { h3: "Le contactamos", p: "Si la herencia nos interesa, un anticuario le llama para acordar el inventario, la valoración y, si lo desean, la compra y el vaciado." },
       ],
