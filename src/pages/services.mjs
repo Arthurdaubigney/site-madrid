@@ -3,14 +3,14 @@ import { P, FAQ, crumb, stepsTasacion, PLACES } from "./shared.mjs";
 export default [
 {
   path: P.tasacion,
-  title: "Tasación de antigüedades a domicilio en Madrid y España",
-  description: "Tasación de antigüedades a domicilio en Madrid y toda España: muebles, cuadros, plata, joyas y monedas. Estudio de su solicitud gratuito y sin compromiso.",
+  title: "Tasación y compra de antigüedades en Madrid | Aldaba",
+  description: "Tasación y compra de antigüedades en Madrid y toda España: muebles, cuadros, plata, joyas y monedas. Estudio de su solicitud gratuito y sin compromiso.",
   crumbs: crumb(["Tasación de antigüedades", P.tasacion]),
-  service: { name: "Tasación de antigüedades a domicilio", type: "Tasación de antigüedades", free: true },
+  service: { name: "Tasación y compra de antigüedades", type: "Tasación de antigüedades", free: true },
   hero: {
-    eyebrow: "Anticuarios a domicilio",
-    h1: "Tasación de antigüedades a domicilio en <em>Madrid</em>",
-    lead: "Tasamos muebles, cuadros, joyas, monedas y objetos antiguos a domicilio. Rellene el formulario con unas fotografías: estudiamos su solicitud, sin coste ni compromiso, y si nos interesa le contactamos.",
+    eyebrow: "Tasación de antigüedades",
+    h1: "Tasación y compra de antigüedades en <em>Madrid</em>",
+    lead: "Tasamos y compramos muebles, cuadros, joyas, monedas y objetos antiguos en Madrid y en toda España. Rellene el formulario con unas fotografías: estudiamos su solicitud, sin coste ni compromiso, y si nos interesa le contactamos.",
     img: "secreter-weisweiler", ratio: "portrait",
     secondary: ["Cómo funciona", "#como"],
     phone: true,
@@ -31,7 +31,7 @@ export default [
       h2: "Cómo valoramos una pieza",
       items: [
         { h3: "Estudio de su solicitud", p: "Con las fotografías y los datos que nos envía, vemos si la pieza puede interesarnos. Es gratuito y sin compromiso." },
-        { h3: "Examen en persona", p: "Si la pieza nos interesa, la examinamos en su domicilio y la fotografiamos. Es entonces cuando determinamos su valor." },
+        { h3: "Examen en persona", p: "Si la pieza nos interesa, la examinamos en persona y la fotografiamos. Es entonces cuando determinamos su valor." },
         { h3: "Informe de valoración", p: "Documento por escrito para seguros, herencias, particiones, donaciones o ventas. Se presupuesta antes de empezar." },
       ],
     },
@@ -57,7 +57,7 @@ export default [
       items: [
         { label: "Compra de antigüedades", p: "Si después de la tasación quiere vender, le hacemos una oferta.", href: P.compra },
         { label: "Tasación de herencias", p: "Inventario y valoración de los bienes de una herencia.", href: P.herencias },
-        { label: "Anticuarios a domicilio en la Comunidad de Madrid", p: "Madrid capital y toda la región.", href: P.comunidad },
+        { label: "Tasación y compra en Madrid y su Comunidad", p: "Madrid capital y toda la región.", href: P.comunidad },
       ],
     },
   ],
@@ -66,14 +66,14 @@ export default [
 
 {
   path: P.compra,
-  title: "Compra de antigüedades a domicilio en Madrid y toda España",
-  description: "Compramos antigüedades, cuadros, plata, joyas, monedas y muebles antiguos a domicilio en Madrid y toda España. Oferta directa, sin intermediarios y discreta.",
+  title: "Compramos antigüedades en Madrid y toda España | Aldaba",
+  description: "Compramos antigüedades en Madrid y toda España: cuadros, plata, joyas, monedas y muebles antiguos. Oferta directa, sin intermediarios y con discreción.",
   crumbs: crumb(["Compra de antigüedades", P.compra]),
-  service: { name: "Compra de antigüedades a domicilio", type: "Compra de antigüedades" },
+  service: { name: "Compra de antigüedades", type: "Compra de antigüedades" },
   hero: {
-    eyebrow: "Compra directa a domicilio",
-    h1: "Compra de antigüedades a domicilio en <em>Madrid y toda España</em>",
-    lead: "Somos anticuarios y compramos en su casa: muebles, cuadros, plata, bronces, porcelana, joyas, monedas, pieles y objetos de colección. Le presentamos una oferta clara, sin intermediarios y con discreción.",
+    eyebrow: "Compra directa",
+    h1: "Compramos antigüedades en <em>Madrid y toda España</em>",
+    lead: "Somos anticuarios y compramos muebles, cuadros, plata, bronces, porcelana, joyas, monedas, pieles y objetos de colección. Le presentamos una oferta clara, sin intermediarios y con discreción.",
     img: "sopera-percier", ratio: "portrait",
     secondary: ["Ver qué compramos", "#que-compramos"],
     phone: true,
@@ -81,9 +81,9 @@ export default [
   blocks: [
     {
       t: "split", side: "right", ratio: "portrait",
-      h2: "Vender una antigüedad sin salir de casa",
+      h2: "Vender una antigüedad con facilidad",
       paras: [
-        "Nos envía el formulario con fotografías, estudiamos su solicitud y, si nos interesa, examinamos la pieza y le hacemos una oferta por ella o por el conjunto. Así evita desplazamientos, plazos de subasta y la incertidumbre de una venta entre particulares.",
+        "Nos envía el formulario con fotografías, estudiamos su solicitud y, si nos interesa, examinamos la pieza y le hacemos una oferta por ella o por el conjunto. Así evita plazos de subasta y la incertidumbre de una venta entre particulares.",
         "Si la oferta no le convence, no pasa nada: la tasación y la compra son independientes y usted decide.",
       ],
       list: ["Una sola persona de contacto", "Oferta por escrito y sin presión", "Retirada de las piezas coordinada con usted"],
@@ -128,13 +128,13 @@ export default [
 {
   path: P.herencias,
   title: "Tasación de herencias y vaciado de viviendas en Madrid",
-  description: "Tasación de herencias a domicilio en Madrid y toda España: inventario, valoración y compra de lo que tiene valor, y vaciado de la vivienda con discreción.",
+  description: "Tasación de herencias en Madrid y toda España: inventario, valoración y compra de lo que tiene valor, y vaciado de la vivienda con discreción.",
   crumbs: crumb(["Tasación de herencias", P.herencias]),
   service: { name: "Tasación de herencias y vaciado de viviendas", type: "Tasación de bienes de herencias", free: true },
   hero: {
     eyebrow: "Herencias y vaciado de viviendas",
     h1: "Tasación de herencias y vaciado de viviendas en <em>Madrid</em>",
-    lead: "Vamos a la vivienda, inventariamos y valoramos lo que tiene interés, compramos lo que quiera vender y nos ocupamos del vaciado. Con respeto por la familia y con discreción.",
+    lead: "Inventariamos y valoramos lo que tiene interés, compramos lo que quiera vender y nos ocupamos del vaciado. Con respeto por la familia y con discreción.",
     img: "salon-burdeos", ratio: "portrait",
     secondary: ["Cómo trabajamos", "#proceso"],
     phone: true,

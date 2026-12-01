@@ -2,26 +2,26 @@ import { P, FAQ, PLACES } from "./shared.mjs";
 
 export default [{
   path: "/",
-  title: "Anticuarios a domicilio en Madrid y toda España | Aldaba",
-  description: "Somos anticuarios a domicilio: tasación gratuita, compra de muebles, cuadros, joyas y antigüedades, y valoración de herencias en Madrid y toda España.",
+  title: "Anticuarios en toda España | Compramos antigüedades | Aldaba",
+  description: "Anticuarios en toda España: compramos antigüedades en Madrid y toda España, muebles, cuadros, joyas y monedas. Tasación gratuita y valoración de herencias.",
   ogImage: "salon-tesse",
   crumbs: [],
   hero: {
-    eyebrow: "Compra y tasación de antigüedades",
-    h1: "Anticuarios a domicilio en <em>Madrid y toda España</em>",
-    lead: "Somos anticuarios a domicilio. Valoramos y compramos muebles, cuadros, plata, bronces, porcelana, joyas, monedas y pieles antiguas en Madrid, en la Comunidad y en toda España.",
+    eyebrow: "Tasación y compra de antigüedades en Madrid",
+    h1: "Anticuarios en <em>toda España</em>",
+    lead: "Compramos antigüedades en Madrid y toda España: muebles, cuadros, plata, bronces, porcelana, joyas, monedas y pieles antiguas. Rellene el formulario con unas fotografías y le contactamos.",
     img: "salon-tesse",
     secondary: ["Qué compramos", P.compra],
-    facts: ["Tasación gratuita a domicilio", "Nos desplazamos a toda España", "Compra directa y discreta"],
+    facts: ["Tasación gratuita", "Madrid y toda España", "Compra directa y discreta"],
     phone: true,
   },
   blocks: [
     {
       t: "links", id: "servicios",
       h2: "Tasación, <em>compra</em> y herencias",
-      intro: "Tres servicios, siempre a domicilio: vemos cada pieza en su casa y le decimos con claridad lo que vale.",
+      intro: "Tres servicios con un mismo criterio: estudiar cada pieza y decirle con claridad lo que vale.",
       items: [
-        { label: "Tasación de antigüedades a domicilio", p: "Muebles, cuadros, plata, joyas y objetos de colección, con valoración por escrito si la necesita.", href: P.tasacion },
+        { label: "Tasación de antigüedades", p: "Muebles, cuadros, plata, joyas y objetos de colección, con valoración por escrito si la necesita.", href: P.tasacion },
         { label: "Compra directa de antigüedades", p: "Una oferta clara por la pieza o por el conjunto, sin intermediarios y con discreción.", href: P.compra },
         { label: "Herencias y vaciado de viviendas", p: "Inventario, valoración para el reparto, compra de lo que tiene valor y vaciado de la vivienda.", href: P.herencias },
       ],
@@ -54,9 +54,9 @@ export default [{
     },
     {
       t: "split", id: "anticuarios", moment: true, side: "right", ratio: "portrait",
-      h2: "Anticuarios a <em>domicilio</em>",
+      h2: "Anticuarios en <em>toda España</em>",
       paras: [
-        "Trabajamos siempre a domicilio, en Madrid y en toda España. Estudiamos su solicitud y, si la pieza nos interesa, la examinamos en persona, le explicamos qué es y qué puede valer y, si quiere vender, le hacemos una oferta.",
+        "Trabajamos en Madrid y en toda España. Estudiamos su solicitud y, si la pieza nos interesa, la examinamos en persona, le explicamos qué es y qué puede valer y, si quiere vender, le hacemos una oferta.",
         "Todo lo que nos envía, la pieza, su propietario y su dirección, se trata con reserva.",
       ],
       list: ["Valoración por escrito cuando la necesita", "Sin intermediarios entre usted y quien compra", "Sin compromiso: usted decide si vende"],

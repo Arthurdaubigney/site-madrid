@@ -5,29 +5,29 @@ import { allImages } from "../images.mjs";
 const creditRows = Object.entries(allImages()).filter(([, m]) => m.credit).map(([, m]) => `<li><a href="${m.credit.page}" rel="noopener">${m.alt}</a>. ${m.credit.by.replace(/</g, "&lt;")}, licencia ${m.credit.licence}.</li>`).join("");
 
 const faqAll = [
-  FAQ.gratis, FAQ.domicilio, FAQ.local, FAQ.fotos, FAQ.discrecion, FAQ.vender, FAQ.valor, FAQ.herencia, FAQ.espana, FAQ.procedencia, FAQ.restauradas,
+  FAQ.gratis, FAQ.domicilio, FAQ.fotos, FAQ.discrecion, FAQ.vender, FAQ.valor, FAQ.herencia, FAQ.espana, FAQ.procedencia, FAQ.restauradas,
 ];
 
 export default [
 {
   path: P.nosotros,
-  title: "Quiénes somos | Anticuarios a domicilio en Madrid | Aldaba",
-  description: "Somos anticuarios y trabajamos siempre a domicilio en Madrid y en toda España: estudiamos, valoramos y compramos antigüedades con discreción y claridad.",
+  title: "Quiénes somos | Anticuarios en toda España | Aldaba",
+  description: "Somos anticuarios y trabajamos en Madrid y en toda España: estudiamos, valoramos y compramos antigüedades con discreción, claridad y sin compromiso.",
   schema: "about",
   crumbs: crumb(["Quiénes somos", P.nosotros]),
   hero: {
     eyebrow: "Quiénes somos",
-    h1: "Somos anticuarios a <em>domicilio</em>",
-    lead: "Compramos y valoramos antigüedades a domicilio en Madrid y en toda España. No tenemos tienda: trabajamos a domicilio, examinamos cada pieza donde está y hablamos con claridad.",
+    h1: "Somos anticuarios en <em>toda España</em>",
+    lead: "Compramos y valoramos antigüedades en Madrid y en toda España. Estudiamos cada pieza con atención y hablamos con claridad.",
     img: "salon-tesse", ratio: "portrait",
     phone: true,
   },
   blocks: [
     {
       t: "split", side: "right", ratio: "portrait", moment: false,
-      h2: "Anticuarios a domicilio",
+      h2: "Anticuarios en toda España",
       paras: [
-        "Trabajamos siempre en casa del cliente. Eso nos permite ver las piezas en su lugar y evitarle desplazamientos y trámites.",
+        "Trabajamos en Madrid y en toda España. Estudiamos cada pieza con atención y le decimos con claridad lo que vemos.",
         "Atendemos a particulares y familias que quieren saber qué tienen en casa, vender una pieza, valorar una colección o repartir una herencia: muebles, cuadros, plata, bronces, porcelana, joyas, monedas, pieles y objetos de colección.",
       ],
       img: "busto-moro",
@@ -48,7 +48,7 @@ export default [
     {
       t: "links", alt: true, h2: "Nuestros servicios",
       items: [
-        { label: "Tasación de antigüedades", p: "A domicilio, con valoración por escrito si la necesita.", href: P.tasacion },
+        { label: "Tasación de antigüedades", p: "Con valoración por escrito si la necesita.", href: P.tasacion },
         { label: "Compra de antigüedades", p: "Oferta directa y sin intermediarios.", href: P.compra },
         { label: "Tasación de herencias", p: "Inventario, valoración y vaciado de la vivienda.", href: P.herencias },
       ],
@@ -58,13 +58,13 @@ export default [
 {
   path: P.faq,
   title: "Preguntas frecuentes sobre tasación de antigüedades | Aldaba",
-  description: "Respuestas a las preguntas más habituales sobre tasación, compra y venta de antigüedades a domicilio en Madrid y toda España: coste, discreción y herencias.",
+  description: "Respuestas a las preguntas más habituales sobre tasación, compra y venta de antigüedades en Madrid y toda España: coste, discreción y herencias.",
   schema: "faq",
   crumbs: crumb(["Preguntas frecuentes", P.faq]),
   hero: {
     eyebrow: "Preguntas frecuentes",
     h1: "Preguntas frecuentes sobre tasación y compra de antigüedades",
-    lead: "Respuestas claras a lo que más nos preguntan sobre el coste, el trabajo a domicilio, la discreción, las herencias y la venta de antigüedades.",
+    lead: "Respuestas claras a lo que más nos preguntan sobre el coste, dónde trabajamos, la discreción, las herencias y la venta de antigüedades.",
     img: "sevres-elefante", ratio: "portrait",
   },
   blocks: [],
@@ -73,8 +73,8 @@ export default [
 },
 {
   path: P.contacto,
-  title: "Contacto | Anticuarios a domicilio en Madrid y España | Aldaba",
-  description: "Contacte con nosotros para pedir una tasación gratuita de antigüedades a domicilio en Madrid y toda España. Llámenos o escríbanos con fotografías de la pieza.",
+  title: "Contacto | Tasación y compra de antigüedades | Aldaba",
+  description: "Contacte con nosotros para pedir una tasación gratuita de antigüedades en Madrid y toda España. Llámenos o escríbanos con fotografías de la pieza.",
   schema: "contact",
   crumbs: crumb(["Contacto", P.contacto]),
   hero: {
@@ -89,7 +89,7 @@ export default [
       items: [
         { h3: "Por teléfono", p: `Llame al <a href="${phoneHref(PHONES[0])}">${phoneText(PHONES[0])}</a> o al <a href="${phoneHref(PHONES[1])}">${phoneText(PHONES[1])}</a> y le atendemos.` },
         { h3: "Con fotografías", p: "Use el formulario y adjunte unas fotografías nítidas de la pieza. Estudiamos su solicitud y, si nos interesa, le contactamos." },
-        { h3: "En Madrid y toda España", p: "Somos anticuarios a domicilio: nos desplazamos por Madrid y por toda España." },
+        { h3: "En Madrid y toda España", p: "Trabajamos en Madrid y en toda España." },
       ],
     },
   ],
@@ -118,8 +118,8 @@ export default [
 },
 {
   path: P.creditos,
-  title: "Créditos de las fotografías | Aldaba Anticuarios a domicilio",
-  description: "Autores, licencias y procedencia de las fotografías de Aldaba Anticuarios, anticuarios a domicilio: Metropolitan Museum of Art (CC0) y Wikimedia Commons.",
+  title: "Créditos de las fotografías | Aldaba Anticuarios, toda España",
+  description: "Autores, licencias y procedencia de las fotografías de Aldaba Anticuarios, anticuarios en toda España: Metropolitan Museum of Art (CC0) y Wikimedia Commons.",
   form: false, bare: true,
   crumbs: crumb(["Créditos de las fotografías", P.creditos]),
   hero: { img: "salon-tesse" },
@@ -135,7 +135,7 @@ export default [
 },
 {
   path: "/politica-de-privacidad/",
-  title: "Política de privacidad | Aldaba Anticuarios, a domicilio",
+  title: "Política de privacidad | Aldaba Anticuarios, toda España",
   description: "Política de privacidad de Aldaba Anticuarios: qué datos trata el formulario de contacto, con qué finalidad, durante cuánto tiempo y cómo ejercer sus derechos.",
   form: false, bare: true,
   crumbs: crumb(["Política de privacidad", "/politica-de-privacidad/"]),

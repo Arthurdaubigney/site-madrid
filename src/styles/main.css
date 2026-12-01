@@ -430,3 +430,8 @@ a.card:hover{border-color:var(--gold)}
   .phones>span[aria-hidden]{display:none}
   .phones a{margin-right:16px}
 }
+@media (max-width:639px){
+  .hero__phone,.form__tel,.foot__tel{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px}
+  .phones{display:inline-flex;flex-wrap:wrap;column-gap:18px}
+  .phones a{margin-right:0}
+}

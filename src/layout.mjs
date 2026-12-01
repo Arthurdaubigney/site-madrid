@@ -18,14 +18,14 @@ export const businessNode = (page) => ({
   url: abs("/"),
   image: abs(`/img/${page?.ogImage || "salon-tesse"}-1200.webp`),
   description:
-    "Anticuarios a domicilio en Madrid y toda España: tasación, compra de antigüedades, muebles, cuadros y joyas, y valoración de herencias con discreción.",
+    "Anticuarios en toda España: tasación y compra de antigüedades, muebles, cuadros y joyas en Madrid y toda España, y valoración de herencias con discreción.",
   telephone: `+34 ${PHONES[0].slice(0, 3)} ${PHONES[0].slice(3, 6)} ${PHONES[0].slice(6)}`,
   contactPoint: PHONES.map((n) => ({ "@type": "ContactPoint", telephone: `+34 ${n.slice(0, 3)} ${n.slice(3, 6)} ${n.slice(6)}`, contactType: "atención al cliente", areaServed: "ES", availableLanguage: ["es"] })),
   areaServed,
   knowsAbout: ["Antigüedades", "Muebles antiguos", "Vargueños y muebles renacentistas españoles", "Pintura antigua", "Plata antigua", "Bronces y esculturas", "Porcelana antigua", "Relojes antiguos", "Joyería española", "Numismática española", "Pieles y abrigos de piel"],
   makesOffer: [
-    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Tasación de antigüedades a domicilio", serviceType: "Tasación de antigüedades" }, price: "0", priceCurrency: "EUR", description: "Estudio de la solicitud gratuito y sin compromiso" },
-    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Compra de antigüedades a domicilio", serviceType: "Compra de antigüedades" } },
+    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Tasación de antigüedades", serviceType: "Tasación de antigüedades" }, price: "0", priceCurrency: "EUR", description: "Estudio de la solicitud gratuito y sin compromiso" },
+    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Compra de antigüedades", serviceType: "Compra de antigüedades" } },
     { "@type": "Offer", itemOffered: { "@type": "Service", name: "Tasación de herencias y vaciado de viviendas", serviceType: "Tasación de herencias" } },
   ],
 });

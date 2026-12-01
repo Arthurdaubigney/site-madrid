@@ -38,7 +38,7 @@ export function header(current, formHref) {
   return `<header class="nav" id="top-nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
-    <a class="brand" href="/" aria-label="${esc(SITE.brand)}, inicio">${mark}<span class="brand__text"><span class="brand__name">${esc(SITE.short)}</span><span class="brand__sub">Anticuarios a domicilio</span></span></a>
+    <a class="brand" href="/" aria-label="${esc(SITE.brand)}, inicio">${mark}<span class="brand__text"><span class="brand__name">${esc(SITE.short)}</span><span class="brand__sub">Anticuarios en toda España</span></span></a>
     <nav class="nav__main" aria-label="Principal"><ul>${items}</ul></nav>
     <a class="nav__tel" href="${phoneHref(PHONES[0])}" aria-label="Llamar al ${phoneText(PHONES[0])}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span>${phoneText(PHONES[0])}</span></a>
     <a class="btn btn--primary nav__cta" href="${formHref}">${esc(CTA)}</a>
@@ -60,9 +60,9 @@ export function footer() {
   <div class="wrap">
     <div class="foot__top">
       <div class="foot__brand">
-        <a class="brand brand--foot" href="/" aria-label="${esc(SITE.brand)}, inicio">${mark}<span class="brand__text"><span class="brand__name">${esc(SITE.short)}</span><span class="brand__sub">Anticuarios a domicilio</span></span></a>
-        <p>Anticuarios a domicilio en Madrid y toda España. Tasación, compra de antigüedades y valoración de herencias, con discreción.</p>
-        <p class="foot__place">Anticuarios a domicilio en Madrid y toda España.</p>
+        <a class="brand brand--foot" href="/" aria-label="${esc(SITE.brand)}, inicio">${mark}<span class="brand__text"><span class="brand__name">${esc(SITE.short)}</span><span class="brand__sub">Anticuarios en toda España</span></span></a>
+        <p>Anticuarios en toda España. Tasación y compra de antigüedades y valoración de herencias, con discreción.</p>
+        <p class="foot__place">Tasación y compra de antigüedades en Madrid.</p>
         <p class="foot__tel">Teléfono: ${phoneLinks()}</p>
       </div>
       <div class="foot__col"><h3>Servicios</h3><ul>
@@ -117,7 +117,7 @@ export function tallyForm({ title = "Solicite su <em>tasación gratuita</em>", l
       <p class="lead">${esc(intro)}</p>
       <ul class="ticks">
         <li>Estudio de su solicitud gratuito y sin compromiso</li>
-        <li>Nos desplazamos por Madrid y toda España</li>
+        <li>Trabajamos en Madrid y toda España</li>
         <li>Confidencialidad absoluta sobre la pieza y su propietario</li>
       </ul>
       <p class="form__tel">También puede llamarnos: ${phoneLinks()}</p>
@@ -190,7 +190,7 @@ const blocks = {
   places(b) {
     const chips = b.chips.map((c) => `<li>${esc(c)}</li>`).join("") + `<li class="chip--more">${esc(b.more)}</li>`;
     const links = (b.links || []).map(([label, href], i) => button(label, href, i === 0 ? "primary" : "secondary", { arrowIcon: i === 0 })).join("");
-    return `${secOpen(b, " places")}<div class="wrap grid"><div class="places__text"><h2>${b.h2}</h2><p class="lead">${b.intro}</p><p class="actions">${links}</p></div><ul class="chips" aria-label="Ciudades por las que nos desplazamos">${chips}</ul></div></section>`;
+    return `${secOpen(b, " places")}<div class="wrap grid"><div class="places__text"><h2>${b.h2}</h2><p class="lead">${b.intro}</p><p class="actions">${links}</p></div><ul class="chips" aria-label="Ciudades en las que trabajamos">${chips}</ul></div></section>`;
   },
 
   doc(b) {
