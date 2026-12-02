@@ -135,7 +135,7 @@ export default [
     eyebrow: "Herencias y vaciado de viviendas",
     h1: "Tasación de herencias y vaciado de viviendas en <em>Madrid</em>",
     lead: "Inventariamos y valoramos lo que tiene interés, compramos lo que quiera vender y nos ocupamos del vaciado. Con respeto por la familia y con discreción.",
-    img: "salon-burdeos", ratio: "portrait",
+    img: "bargueno-valencia", ratio: "land",
     secondary: ["Cómo trabajamos", "#proceso"],
     phone: true,
   },

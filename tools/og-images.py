@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Genera public/og/<slug>.jpg (1200x630) para las vistas previas sociales a partir de public/img."""
-import os, glob
+import os, glob, json
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.makedirs(f"{ROOT}/public/og", exist_ok=True)
-for f in sorted(glob.glob(f"{ROOT}/public/img/*-1200.webp")):
-    slug = os.path.basename(f)[:-len("-1200.webp")]
+manifest = json.load(open(f"{ROOT}/src/data/images.json", encoding="utf-8"))
+for slug, m in sorted(manifest.items()):
+    f = f"{ROOT}/public/img/{slug}-{max(m['widths'])}.webp"
     im = Image.open(f).convert("RGB")
     w, h = im.size
     tw, th = 1200, 630

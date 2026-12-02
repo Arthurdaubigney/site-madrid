@@ -3,6 +3,7 @@ import { esc, header, footer, actionBar, phoneLinks, tallyForm, renderBlock, bre
 import { pic, imageInfo, ratioStyle, fitFor, frameRatio } from "./images.mjs";
 
 const abs = (p) => `${SITE.url}${p}`;
+const bigImg = (slug) => `/img/${slug}-${Math.max(...imageInfo(slug).widths)}.webp`;
 const BIZ_ID = `${SITE.url}/#negocio`;
 
 const areaServed = [
@@ -16,7 +17,7 @@ export const businessNode = (page) => ({
   "@id": BIZ_ID,
   name: SITE.brand,
   url: abs("/"),
-  image: abs(`/img/${page?.ogImage || "salon-tesse"}-1200.webp`),
+  image: abs(bigImg(page?.ogImage || "vargueno-taquillon")),
   description:
     "Anticuarios en toda España: tasación y compra de antigüedades, muebles, cuadros y joyas en Madrid y toda España, y valoración de herencias con discreción.",
   telephone: `+34 ${PHONES[0].slice(0, 3)} ${PHONES[0].slice(3, 6)} ${PHONES[0].slice(6)}`,
@@ -38,7 +39,7 @@ function schemaGraph(page) {
   if (page.path === "/") {
     graph.push({ "@type": "WebSite", "@id": `${SITE.url}/#web`, url: abs("/"), name: SITE.brand, inLanguage: SITE.lang, publisher: provider });
   }
-  const webPage = { "@type": page.schema === "contact" ? "ContactPage" : page.schema === "about" ? "AboutPage" : page.schema === "faq" ? "FAQPage" : "WebPage", "@id": `${url}#pagina`, url, name: page.title, description: page.description, inLanguage: SITE.lang, isPartOf: { "@id": `${SITE.url}/#web` }, about: provider, primaryImageOfPage: { "@type": "ImageObject", url: abs(`/img/${page.hero.img}-1200.webp`) } };
+  const webPage = { "@type": page.schema === "contact" ? "ContactPage" : page.schema === "about" ? "AboutPage" : page.schema === "faq" ? "FAQPage" : "WebPage", "@id": `${url}#pagina`, url, name: page.title, description: page.description, inLanguage: SITE.lang, isPartOf: { "@id": `${SITE.url}/#web` }, about: provider, primaryImageOfPage: { "@type": "ImageObject", url: abs(bigImg(page.hero.img)) } };
   if (page.faq) webPage.mainEntity = page.faq.map((f) => ({ "@type": "Question", name: f.q.replace(/<[^>]+>/g, ""), acceptedAnswer: { "@type": "Answer", text: f.a.replace(/<[^>]+>/g, "") } }));
   graph.push(webPage);
   if (page.service) {
