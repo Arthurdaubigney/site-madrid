@@ -51,15 +51,36 @@
     moments.forEach((m) => io.observe(m.parentElement));
   } else moments.forEach((m) => m.classList.add("is-in"));
 
-  // ── Cookies: elección guardada 12 meses; el formulario de Tally (tercero) solo se carga con consentimiento ──
+  // ── Cookies: elección por categorías guardada 12 meses. Tally y Google Ads (terceros) solo se cargan con consentimiento ──
   const KEY = "gac-cookies", YEAR = 365 * 24 * 3600 * 1000;
   const readChoice = () => {
     try {
       const c = JSON.parse(localStorage.getItem(KEY) || "null");
-      return c && Date.now() - c.t < YEAR ? c.v : null;
+      if (!c || Date.now() - c.t >= YEAR) return null;
+      // Compatibilidad con la versión anterior del aviso ("all" solo cubría el formulario)
+      if (c.v === "all") return { tally: true, ads: false };
+      if (c.v === "necessary" || c.v === "none") return { tally: false, ads: false };
+      return { tally: !!c.v.tally, ads: !!c.v.ads };
     } catch { return null; }
   };
   const saveChoice = (v) => { try { localStorage.setItem(KEY, JSON.stringify({ v, t: Date.now() })); } catch {} };
+
+  // Google Ads (gtag.js): consentimiento denegado por defecto (script en <head>); la etiqueta solo se carga con permiso
+  window.dataLayer = window.dataLayer || [];
+  const gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  let adsLoaded = false;
+  const loadAds = () => {
+    const id = $("#cookies") && $("#cookies").dataset.adsId;
+    if (adsLoaded || !id) return;
+    adsLoaded = true;
+    gtag("consent", "update", { ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted" });
+    gtag("js", new Date());
+    gtag("config", id);
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+    document.head.appendChild(s);
+  };
   const banner = $("#cookies");
   const frames = $$("iframe[data-tally-src]");
   const gates = $$("[data-tally-gate]");
@@ -93,24 +114,52 @@
       boxes.forEach((b) => io.observe(b));
     } else startTally();
   };
-  const announce = (v) => document.dispatchEvent(new CustomEvent("gac:consent", { detail: { thirdParty: v === "all" } }));
+  const announce = (c) => document.dispatchEvent(new CustomEvent("gac:consent", { detail: { tally: !!(c && c.tally), ads: !!(c && c.ads) } }));
+  const panel = banner && banner.querySelector("[data-cookie-panel]");
+  const configBtn = banner && banner.querySelector("[data-cookie-config]");
+  const optBox = (name) => banner && banner.querySelector(`[data-opt="${name}"]`);
+  const setPanel = (open) => {
+    if (!panel) return;
+    panel.hidden = !open;
+    configBtn.setAttribute("aria-expanded", String(open));
+    configBtn.textContent = open ? "Guardar selección" : "Configurar";
+  };
 
   const choice = readChoice();
   if (!choice && banner) banner.hidden = false;
-  if (choice === "all") startTallyWhenNear(); else gates.forEach((g) => { g.hidden = false; });
+  if (choice && choice.tally) startTallyWhenNear(); else gates.forEach((g) => { g.hidden = false; });
+  if (choice && choice.ads) loadAds();
   announce(choice);
 
+  const apply = (c) => {
+    saveChoice(c);
+    if (banner) banner.hidden = true;
+    setPanel(false);
+    if (c.tally) startTally(); else gates.forEach((g) => { g.hidden = tallyStarted; });
+    if (c.ads) loadAds();
+    else if (adsLoaded) {
+      // Retirar el permiso: se deniega y se recarga la página para que la etiqueta deje de cargarse
+      gtag("consent", "update", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+      location.reload();
+    }
+    announce(c);
+  };
   $$("[data-cookie]").forEach((btn) => btn.addEventListener("click", () => {
     const v = btn.dataset.cookie;
-    saveChoice(v);
-    if (banner) banner.hidden = true;
-    if (v === "all") startTally(); else gates.forEach((g) => { g.hidden = tallyStarted; });
-    announce(v);
+    apply(v === "all" ? { tally: true, ads: true } : { tally: false, ads: false });
   }));
+  if (configBtn) configBtn.addEventListener("click", () => {
+    if (panel.hidden) { setPanel(true); optBox("tally").focus(); return; }
+    apply({ tally: optBox("tally").checked, ads: optBox("ads").checked });
+  });
   $$("[data-cookie-settings]").forEach((btn) => btn.addEventListener("click", () => {
     if (!banner) return;
+    const c = readChoice() || { tally: false, ads: false };
+    optBox("tally").checked = c.tally;
+    optBox("ads").checked = c.ads;
     banner.hidden = false;
-    banner.querySelector("[data-cookie]").focus();
+    setPanel(true);
+    optBox("tally").focus();
   }));
   // Carga puntual del formulario, sin guardar el consentimiento
   $$("[data-tally-load]").forEach((btn) => btn.addEventListener("click", startTally));

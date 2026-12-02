@@ -108,6 +108,7 @@ export function renderPage(page, css, js) {
 <link rel="preload" href="/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 ${page.bare ? "" : `<link rel="preload" as="image" media="(min-width:1024px)" href="${heroSrc}" imagesrcset="${heroInfo.widths.map((w) => `/img/${page.hero.img}-${w}.webp ${w}w`).join(", ")}" imagesizes="(min-width:1024px) 44vw, 100vw" fetchpriority="high">`}
 <script>document.documentElement.classList.add("js")</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied"})</script>
 <style>${css}</style>
 <script type="application/ld+json">${JSON.stringify(schemaGraph(page))}</script>
 </head>

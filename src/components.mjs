@@ -1,4 +1,4 @@
-import { SITE, NAV, CTA, TALLY_FORM_ID, LEGAL, PHONES, phoneText, phoneHref } from "./config.mjs";
+import { SITE, NAV, CTA, TALLY_FORM_ID, GOOGLE_ADS_ID, LEGAL, PHONES, phoneText, phoneHref } from "./config.mjs";
 import { pic, ratioStyle, imageInfo, fitFor, frameRatio } from "./images.mjs";
 
 export const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -54,12 +54,18 @@ export function header(current, formHref) {
 
 /** Aviso de cookies: Aceptar y Rechazar con el mismo peso visual. Se muestra solo si no hay una elección guardada. */
 export function cookieBanner() {
-  return `<div class="cookies" id="cookies" role="dialog" aria-modal="false" aria-label="Aviso de cookies" hidden>
+  return `<div class="cookies" id="cookies" role="dialog" aria-modal="false" aria-label="Aviso de cookies" data-ads-id="${esc(GOOGLE_ADS_ID)}" hidden>
   <div class="cookies__box">
-    <p class="cookies__text"><strong>Cookies.</strong> Este sitio no usa cookies de seguimiento ni de publicidad. El formulario de contacto lo presta Tally, un servicio externo que puede instalar sus propias cookies si lo carga. Puede aceptar o rechazar esa carga. <a href="/politica-de-cookies/">Más información</a></p>
+    <p class="cookies__text"><strong>Cookies.</strong> Usamos cookies técnicas necesarias. Con su permiso, también cookies de terceros: Tally, que presta el formulario de contacto, y Google Ads, que mide la eficacia de nuestros anuncios. Puede aceptarlas, rechazarlas o elegir cuáles. <a href="/politica-de-cookies/">Más información</a></p>
+    <div class="cookies__panel" data-cookie-panel hidden>
+      <label class="cookies__opt"><input type="checkbox" checked disabled><span><strong>Necesarias.</strong> Recuerdan su elección sobre las cookies. Siempre activas.</span></label>
+      <label class="cookies__opt"><input type="checkbox" data-opt="tally"><span><strong>Formulario de contacto (Tally).</strong> Carga el formulario, un servicio externo que puede instalar sus propias cookies.</span></label>
+      <label class="cookies__opt"><input type="checkbox" data-opt="ads"><span><strong>Publicidad (Google Ads).</strong> Mide qué anuncios llevan a nuestra web. Google puede instalar cookies y tratar datos fuera del Espacio Económico Europeo.</span></label>
+    </div>
     <div class="cookies__actions">
-      <button type="button" class="btn btn--secondary" data-cookie="necessary">Rechazar</button>
-      <button type="button" class="btn btn--secondary" data-cookie="all">Aceptar</button>
+      <button type="button" class="btn btn--secondary" data-cookie="none">Rechazar todo</button>
+      <button type="button" class="btn btn--secondary" data-cookie-config aria-expanded="false">Configurar</button>
+      <button type="button" class="btn btn--secondary" data-cookie="all">Aceptar todo</button>
     </div>
   </div>
 </div>`;

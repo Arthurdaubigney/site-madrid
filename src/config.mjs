@@ -21,6 +21,10 @@ export const SITE = {
 // o compile con:  TALLY_FORM_ID=XXXXXX npm run build
 export const TALLY_FORM_ID = process.env.TALLY_FORM_ID || "PRzLpb";
 
+// ── Etiqueta de Google Ads (gtag.js) ───────────────────────────────────────
+// Solo se carga si el visitante acepta la categoría «Publicidad» del aviso de cookies.
+export const GOOGLE_ADS_ID = process.env.GOOGLE_ADS_ID || "AW-18503417665";
+
 // ── Datos legales (Aviso legal, LSSI) ──────────────────────────────────────
 // Estos datos aparecen ÚNICAMENTE en /aviso-legal/ (el correo, en ningún otro sitio de la web).
 // Los campos vacíos no se muestran. Datos del titular tomados del registro de empresas francés.

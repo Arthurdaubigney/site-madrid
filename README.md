@@ -63,9 +63,11 @@ Son piezas de museo que sirven de ilustración: **sustitúyalas por fotografías
 
 Mientras el dominio no esté conectado, las páginas ya declaran `https://www.grupo-anticuarios.es` como URL canónica, así que los buscadores no deben indexar la dirección `vercel.app`.
 
-## Cookies
+## Cookies y Google Ads
 
-- El sitio no usa cookies de seguimiento ni de publicidad. Solo guarda la elección del aviso en `localStorage` (clave `gac-cookies`, 12 meses).
-- El formulario de Tally (servicio de terceros) **no se carga** hasta que el visitante pulsa «Aceptar» o el botón «Cargar el formulario». «Aceptar» y «Rechazar» tienen el mismo peso visual.
-- Se puede reabrir con «Configurar cookies» en el pie. Página: `/politica-de-cookies/`.
-- Si más adelante se añade analítica o publicidad (por ejemplo Google Ads/Analytics), deben cargarse solo tras el evento `gac:consent` (`event.detail.thirdParty === true`) y habría que añadir una categoría propia en el aviso y en la política.
+- Cookies técnicas: solo se guarda la elección del aviso en `localStorage` (clave `gac-cookies`, 12 meses).
+- **Dos categorías de terceros, solo con permiso**: formulario de Tally y Google Ads. El aviso ofrece «Rechazar todo», «Configurar» y «Aceptar todo» con el mismo peso visual; «Configurar cookies» en el pie lo reabre.
+- **Google Ads** (`GOOGLE_ADS_ID` en `src/config.mjs`, hoy `AW-18503417665`): en el `<head>` solo se declara el consentimiento por defecto en `denied`. La etiqueta `gtag/js` se inserta desde `src/scripts/main.js` únicamente si el visitante acepta Publicidad; entonces se actualiza el consentimiento a `granted` y se ejecuta `gtag('config', ID)`. Al retirar el permiso, la página se recarga.
+- Importante: la etiqueta que se facilitó usaba `gtm.js?id=AW-…` (cargador de Tag Manager con un ID de Google Ads) y no incluía `gtag('config', …)`. Se sustituyó por la etiqueta oficial `gtag/js` + `config`.
+- Las conversiones (por ejemplo el envío del formulario) requieren además configurar la acción de conversión en Google Ads; el evento `gac:consent` (`detail.tally`, `detail.ads`) está disponible para engancharse.
+- Páginas relacionadas: `/politica-de-cookies/` y la sección «Publicidad (Google Ads)» de `/politica-de-privacidad/`.

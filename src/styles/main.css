@@ -479,3 +479,20 @@ a.card:hover{border-color:var(--gold)}
 .cookies__actions .btn{width:136px;min-width:136px;padding:0}
 @media (max-width:759px){.cookies__actions .btn{width:100%;min-width:0}}
 @media (max-width:1023px){.tally__gate .phones a{display:inline-block;padding:11px 3px;min-height:44px}}
+
+/* Aviso de cookies: texto, selección por categorías y tres acciones del mismo peso */
+.cookies__box{flex-direction:column;align-items:stretch;gap:var(--s4)}
+.cookies__actions{justify-content:flex-end}
+.cookies__actions .btn{width:150px;min-width:150px}
+.cookies__panel{display:grid;gap:var(--s3);border-top:1px solid var(--line);padding-top:var(--s4)}
+.cookies__panel[hidden]{display:none}
+.cookies__opt{display:flex;gap:var(--s3);align-items:flex-start;font-size:15px;line-height:1.5;cursor:pointer}
+.cookies__opt input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--accent)}
+.cookies__opt strong{font-weight:600}
+@media (max-width:759px){
+  .cookies{padding-top:var(--s2)}
+  .cookies__box{max-height:calc(100svh - 24px);overflow:auto}
+  .cookies__actions{display:grid;grid-template-columns:1fr 1fr}
+  .cookies__actions .btn{width:100%;min-width:0}
+  .cookies__actions [data-cookie-config]{grid-column:1/-1;order:3}
+}
