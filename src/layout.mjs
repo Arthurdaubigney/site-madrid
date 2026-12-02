@@ -112,7 +112,7 @@ ${page.bare ? "" : `<link rel="preload" as="image" media="(min-width:1024px)" hr
 <style>${css}</style>
 <script type="application/ld+json">${JSON.stringify(schemaGraph(page))}</script>
 </head>
-<body>
+<body${page.thanks ? ' class="is-thanks"' : ""}>
 ${header(page.path, page.formHref)}
 <main id="contenido">
 ${main}

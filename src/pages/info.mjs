@@ -117,6 +117,26 @@ export default [
   ],
 },
 {
+  path: "/gracias/",
+  title: "Gracias por su solicitud | Grupo Anticuarios",
+  description: "Hemos recibido su solicitud. La estudiaremos y, si nos interesa, nos pondremos en contacto con usted. No es necesario enviar más de un formulario.",
+  noindex: true, thanks: true, form: false, bare: true,
+  crumbs: [],
+  hero: { img: "goya-maria-luisa" },
+  blocks: [
+    {
+      t: "thanks", h1: "Gracias, hemos recibido su solicitud",
+      lead: "Nuestros anticuarios estudiarán la información y las fotografías que nos ha enviado. Si su solicitud nos interesa, nos pondremos en contacto con usted.",
+      steps: [
+        { h3: "Hemos recibido su formulario", p: "No necesita hacer nada más." },
+        { h3: "Estudiamos su solicitud", p: "Revisamos las fotografías y los datos que nos ha enviado." },
+        { h3: "Le contactamos", p: "Si su solicitud nos interesa, un anticuario le llamará o le escribirá." },
+      ],
+      note: "<strong>Un solo formulario es suficiente.</strong> Enviar varias solicitudes por la misma pieza no acelera la respuesta ni mejora su valoración: sus solicitudes se atienden por orden de recepción y las repetidas se descartan. Si desea añadir información o fotografías, llámenos y lo incorporamos a su solicitud.",
+    },
+  ],
+},
+{
   path: P.creditos,
   title: "Créditos de las fotografías | Grupo Anticuarios, toda España",
   description: "Autores, licencias y procedencia de las fotografías de Grupo Anticuarios, anticuarios en toda España: Metropolitan Museum of Art (CC0) y Wikimedia Commons.",

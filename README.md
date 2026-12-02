@@ -71,3 +71,9 @@ Mientras el dominio no esté conectado, las páginas ya declaran `https://www.gr
 - Importante: la etiqueta que se facilitó usaba `gtm.js?id=AW-…` (cargador de Tag Manager con un ID de Google Ads) y no incluía `gtag('config', …)`. Se sustituyó por la etiqueta oficial `gtag/js` + `config`.
 - Las conversiones (por ejemplo el envío del formulario) requieren además configurar la acción de conversión en Google Ads; el evento `gac:consent` (`detail.tally`, `detail.ads`) está disponible para engancharse.
 - Páginas relacionadas: `/politica-de-cookies/` y la sección «Publicidad (Google Ads)» de `/politica-de-privacidad/`.
+
+## Página de agradecimiento (/gracias/)
+
+- Página `noindex` (no aparece en el sitemap ni en buscadores) a la que se redirige tras enviar el formulario. Explica los pasos siguientes y que un solo formulario es suficiente. Oculta los botones «Solicitar tasación».
+- **Configuración en Tally**: en el formulario → *Settings* → *Redirect on completion* → `https://www.grupo-anticuarios.es/gracias/`.
+- Conversión de Google Ads: cuando se disponga de la etiqueta de conversión (`AW-18503417665/XXXX`), se dispara desde esta página y solo si el visitante aceptó la categoría Publicidad.

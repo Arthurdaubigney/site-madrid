@@ -219,6 +219,19 @@ const blocks = {
     return `${secOpen(b, " places")}<div class="wrap grid"><div class="places__text"><h2>${b.h2}</h2><p class="lead">${b.intro}</p><p class="actions">${links}</p></div><ul class="chips" aria-label="Ciudades en las que trabajamos">${chips}</ul></div></section>`;
   },
 
+  thanks(b) {
+    const steps = b.steps.map((s, i) => `<li class="step step--light"><span class="step__n" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><h3>${s.h3}</h3><p>${s.p}</p></li>`).join("");
+    return `<section class="sec thanks"><div class="wrap grid"><div class="thanks__box">
+      <span class="thanks__check" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M7 15.5l5.5 5.5L23 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h1>${esc(b.h1)}</h1>
+      <p class="lead">${esc(b.lead)}</p>
+      <ol class="steps steps--3 thanks__steps">${steps}</ol>
+      <p class="thanks__note">${b.note}</p>
+      <p class="actions">${button("Volver al inicio", "/", "primary")}${button("Qué compramos", "/compra-antiguedades-madrid/", "secondary", { arrowIcon: false })}</p>
+      <p class="thanks__phone">¿Prefiere hablar con nosotros? Llámenos: ${phoneLinks()}</p>
+    </div></div></section>`;
+  },
+
   doc(b) {
     const secs = b.sections.map(([h, html]) => `<h2>${esc(h)}</h2>${html}`).join("");
     return `<section class="sec doc"><div class="wrap grid"><div class="prose"><h1>${esc(b.h1)}</h1>${secs}</div></div></section>`;
