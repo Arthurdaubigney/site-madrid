@@ -51,31 +51,67 @@
     moments.forEach((m) => io.observe(m.parentElement));
   } else moments.forEach((m) => m.classList.add("is-in"));
 
-  // Tally: se carga su script cuando el formulario se acerca a la pantalla; él mismo asigna el iframe
-  // y ajusta su altura (dynamicHeight), así que no hay barra de desplazamiento interior.
+  // ── Cookies: elección guardada 12 meses; el formulario de Tally (tercero) solo se carga con consentimiento ──
+  const KEY = "gac-cookies", YEAR = 365 * 24 * 3600 * 1000;
+  const readChoice = () => {
+    try {
+      const c = JSON.parse(localStorage.getItem(KEY) || "null");
+      return c && Date.now() - c.t < YEAR ? c.v : null;
+    } catch { return null; }
+  };
+  const saveChoice = (v) => { try { localStorage.setItem(KEY, JSON.stringify({ v, t: Date.now() })); } catch {} };
+  const banner = $("#cookies");
   const frames = $$("iframe[data-tally-src]");
-  if (frames.length) {
-    let started = false;
-    const direct = () => frames.forEach((f) => { if (!f.src) f.src = f.dataset.tallySrc; });
-    const start = () => {
-      if (started) return;
-      started = true;
-      const s = document.createElement("script");
-      s.src = "https://tally.so/widgets/embed.js";
-      s.onload = () => (window.Tally ? window.Tally.loadEmbeds() : direct());
-      s.onerror = direct;
-      document.body.appendChild(s);
-    };
-    // Seguridad: si Tally no llega a ajustar la altura, el formulario sigue siendo utilizable con su propio desplazamiento.
-    frames.forEach((f) => f.addEventListener("load", () => setTimeout(() => {
-      if (f.offsetHeight === Number(f.getAttribute("height"))) {
-        f.setAttribute("scrolling", "yes");
-        f.style.height = "min(90vh, 900px)";
-      }
-    }, 5000)));
+  const gates = $$("[data-tally-gate]");
+
+  // Tally: su script asigna el iframe y ajusta su altura (dynamicHeight), sin barra de desplazamiento interior.
+  let tallyStarted = false;
+  const direct = () => frames.forEach((f) => { if (!f.src) f.src = f.dataset.tallySrc; });
+  const startTally = () => {
+    gates.forEach((g) => { g.hidden = true; });
+    frames.forEach((f) => { f.hidden = false; });
+    if (tallyStarted) return;
+    tallyStarted = true;
+    const s = document.createElement("script");
+    s.src = "https://tally.so/widgets/embed.js";
+    s.onload = () => (window.Tally ? window.Tally.loadEmbeds() : direct());
+    s.onerror = direct;
+    document.body.appendChild(s);
+  };
+  // Seguridad: si Tally no llega a ajustar la altura, el formulario sigue siendo utilizable con su propio desplazamiento.
+  frames.forEach((f) => f.addEventListener("load", () => setTimeout(() => {
+    if (f.offsetHeight === Number(f.getAttribute("height"))) {
+      f.setAttribute("scrolling", "yes");
+      f.style.height = "min(90vh, 900px)";
+    }
+  }, 5000)));
+  const startTallyWhenNear = () => {
+    frames.forEach((f) => { f.hidden = false; });
+    const boxes = $$("[data-tally]");
     if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { start(); io.disconnect(); } }, { rootMargin: "400px" });
-      frames.forEach((f) => io.observe(f));
-    } else start();
-  }
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { startTally(); io.disconnect(); } }, { rootMargin: "400px" });
+      boxes.forEach((b) => io.observe(b));
+    } else startTally();
+  };
+  const announce = (v) => document.dispatchEvent(new CustomEvent("gac:consent", { detail: { thirdParty: v === "all" } }));
+
+  const choice = readChoice();
+  if (!choice && banner) banner.hidden = false;
+  if (choice === "all") startTallyWhenNear(); else gates.forEach((g) => { g.hidden = false; });
+  announce(choice);
+
+  $$("[data-cookie]").forEach((btn) => btn.addEventListener("click", () => {
+    const v = btn.dataset.cookie;
+    saveChoice(v);
+    if (banner) banner.hidden = true;
+    if (v === "all") startTally(); else gates.forEach((g) => { g.hidden = tallyStarted; });
+    announce(v);
+  }));
+  $$("[data-cookie-settings]").forEach((btn) => btn.addEventListener("click", () => {
+    if (!banner) return;
+    banner.hidden = false;
+    banner.querySelector("[data-cookie]").focus();
+  }));
+  // Carga puntual del formulario, sin guardar el consentimiento
+  $$("[data-tally-load]").forEach((btn) => btn.addEventListener("click", startTally));
 })();

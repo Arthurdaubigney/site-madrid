@@ -134,6 +134,26 @@ export default [
   ],
 },
 {
+  path: "/politica-de-cookies/",
+  title: "Política de cookies y almacenamiento | Grupo Anticuarios",
+  description: "Política de cookies de Grupo Anticuarios: qué guarda este sitio, el servicio externo del formulario (Tally) y cómo aceptar, rechazar o cambiar su elección.",
+  form: false, bare: true,
+  crumbs: crumb(["Política de cookies", "/politica-de-cookies/"]),
+  hero: { img: "goya-maria-luisa" },
+  blocks: [
+    {
+      t: "doc", h1: "Política de cookies",
+      sections: [
+        ["Qué son las cookies", "<p>Las cookies y tecnologías similares son pequeños archivos o datos que un sitio web guarda en su navegador para recordar información o prestar un servicio.</p>"],
+        ["Qué guarda este sitio", "<p>Este sitio no utiliza cookies de seguimiento, de análisis ni de publicidad. Solo guarda en el almacenamiento local de su navegador su elección sobre este aviso, para no volver a preguntarle durante 12 meses. Es un dato técnico necesario para recordar su decisión.</p>"],
+        ["Servicio externo: formulario de contacto", "<p>El formulario de contacto lo presta Tally (tally.so). Si lo carga, Tally puede instalar sus propias cookies o identificadores en su navegador. Por eso el formulario no se carga hasta que usted acepta o lo solicita con el botón «Cargar el formulario». Si rechaza, puede contactarnos por teléfono. Puede consultar la política de privacidad de Tally en su sitio web.</p>"],
+        ["Cómo cambiar su elección", "<p>Puede cambiar su decisión en cualquier momento con el botón «Configurar cookies» del pie de página. También puede borrar los datos del sitio desde los ajustes de su navegador, lo que volverá a mostrar el aviso.</p>"],
+        ["Actualización", `<p>Esta política se actualizó por última vez en ${new Date().toLocaleDateString("es-ES", { month: "long", year: "numeric" })}.</p>`],
+      ],
+    },
+  ],
+},
+{
   path: "/politica-de-privacidad/",
   title: "Política de privacidad | Grupo Anticuarios, toda España",
   description: "Política de privacidad de Grupo Anticuarios: qué datos trata el formulario de contacto, con qué finalidad, durante cuánto tiempo y cómo ejercer sus derechos.",
@@ -149,7 +169,7 @@ export default [
         ["Base jurídica y conservación", "<p>La base jurídica es su consentimiento y la aplicación de medidas precontractuales a su petición. Conservamos los datos el tiempo necesario para atender su solicitud y durante los plazos legales aplicables.</p>"],
         ["Servicio de formularios", "<p>El formulario de contacto se presta a través de Tally, que actúa como encargado del tratamiento. Los datos que usted introduce se transmiten a ese servicio para que nos lleguen. Consulte su política de privacidad para más información.</p>"],
         ["Sus derechos", "<p>Puede ejercer sus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiéndonos a través del formulario de contacto. Si considera que no hemos tratado sus datos correctamente, puede reclamar ante la autoridad de protección de datos competente.</p>"],
-        ["Cookies", "<p>Este sitio no utiliza cookies de seguimiento ni de publicidad. Las tipografías se sirven desde el propio sitio, sin conexiones a terceros.</p>"],
+        ["Cookies", "<p>Este sitio no utiliza cookies de seguimiento ni de publicidad. Encontrará los detalles en la <a href='/politica-de-cookies/'>política de cookies</a>.</p>"],
       ],
     },
   ],

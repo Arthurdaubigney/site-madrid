@@ -52,6 +52,19 @@ export function header(current, formHref) {
 </header>`;
 }
 
+/** Aviso de cookies: Aceptar y Rechazar con el mismo peso visual. Se muestra solo si no hay una elección guardada. */
+export function cookieBanner() {
+  return `<div class="cookies" id="cookies" role="dialog" aria-modal="false" aria-label="Aviso de cookies" hidden>
+  <div class="cookies__box">
+    <p class="cookies__text"><strong>Cookies.</strong> Este sitio no usa cookies de seguimiento ni de publicidad. El formulario de contacto lo presta Tally, un servicio externo que puede instalar sus propias cookies si lo carga. Puede aceptar o rechazar esa carga. <a href="/politica-de-cookies/">Más información</a></p>
+    <div class="cookies__actions">
+      <button type="button" class="btn btn--secondary" data-cookie="necessary">Rechazar</button>
+      <button type="button" class="btn btn--secondary" data-cookie="all">Aceptar</button>
+    </div>
+  </div>
+</div>`;
+}
+
 // ── Pie ────────────────────────────────────────────────────────────────────
 export function footer() {
   const cats = NAV[1].children.map((c) => `<li><a href="${c.href}">${esc(c.label)}</a></li>`).join("");
@@ -83,6 +96,8 @@ export function footer() {
       <span>© ${SITE.year} ${esc(SITE.brand)}</span>
       <a href="/aviso-legal/">Aviso legal</a>
       <a href="/politica-de-privacidad/">Privacidad</a>
+      <a href="/politica-de-cookies/">Cookies</a>
+      <button type="button" class="foot__cookies" data-cookie-settings>Configurar cookies</button>
       <a class="foot__credit" href="/creditos-fotograficos/">Créditos de las fotografías: Metropolitan Museum of Art (CC0) y Wikimedia Commons</a>
     </div>
   </div>
@@ -101,7 +116,12 @@ export function tallyForm({ title = "Solicite su <em>tasación gratuita</em>", l
     "Rellene el formulario y adjunte unas fotografías nítidas de su pieza. Estudiamos su solicitud y, si nos interesa, le contactamos para acordar los siguientes pasos, sin coste ni compromiso.";
   const frame = TALLY_FORM_ID
     ? `<div class="tally" data-tally>
-        <iframe data-tally-src="https://tally.so/embed/${esc(TALLY_FORM_ID)}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="560" scrolling="no" title="Formulario de solicitud de tasación gratuita" frameborder="0" marginheight="0" marginwidth="0"></iframe>
+        <div class="tally__gate" data-tally-gate hidden>
+          <h3>Formulario de contacto</h3>
+          <p>Este formulario lo ofrece Tally, un servicio externo que puede instalar sus propias cookies. Para usarlo, cárguelo con un clic. Si lo prefiere, llámenos: ${phoneLinks()}.</p>
+          <p class="actions"><button class="btn btn--primary" type="button" data-tally-load>Cargar el formulario</button><a class="btn btn--secondary" href="/politica-de-cookies/">Política de cookies</a></p>
+        </div>
+        <iframe hidden data-tally-src="https://tally.so/embed/${esc(TALLY_FORM_ID)}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="560" scrolling="no" title="Formulario de solicitud de tasación gratuita" frameborder="0" marginheight="0" marginwidth="0"></iframe>
         <noscript><p>Active JavaScript para ver el formulario o escríbanos a <a href="mailto:${SITE.email}">${SITE.email}</a>.</p></noscript>
       </div>`
     : `<div class="tally tally--fallback" data-tally>

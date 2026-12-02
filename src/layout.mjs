@@ -1,5 +1,5 @@
 import { SITE, CTA, PHONES } from "./config.mjs";
-import { esc, header, footer, actionBar, phoneLinks, tallyForm, renderBlock, breadcrumbs, button, arrow } from "./components.mjs";
+import { esc, header, footer, actionBar, cookieBanner, phoneLinks, tallyForm, renderBlock, breadcrumbs, button, arrow } from "./components.mjs";
 import { pic, imageInfo, ratioStyle, fitFor, frameRatio } from "./images.mjs";
 
 const abs = (p) => `${SITE.url}${p}`;
@@ -118,6 +118,7 @@ ${main}
 </main>
 ${footer()}
 ${actionBar(page.formHref)}
+${cookieBanner()}
 <script src="${js}" defer></script>
 </body>
 </html>

@@ -62,3 +62,10 @@ Son piezas de museo que sirven de ilustración: **sustitúyalas por fotografías
 6. Opcional: cuando el dominio funcione, redirigir la URL `*.vercel.app` al dominio propio.
 
 Mientras el dominio no esté conectado, las páginas ya declaran `https://www.grupo-anticuarios.es` como URL canónica, así que los buscadores no deben indexar la dirección `vercel.app`.
+
+## Cookies
+
+- El sitio no usa cookies de seguimiento ni de publicidad. Solo guarda la elección del aviso en `localStorage` (clave `gac-cookies`, 12 meses).
+- El formulario de Tally (servicio de terceros) **no se carga** hasta que el visitante pulsa «Aceptar» o el botón «Cargar el formulario». «Aceptar» y «Rechazar» tienen el mismo peso visual.
+- Se puede reabrir con «Configurar cookies» en el pie. Página: `/politica-de-cookies/`.
+- Si más adelante se añade analítica o publicidad (por ejemplo Google Ads/Analytics), deben cargarse solo tras el evento `gac:consent` (`event.detail.thirdParty === true`) y habría que añadir una categoría propia en el aviso y en la política.
