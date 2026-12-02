@@ -53,7 +53,7 @@ for (const p of pages) {
 // 404
 write("404.html", renderPage({
   path: "/404.html", title: "Página no encontrada | Grupo Anticuarios", description: "La página que busca no existe. Vuelva al inicio de Grupo Anticuarios, anticuarios en toda España.",
-  noindex: true, form: false, bare: true, crumbs: [], hero: { img: "vargueno-taquillon" },
+  noindex: true, form: false, bare: true, crumbs: [], hero: { img: "goya-maria-luisa" },
   blocks: [{ t: "doc", h1: "Página no encontrada", sections: [["Esta dirección no existe", '<p>Puede que el enlace haya cambiado. Vuelva al <a href="/">inicio</a> o <a href="/contacto/#formulario">solicite una tasación gratuita</a>.</p>']] }],
 }, css, jsPath));
 

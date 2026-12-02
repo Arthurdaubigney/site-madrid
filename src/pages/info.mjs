@@ -101,7 +101,7 @@ export default [
   description: "Aviso legal de Grupo Anticuarios: titular del sitio web, alojamiento, condiciones de uso, propiedad intelectual, responsabilidad y legislación aplicable.",
   noindex: false, form: false, bare: true,
   crumbs: crumb(["Aviso legal", "/aviso-legal/"]),
-  hero: { img: "vargueno-taquillon" },
+  hero: { img: "goya-maria-luisa" },
   blocks: [
     {
       t: "doc", h1: "Aviso legal",
@@ -122,7 +122,7 @@ export default [
   description: "Autores, licencias y procedencia de las fotografías de Grupo Anticuarios, anticuarios en toda España: Metropolitan Museum of Art (CC0) y Wikimedia Commons.",
   form: false, bare: true,
   crumbs: crumb(["Créditos de las fotografías", P.creditos]),
-  hero: { img: "vargueno-taquillon" },
+  hero: { img: "goya-maria-luisa" },
   blocks: [
     {
       t: "doc", h1: "Créditos de las fotografías",
@@ -139,7 +139,7 @@ export default [
   description: "Política de privacidad de Grupo Anticuarios: qué datos trata el formulario de contacto, con qué finalidad, durante cuánto tiempo y cómo ejercer sus derechos.",
   form: false, bare: true,
   crumbs: crumb(["Política de privacidad", "/politica-de-privacidad/"]),
-  hero: { img: "vargueno-taquillon" },
+  hero: { img: "goya-maria-luisa" },
   blocks: [
     {
       t: "doc", h1: "Política de privacidad",

@@ -17,7 +17,7 @@ export const businessNode = (page) => ({
   "@id": BIZ_ID,
   name: SITE.brand,
   url: abs("/"),
-  image: abs(bigImg(page?.ogImage || "vargueno-taquillon")),
+  image: abs(bigImg(page?.ogImage || "goya-maria-luisa")),
   description:
     "Anticuarios en toda España: tasación y compra de antigüedades, muebles, cuadros y joyas en Madrid y toda España, y valoración de herencias con discreción.",
   telephone: `+34 ${PHONES[0].slice(0, 3)} ${PHONES[0].slice(3, 6)} ${PHONES[0].slice(6)}`,
