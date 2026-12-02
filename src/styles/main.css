@@ -478,3 +478,4 @@ a.card:hover{border-color:var(--gold)}
 }
 .cookies__actions .btn{width:136px;min-width:136px;padding:0}
 @media (max-width:759px){.cookies__actions .btn{width:100%;min-width:0}}
+@media (max-width:1023px){.tally__gate .phones a{display:inline-block;padding:11px 3px;min-height:44px}}
