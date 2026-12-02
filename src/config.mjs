@@ -6,7 +6,7 @@ export const SITE = {
   // Dominio público definitivo. Mientras no exista, se usa un dominio de reserva (.example).
   // Se puede fijar al compilar:  SITE_URL=https://www.midominio.es npm run build
   // Dominio de producción. Para probar con otra URL (por ejemplo la de Vercel): SITE_URL=https://... npm run build
-  url: (process.env.SITE_URL || "https://grupo-anticuarios.es").replace(/\/$/, ""),
+  url: (process.env.SITE_URL || "https://www.grupo-anticuarios.es").replace(/\/$/, ""),
   lang: "es-ES",
   locality: "Madrid",
   region: "Comunidad de Madrid",

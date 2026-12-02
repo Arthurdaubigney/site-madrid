@@ -28,17 +28,6 @@
   ],
   "redirects": [
     {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.grupo-anticuarios.es"
-        }
-      ],
-      "destination": "https://grupo-anticuarios.es/$1",
-      "permanent": true
-    },
-    {
       "source": "/la-galeria/",
       "destination": "/quienes-somos/",
       "permanent": true

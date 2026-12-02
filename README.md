@@ -18,7 +18,7 @@ npm run preview      # sirve dist/ en http://localhost:4173
 | Qué | Dónde |
 | --- | --- |
 | **ID del formulario Tally** (la parte final de `https://tally.so/r/XXXXXX`) | `TALLY_FORM_ID` en `src/config.mjs`, o `TALLY_FORM_ID=XXXXXX npm run build` |
-| **Dominio** (canonical, sitemap, Schema.org, Open Graph) | Por defecto `https://grupo-anticuarios.es` en `SITE.url` (`src/config.mjs`). Para probar con otra URL: `SITE_URL=https://... npm run build` |
+| **Dominio** (canonical, sitemap, Schema.org, Open Graph) | Por defecto `https://www.grupo-anticuarios.es` en `SITE.url` (`src/config.mjs`). Para probar con otra URL: `SITE_URL=https://... npm run build` |
 | Correo de contacto de reserva (hasta que exista Tally) | `SITE.email` en `src/config.mjs` |
 | Datos legales (titular, SIREN, SIRET, IVA, correo y alojamiento) para el Aviso legal | `LEGAL` en `src/config.mjs` |
 | Nombre de marca | `SITE.brand` / `SITE.short` («Grupo Anticuarios») |
@@ -57,8 +57,8 @@ Son piezas de museo que sirven de ilustración: **sustitúyalas por fotografías
 1. En Vercel: proyecto → **Settings → Domains → Add** → `grupo-anticuarios.es` y también `www.grupo-anticuarios.es`.
 2. En el registrador del dominio, crear los registros DNS que indique Vercel (normalmente un registro **A** `76.76.21.21` para `grupo-anticuarios.es` y un **CNAME** `cname.vercel-dns.com` para `www`). Si Vercel muestra otros valores, usar los suyos.
 3. Esperar a que Vercel marque el dominio como válido (certificado HTTPS automático).
-4. `vercel.json` ya redirige `www.grupo-anticuarios.es` → `grupo-anticuarios.es` (301). Si se prefiere `www` como dominio principal, hay que cambiar `SITE.url` y esa regla.
-5. Google Search Console: añadir la propiedad de dominio `grupo-anticuarios.es`, verificarla por DNS y enviar `https://grupo-anticuarios.es/sitemap.xml`.
+4. La redirección entre `grupo-anticuarios.es` y `www.grupo-anticuarios.es` se configura SOLO en Vercel (Settings → Domains). Hoy el dominio sin www redirige a `www`, que es la dirección oficial (`SITE.url`). No añadir esa redirección también en `vercel.json`: provocaría un bucle (ERR_TOO_MANY_REDIRECTS).
+5. Google Search Console: añadir la propiedad de dominio `grupo-anticuarios.es` (cubre también `www`), verificarla por DNS y enviar `https://www.grupo-anticuarios.es/sitemap.xml`.
 6. Opcional: cuando el dominio funcione, redirigir la URL `*.vercel.app` al dominio propio.
 
-Mientras el dominio no esté conectado, las páginas ya declaran `https://grupo-anticuarios.es` como URL canónica, así que los buscadores no deben indexar la dirección `vercel.app`.
+Mientras el dominio no esté conectado, las páginas ya declaran `https://www.grupo-anticuarios.es` como URL canónica, así que los buscadores no deben indexar la dirección `vercel.app`.
