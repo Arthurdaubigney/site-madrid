@@ -2,7 +2,7 @@ import { P, FAQ, PLACES } from "./shared.mjs";
 
 export default [{
   path: "/",
-  title: "Anticuarios en toda España | Compramos antigüedades | Aldaba",
+  title: "Casa Memoria | Anticuarios y compra de antigüedades en España",
   description: "Anticuarios en toda España: compramos antigüedades en Madrid y toda España, muebles, cuadros, joyas y monedas. Tasación gratuita y valoración de herencias.",
   ogImage: "salon-tesse",
   crumbs: [],

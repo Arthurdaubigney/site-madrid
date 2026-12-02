@@ -1,17 +1,18 @@
 // Configuración central del sitio. Todo lo que el cliente debe completar vive aquí.
 
 export const SITE = {
-  brand: "Aldaba Anticuarios",
-  short: "Aldaba",
+  brand: "Casa Memoria",
+  short: "Casa Memoria",
   // Dominio público definitivo. Mientras no exista, se usa un dominio de reserva (.example).
   // Se puede fijar al compilar:  SITE_URL=https://www.midominio.es npm run build
-  url: (process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://aldaba-anticuarios.example")).replace(/\/$/, ""),
+  // Dominio de producción. Para probar con otra URL (por ejemplo la de Vercel): SITE_URL=https://... npm run build
+  url: (process.env.SITE_URL || "https://casa-memoria.es").replace(/\/$/, ""),
   lang: "es-ES",
   locality: "Madrid",
   region: "Comunidad de Madrid",
   country: "ES",
   // Correo de reserva que usa el módulo de contacto mientras no haya formulario Tally.
-  email: "contacto@aldaba-anticuarios.example",
+  email: "contacto@casa-memoria.es",
   year: new Date().getFullYear(),
 };
 

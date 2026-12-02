@@ -1,4 +1,4 @@
-/* Aldaba — comportamiento mínimo: menú móvil, preguntas frecuentes, momento de foto y Tally diferido. */
+/* Casa Memoria — comportamiento mínimo: menú móvil, preguntas frecuentes, momento de foto y Tally diferido. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];

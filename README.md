@@ -1,4 +1,4 @@
-# Aldaba Anticuarios — sitio web
+# Casa Memoria — sitio web
 
 Sitio estático de anticuarios a domicilio (tasación y compra de antigüedades) en Madrid y toda España. No hay tienda ni local: el servicio se presta siempre en casa del cliente.
 HTML semántico, sin frameworks en el cliente, CSS incrustado, ~2,7 KiB de JS y tipografías autoalojadas.
@@ -18,10 +18,10 @@ npm run preview      # sirve dist/ en http://localhost:4173
 | Qué | Dónde |
 | --- | --- |
 | **ID del formulario Tally** (la parte final de `https://tally.so/r/XXXXXX`) | `TALLY_FORM_ID` en `src/config.mjs`, o `TALLY_FORM_ID=XXXXXX npm run build` |
-| **Dominio definitivo** (canonical, sitemap, Schema.org, Open Graph) | `SITE_URL=https://www.midominio.es npm run build` o `SITE.url` en `src/config.mjs` |
+| **Dominio** (canonical, sitemap, Schema.org, Open Graph) | Por defecto `https://casa-memoria.es` en `SITE.url` (`src/config.mjs`). Para probar con otra URL: `SITE_URL=https://... npm run build` |
 | Correo de contacto de reserva (hasta que exista Tally) | `SITE.email` en `src/config.mjs` |
 | Datos legales (titular, SIREN, SIRET, IVA, correo y alojamiento) para el Aviso legal | `LEGAL` en `src/config.mjs` |
-| Nombre de marca | `SITE.brand` / `SITE.short` (marca provisional «Aldaba»: verifique disponibilidad) |
+| Nombre de marca | `SITE.brand` / `SITE.short` («Casa Memoria») |
 
 El formulario Tally (`https://tally.so/r/PRzLpb`) ya está configurado en `TALLY_FORM_ID`. Si se vaciara, el módulo mostraría una tarjeta de contacto por correo.
 Con el ID, `TallyForm` (`tallyForm()` en `src/components.mjs`) incrusta el iframe con carga diferida y ajuste automático de altura.
@@ -51,3 +51,14 @@ tools/                    fetch-images.py, og-images.py, preview.mjs
 
 Las fotografías proceden de la colección de acceso abierto del Metropolitan Museum of Art (dominio público, CC0) y de Wikimedia Commons (autores y licencias en `/creditos-fotograficos/`; `tools/import-commons.py`), descargadas y optimizadas con `npm run images`; después `python3 tools/image-meta.py` calcula el color de fondo de cada foto y `python3 tools/og-images.py` genera las vistas previas sociales. Todas se muestran enteras (sin recortar la pieza).
 Son piezas de museo que sirven de ilustración: **sustitúyalas por fotografías propias** antes de presentar el sitio como inventario real.
+
+## Puesta en marcha del dominio casa-memoria.es (Vercel)
+
+1. En Vercel: proyecto → **Settings → Domains → Add** → `casa-memoria.es` y también `www.casa-memoria.es`.
+2. En el registrador del dominio, crear los registros DNS que indique Vercel (normalmente un registro **A** `76.76.21.21` para `casa-memoria.es` y un **CNAME** `cname.vercel-dns.com` para `www`). Si Vercel muestra otros valores, usar los suyos.
+3. Esperar a que Vercel marque el dominio como válido (certificado HTTPS automático).
+4. `vercel.json` ya redirige `www.casa-memoria.es` → `casa-memoria.es` (301). Si se prefiere `www` como dominio principal, hay que cambiar `SITE.url` y esa regla.
+5. Google Search Console: añadir la propiedad de dominio `casa-memoria.es`, verificarla por DNS y enviar `https://casa-memoria.es/sitemap.xml`.
+6. Opcional: cuando el dominio funcione, redirigir la URL `*.vercel.app` al dominio propio.
+
+Mientras el dominio no esté conectado, las páginas ya declaran `https://casa-memoria.es` como URL canónica, así que los buscadores no deben indexar la dirección `vercel.app`.

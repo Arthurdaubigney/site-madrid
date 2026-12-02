@@ -1,4 +1,4 @@
-/* Galería Anticuaria Aldaba — sistema visual
+/* Casa Memoria — sistema visual
    Marfil de galería, tinta cálida, un solo acento granate. Movimiento con la escala de transitions.dev. */
 @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
@@ -376,7 +376,7 @@ a.card:hover{border-color:var(--gold)}
 .crumbs a{display:inline-block;padding:8px 0}
 .foot__col a{display:inline-block;padding:6px 0}
 
-/* ── Logotipo: arco con aldaba + composición en dos líneas ── */
+/* ── Logotipo: arco con anillo + composición en dos líneas ── */
 .brand{gap:12px}
 .brand .mark{width:auto;height:46px;color:var(--accent);flex:none;overflow:visible}
 .brand .mark__in{stroke:var(--gold)}

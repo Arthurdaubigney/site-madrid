@@ -48,7 +48,7 @@ export default [
 },
 {
   path: P.espana,
-  title: "Anticuarios en toda España | Tasación y compra | Aldaba",
+  title: "Anticuarios en toda España | Tasación y compra | Casa Memoria",
   description: "Anticuarios en toda España: compramos y tasamos antigüedades, colecciones y herencias en cualquier provincia. Estudio de su solicitud sin compromiso.",
   crumbs: crumb(["Tasación de antigüedades", P.tasacion], ["Toda España", P.espana]),
   service: { name: "Anticuarios en toda España", type: "Tasación y compra de antigüedades", free: true, area: [{ "@type": "Country", name: "España" }] },

@@ -186,7 +186,7 @@ const cats = [
 },
 {
   path: P.relojes, name: "Relojes y objetos de arte", what: "un reloj u objeto de arte", service: "Compra y tasación de relojes y objetos de arte antiguos",
-  title: "Compra de relojes antiguos españoles en toda España | Aldaba",
+  title: "Compra de relojes antiguos españoles | Casa Memoria",
   description: "Compramos relojes antiguos españoles, de sobremesa y de pared, y también tabaqueras, cofres y esmaltes, en Madrid y toda España. Tasación gratuita.",
   eyebrow: "Relojes y objetos de vitrina", h1: "Compra de relojes antiguos españoles y objetos de arte en <em>Madrid y toda España</em>",
   lead: "Compramos y valoramos relojes de sobremesa, de péndola y de pared de relojeros españoles, además de tabaqueras, cofres y esmaltes. Su valor depende de la firma, el mecanismo y la caja.",

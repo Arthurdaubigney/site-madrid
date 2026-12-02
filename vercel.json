@@ -28,6 +28,17 @@
   ],
   "redirects": [
     {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.casa-memoria.es"
+        }
+      ],
+      "destination": "https://casa-memoria.es/$1",
+      "permanent": true
+    },
+    {
       "source": "/la-galeria/",
       "destination": "/quienes-somos/",
       "permanent": true
