@@ -1,4 +1,4 @@
-/* Casa Memoria — sistema visual
+/* Grupo Anticuarios — sistema visual
    Marfil de galería, tinta cálida, un solo acento granate. Movimiento con la escala de transitions.dev. */
 @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
@@ -435,3 +435,20 @@ a.card:hover{border-color:var(--gold)}
   .phones{display:inline-flex;flex-wrap:wrap;column-gap:18px}
   .phones a{margin-right:0}
 }
+@media (max-width:359px){.brand__name{font-size:22px}.brand__sub{font-size:13px}.brand .mark{height:32px}}
+/* Cabecera con el nombre más largo: ajustes entre 1024 y 1279 px y en pantallas muy pequeñas */
+@media (min-width:1024px) and (max-width:1279px){
+  .nav__bar{gap:var(--s4)}
+  .brand__name{font-size:26px}
+  .nav__main>ul{gap:18px}
+  .nav__link{font-size:14.5px}
+  .nav__cta{padding:0 16px;font-size:15px}
+  .nav__tel{display:none}
+}
+@media (min-width:1024px) and (max-width:1139px){.nav__main li:nth-child(4){display:none}}
+@media (max-width:359px){.brand__sub{display:none}.brand__name{font-size:22px}}
+@media (min-width:1200px) and (max-width:1399px){.nav__tel{display:none}}
+@media (max-width:639px){.nav__bar{gap:var(--s3)}}
+@media (max-width:399px){.brand__sub{display:none}}
+@media (min-width:640px) and (max-width:767px){.brand__name{font-size:24px}.nav__cta{padding:0 14px;font-size:14px;min-height:44px}.brand__sub{display:none}}
+.brand{min-height:44px}

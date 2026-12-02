@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://casa-memoria.es/sitemap.xml
+Sitemap: https://grupo-anticuarios.es/sitemap.xml

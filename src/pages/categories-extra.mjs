@@ -31,7 +31,7 @@ const pages = [
 },
 {
   path: P.monedas, name: "Monedas españolas", what: "una moneda española", service: "Compra y tasación de monedas españolas antiguas",
-  title: "Compra de monedas españolas antiguas | Casa Memoria",
+  title: "Compra de monedas españolas antiguas | Grupo Anticuarios",
   description: "Compramos monedas españolas de todas las épocas, materiales y tiradas, de Al-Ándalus a las pesetas, en Madrid y toda España. Tasación gratuita.",
   eyebrow: "Numismática española", h1: "Compra de monedas españolas antiguas en <em>Madrid y toda España</em>",
   lead: "Compramos y valoramos monedas españolas de todas las épocas, materiales y tiradas: de los visigodos y Al-Ándalus a los Reyes Católicos, los reales de a ocho y las pesetas.",

@@ -11,7 +11,7 @@ const faqAll = [
 export default [
 {
   path: P.nosotros,
-  title: "Quiénes somos | Anticuarios en toda España | Casa Memoria",
+  title: "Quiénes somos | Anticuarios en toda España | Grupo Anticuarios",
   description: "Somos anticuarios y trabajamos en Madrid y en toda España: estudiamos, valoramos y compramos antigüedades con discreción, claridad y sin compromiso.",
   schema: "about",
   crumbs: crumb(["Quiénes somos", P.nosotros]),
@@ -57,7 +57,7 @@ export default [
 },
 {
   path: P.faq,
-  title: "Preguntas frecuentes sobre tasación | Casa Memoria",
+  title: "Preguntas frecuentes sobre tasación | Grupo Anticuarios",
   description: "Respuestas a las preguntas más habituales sobre tasación, compra y venta de antigüedades en Madrid y toda España: coste, discreción y herencias.",
   schema: "faq",
   crumbs: crumb(["Preguntas frecuentes", P.faq]),
@@ -73,7 +73,7 @@ export default [
 },
 {
   path: P.contacto,
-  title: "Contacto | Tasación y compra de antigüedades | Casa Memoria",
+  title: "Contacto | Tasación de antigüedades | Grupo Anticuarios",
   description: "Contacte con nosotros para pedir una tasación gratuita de antigüedades en Madrid y toda España. Llámenos o escríbanos con fotografías de la pieza.",
   schema: "contact",
   crumbs: crumb(["Contacto", P.contacto]),
@@ -97,8 +97,8 @@ export default [
 },
 {
   path: "/aviso-legal/",
-  title: "Aviso legal y condiciones de uso del sitio | Casa Memoria",
-  description: "Aviso legal de Casa Memoria: titular del sitio web, alojamiento, condiciones de uso, propiedad intelectual, responsabilidad y legislación aplicable.",
+  title: "Aviso legal y condiciones de uso del sitio | Grupo Anticuarios",
+  description: "Aviso legal de Grupo Anticuarios: titular del sitio web, alojamiento, condiciones de uso, propiedad intelectual, responsabilidad y legislación aplicable.",
   noindex: false, form: false, bare: true,
   crumbs: crumb(["Aviso legal", "/aviso-legal/"]),
   hero: { img: "salon-tesse" },
@@ -118,8 +118,8 @@ export default [
 },
 {
   path: P.creditos,
-  title: "Créditos de las fotografías | Casa Memoria, toda España",
-  description: "Autores, licencias y procedencia de las fotografías de Casa Memoria, anticuarios en toda España: Metropolitan Museum of Art (CC0) y Wikimedia Commons.",
+  title: "Créditos de las fotografías | Grupo Anticuarios, toda España",
+  description: "Autores, licencias y procedencia de las fotografías de Grupo Anticuarios, anticuarios en toda España: Metropolitan Museum of Art (CC0) y Wikimedia Commons.",
   form: false, bare: true,
   crumbs: crumb(["Créditos de las fotografías", P.creditos]),
   hero: { img: "salon-tesse" },
@@ -135,8 +135,8 @@ export default [
 },
 {
   path: "/politica-de-privacidad/",
-  title: "Política de privacidad | Casa Memoria, toda España",
-  description: "Política de privacidad de Casa Memoria: qué datos trata el formulario de contacto, con qué finalidad, durante cuánto tiempo y cómo ejercer sus derechos.",
+  title: "Política de privacidad | Grupo Anticuarios, toda España",
+  description: "Política de privacidad de Grupo Anticuarios: qué datos trata el formulario de contacto, con qué finalidad, durante cuánto tiempo y cómo ejercer sus derechos.",
   form: false, bare: true,
   crumbs: crumb(["Política de privacidad", "/politica-de-privacidad/"]),
   hero: { img: "salon-tesse" },

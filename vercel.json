@@ -32,10 +32,10 @@
       "has": [
         {
           "type": "host",
-          "value": "www.casa-memoria.es"
+          "value": "www.grupo-anticuarios.es"
         }
       ],
-      "destination": "https://casa-memoria.es/$1",
+      "destination": "https://grupo-anticuarios.es/$1",
       "permanent": true
     },
     {

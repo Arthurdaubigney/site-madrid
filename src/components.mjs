@@ -38,7 +38,7 @@ export function header(current, formHref) {
   return `<header class="nav" id="top-nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
-    <a class="brand" href="/" aria-label="${esc(SITE.brand)}, inicio">${mark}<span class="brand__text"><span class="brand__name">${esc(SITE.short)}</span><span class="brand__sub">Anticuarios en toda España</span></span></a>
+    <a class="brand" href="/" aria-label="${esc(SITE.brand)}, inicio">${mark}<span class="brand__text"><span class="brand__name">${esc(SITE.short)}</span><span class="brand__sub">Tasación y compra en toda España</span></span></a>
     <nav class="nav__main" aria-label="Principal"><ul>${items}</ul></nav>
     <a class="nav__tel" href="${phoneHref(PHONES[0])}" aria-label="Llamar al ${phoneText(PHONES[0])}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span>${phoneText(PHONES[0])}</span></a>
     <a class="btn btn--primary nav__cta" href="${formHref}">${esc(CTA)}</a>
@@ -60,7 +60,7 @@ export function footer() {
   <div class="wrap">
     <div class="foot__top">
       <div class="foot__brand">
-        <a class="brand brand--foot" href="/" aria-label="${esc(SITE.brand)}, inicio">${mark}<span class="brand__text"><span class="brand__name">${esc(SITE.short)}</span><span class="brand__sub">Anticuarios en toda España</span></span></a>
+        <a class="brand brand--foot" href="/" aria-label="${esc(SITE.brand)}, inicio">${mark}<span class="brand__text"><span class="brand__name">${esc(SITE.short)}</span><span class="brand__sub">Tasación y compra en toda España</span></span></a>
         <p>Anticuarios en toda España. Tasación y compra de antigüedades y valoración de herencias, con discreción.</p>
         <p class="foot__place">Tasación y compra de antigüedades en Madrid.</p>
         <p class="foot__tel">Teléfono: ${phoneLinks()}</p>

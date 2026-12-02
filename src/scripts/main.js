@@ -1,4 +1,4 @@
-/* Casa Memoria — comportamiento mínimo: menú móvil, preguntas frecuentes, momento de foto y Tally diferido. */
+/* Grupo Anticuarios — comportamiento mínimo: menú móvil, preguntas frecuentes, momento de foto y Tally diferido. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];

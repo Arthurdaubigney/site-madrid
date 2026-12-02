@@ -3,7 +3,7 @@ import { P, FAQ, crumb, stepsTasacion, PLACES } from "./shared.mjs";
 export default [
 {
   path: P.tasacion,
-  title: "Tasación y compra de antigüedades en Madrid | Casa Memoria",
+  title: "Tasación de antigüedades en Madrid | Grupo Anticuarios",
   description: "Tasación y compra de antigüedades en Madrid y toda España: muebles, cuadros, plata, joyas y monedas. Estudio de su solicitud gratuito y sin compromiso.",
   crumbs: crumb(["Tasación de antigüedades", P.tasacion]),
   service: { name: "Tasación y compra de antigüedades", type: "Tasación de antigüedades", free: true },
@@ -66,7 +66,7 @@ export default [
 
 {
   path: P.compra,
-  title: "Compramos antigüedades en Madrid y toda España | Casa Memoria",
+  title: "Compramos antigüedades en toda España | Grupo Anticuarios",
   description: "Compramos antigüedades en Madrid y toda España: cuadros, plata, joyas, monedas y muebles antiguos. Oferta directa, sin intermediarios y con discreción.",
   crumbs: crumb(["Compra de antigüedades", P.compra]),
   service: { name: "Compra de antigüedades", type: "Compra de antigüedades" },
