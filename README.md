@@ -59,9 +59,9 @@ Son piezas de museo que sirven de ilustración: **sustitúyalas por fotografías
 3. Esperar a que Vercel marque el dominio como válido (certificado HTTPS automático).
 4. La redirección entre `grupo-anticuarios.es` y `www.grupo-anticuarios.es` se configura SOLO en Vercel (Settings → Domains). Hoy el dominio sin www redirige a `www`, que es la dirección oficial (`SITE.url`). No añadir esa redirección también en `vercel.json`: provocaría un bucle (ERR_TOO_MANY_REDIRECTS).
 5. Google Search Console: añadir la propiedad de dominio `grupo-anticuarios.es` (cubre también `www`), verificarla por DNS y enviar `https://www.grupo-anticuarios.es/sitemap.xml`.
-6. Opcional: cuando el dominio funcione, redirigir la URL `*.vercel.app` al dominio propio.
+6. La dirección oficial es siempre `https://www.grupo-anticuarios.es/`. La URL `*.vercel.app` no debe usarse ni enlazarse: todas las páginas declaran el dominio propio como canonical.
 
-Mientras el dominio no esté conectado, las páginas ya declaran `https://www.grupo-anticuarios.es` como URL canónica, así que los buscadores no deben indexar la dirección `vercel.app`.
+El `build` avisa si `SITE.url` no es el dominio oficial (por ejemplo, si se definió `SITE_URL` con otra dirección).
 
 ## Cookies y Google Ads
 

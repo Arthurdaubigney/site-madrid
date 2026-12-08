@@ -1,3 +1,3 @@
-commit 7293112
-compilado 2026-12-02T14:27:39.481Z
+commit ba94718
+compilado 2026-12-08T15:11:48.604Z
 paginas 23

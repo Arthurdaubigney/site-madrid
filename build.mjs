@@ -68,5 +68,6 @@ let sha = process.env.VERCEL_GIT_COMMIT_SHA || "";
 if (!sha) { try { sha = execSync("git rev-parse HEAD", { cwd: root }).toString().trim(); } catch { sha = "desconocido"; } }
 write("version.txt", `commit ${sha.slice(0, 7)}\ncompilado ${new Date().toISOString()}\npaginas ${pages.length}\n`);
 
+if (!/^https:\/\/www\.grupo-anticuarios\.es$/.test(SITE.url)) console.warn(`⚠ SITE.url es ${SITE.url}: la dirección oficial es https://www.grupo-anticuarios.es`);
 console.log(`✔ ${pages.length} páginas generadas en dist/ · Tally: ${TALLY_FORM_ID ? "configurado" : "pendiente (tarjeta de contacto)"}`);
 if (problems.length) console.log("⚠ SEO:\n  " + problems.join("\n  "));

@@ -3,7 +3,7 @@
 export const SITE = {
   brand: "Grupo Anticuarios",
   short: "Grupo Anticuarios",
-  // Dominio público definitivo. Mientras no exista, se usa un dominio de reserva (.example).
+  // Dirección oficial del sitio (canonical, sitemap, Open Graph, Schema.org). No usar nunca la URL *.vercel.app.
   // Se puede fijar al compilar:  SITE_URL=https://www.midominio.es npm run build
   // Dominio de producción. Para probar con otra URL (por ejemplo la de Vercel): SITE_URL=https://... npm run build
   url: (process.env.SITE_URL || "https://www.grupo-anticuarios.es").replace(/\/$/, ""),
