@@ -515,3 +515,10 @@ a.card:hover{border-color:var(--gold)}
 .is-thanks .nav__cta,.is-thanks .actionbar{display:none!important}
 .is-thanks .nav__toggle{margin-left:auto}
 .is-thanks .sheet>.btn{display:none}
+
+/* Aviso sobre el formulario: un formulario por persona, varias fotografías */
+.form__notice{display:flex;gap:var(--s3);align-items:flex-start;margin:0 0 var(--s4);padding:var(--s4) var(--s5);border:1px solid rgba(168,120,42,.55);border-left-width:3px;background:var(--bg)}
+.form__notice-icon{flex:none;color:var(--accent);margin-top:2px;display:inline-flex}
+.form__notice p{margin:0;font-size:15.5px;line-height:1.55;color:var(--ink);max-width:none}
+.form__notice strong{font-weight:600}
+@media (max-width:639px){.form__notice{padding:var(--s4)}}

@@ -148,7 +148,13 @@ export function tallyForm({ title = "Solicite su <em>tasación gratuita</em>", l
       </ul>
       <p class="form__tel">También puede llamarnos: ${phoneLinks()}</p>
     </div>
-    <div class="form__frame">${frame}</div>
+    <div class="form__frame">
+      <div class="form__notice" role="note">
+        <span class="form__notice-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg></span>
+        <p><strong>Un solo formulario por persona.</strong> Puede adjuntar varias fotografías en el mismo formulario: no es necesario enviar uno por cada pieza.</p>
+      </div>
+      ${frame}
+    </div>
   </div>
 </section>`;
 }
