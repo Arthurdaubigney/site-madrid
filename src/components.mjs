@@ -226,7 +226,7 @@ const blocks = {
   },
 
   thanks(b) {
-    const steps = b.steps.map((s, i) => `<li class="step step--light"><span class="step__n" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><h3>${s.h3}</h3><p>${s.p}</p></li>`).join("");
+    const steps = b.steps.map((s, i) => `<li class="step step--light"><span class="step__n" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><h2 class="step__title">${s.h3}</h2><p>${s.p}</p></li>`).join("");
     return `<section class="sec thanks"><div class="wrap grid"><div class="thanks__box">
       <span class="thanks__check" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M7 15.5l5.5 5.5L23 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <h1>${esc(b.h1)}</h1>
