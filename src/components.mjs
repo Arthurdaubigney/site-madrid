@@ -225,6 +225,17 @@ const blocks = {
     return `${secOpen(b, " places")}<div class="wrap grid"><div class="places__text"><h2>${b.h2}</h2><p class="lead">${b.intro}</p><p class="actions">${links}</p></div><ul class="chips" aria-label="${esc(b.label || "Ciudades en las que trabajamos")}">${chips}</ul></div></section>`;
   },
 
+  map(b) {
+    // Proyección equirrectangular escalada por cos(40°): suficiente para un esquema de ciudades.
+    const K = 88, cx = 0.766, minLon = -9.4, maxLat = 44, W = 940, H = 720, mx = 60, my = 50;
+    const pts = b.cities.map((c) => {
+      const x = mx + (c.lon - minLon) * cx * K, y = my + (maxLat - c.lat) * K;
+      const [dx, dy, anchor] = { r: [16, 5, "start"], l: [-16, 5, "end"], t: [0, -16, "middle"], b: [0, 26, "middle"] }[c.side || "r"];
+      return `<a class="map__city" href="${c.href}" data-zone="${c.zone}" aria-label="${esc(c.name)}: tasación y compra de antigüedades"><circle class="map__ring" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11"/><circle class="map__dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6"/><text x="${(x + dx).toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${anchor}">${esc(c.name)}</text></a>`;
+    }).join("");
+    return `${secOpen(b, " map")}<div class="wrap"><div class="sec__head"><h2>${b.h2}</h2>${b.intro ? `<p class="lead">${b.intro}</p>` : ""}</div><div class="map__panel"><svg class="map__svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="Mapa esquemático de ciudades de la España peninsular">${pts}</svg></div></div></section>`;
+  },
+
   regions(b) {
     const items = b.items.map((i) => `<li><a class="region" href="${i.href}"><span class="region__name">${i.name}</span><span class="region__sub">${i.sub}</span>${arrow}</a></li>`).join("");
     return `${secOpen(b, " regions")}<div class="wrap"><div class="sec__head"><h2>${b.h2}</h2>${b.intro ? `<p class="lead">${b.intro}</p>` : ""}</div><ul class="regions__grid">${items}</ul>${b.more ? `<p class="actions">${button(b.more[0], b.more[1], "secondary")}</p>` : ""}</div></section>`;

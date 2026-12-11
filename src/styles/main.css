@@ -543,3 +543,17 @@ a.card:hover{border-color:var(--gold)}
 @media (min-width:1024px) and (max-width:1399px){.nav__main>ul{gap:16px}.nav__link{font-size:14px}.nav__bar{gap:14px}.nav__cta{padding:0 14px;font-size:14px}.nav__tel{font-size:14px;padding:10px 0}.nav__tel svg{display:none}}
 @media (min-width:1024px) and (max-width:1139px){.brand__sub{display:none}}
 @media (min-width:1024px) and (max-width:1139px){.brand__name{font-size:22px}.brand .mark{height:32px}.nav__main>ul{gap:12px}.nav__link{font-size:13.5px}.nav__bar{gap:10px}.nav__cta{padding:0 10px;font-size:13.5px}}
+
+/* ── Mapa interactivo de ciudades ─────────────────────── */
+.map .sec__head{margin-bottom:var(--s6)}
+.map__panel{border:1px solid rgba(212,175,104,.28);background:radial-gradient(ellipse at 40% 35%,#3a1d22 0%,#2b1418 70%);padding:var(--s4)}
+.map__svg{display:block;width:100%;height:auto;max-height:720px}
+.map__city{cursor:pointer;text-decoration:none;outline:none}
+.map__city text{fill:var(--dark-ink);font:500 15px/1 var(--sans);paint-order:stroke;stroke:#2b1418;stroke-width:4px;stroke-linejoin:round;transition:fill var(--d-fast) var(--ease)}
+.map__ring{fill:rgba(212,175,104,.22);transition:fill var(--d-fast) var(--ease),r var(--d-fast) var(--ease)}
+.map__dot{fill:var(--brass);transition:fill var(--d-fast) var(--ease)}
+.map__city:hover text,.map__city:focus-visible text,.map__city.is-on text{fill:var(--brass)}
+.map__city:hover .map__ring,.map__city:focus-visible .map__ring,.map__city.is-on .map__ring{fill:rgba(212,175,104,.5);r:15}
+.map__city:focus-visible .map__dot{fill:#fff}
+.map__city:focus-visible .map__ring{stroke:var(--brass);stroke-width:1.5}
+@media (max-width:719px){.map{display:none}}

@@ -1,5 +1,5 @@
 import { P, FAQ } from "./shared.mjs";
-import { REGIONS_BLOCK } from "./zonas.mjs";
+import { REGIONS_BLOCK, MAP_BLOCK } from "./zonas.mjs";
 
 export default [{
   path: "/",
@@ -70,6 +70,7 @@ export default [{
       intro: "Algunas de las piezas que valoramos, desde bronces del siglo XVI hasta retratos y porcelana del XVIII.",
       imgs: ["goya-martinez", "bronce-mono", "sevres-elefante", "comoda-laca"],
     },
+    MAP_BLOCK,
     { ...REGIONS_BLOCK, alt: true, more: ["Ver todas las zonas", P.donde] },
   ],
   faq: [FAQ.gratis, FAQ.domicilio, FAQ.fotos, FAQ.vender, FAQ.espana],

@@ -421,6 +421,28 @@ const makeZone = (z) => ({
   faq: z.faq,
 });
 
+// ── Mapa interactivo: ciudades de referencia (latitud, longitud) y la zona a la que enlaza cada una ──
+// side: lado de la etiqueta (r, l, t, b). Las posiciones son esquemáticas, no cartográficas.
+const C = (name, lat, lon, slug, side = "r") => ({ name, lat, lon, zone: slug, href: zoneByslug[slug].path, side });
+export const MAP_BLOCK = {
+  t: "map", id: "mapa", dark: true,
+  h2: "Las ciudades <em>de referencia</em>",
+  intro: "Pulse una ciudad para ver la zona en la que trabajamos y qué piezas nos interesan allí. Nos desplazamos también a los municipios cercanos.",
+  cities: [
+    C("Madrid", 40.42, -3.70, "madrid", "r"), C("Toledo", 39.86, -4.02, "madrid", "l"),
+    C("Barcelona", 41.39, 2.17, "barcelona-y-cataluna", "b"), C("Girona", 41.98, 2.82, "barcelona-y-cataluna", "r"), C("Tarragona", 41.12, 1.25, "barcelona-y-cataluna", "b"), C("Lleida", 41.62, 0.62, "barcelona-y-cataluna", "t"),
+    C("Valencia", 39.47, -0.38, "valencia-y-alicante", "r"), C("Castellón", 39.99, -0.04, "valencia-y-alicante", "r"), C("Alicante", 38.35, -0.48, "valencia-y-alicante", "r"),
+    C("Sevilla", 37.39, -5.98, "sevilla-y-andalucia-occidental", "b"), C("Córdoba", 37.89, -4.78, "sevilla-y-andalucia-occidental", "t"), C("Cádiz", 36.53, -6.29, "sevilla-y-andalucia-occidental", "l"), C("Huelva", 37.26, -6.95, "sevilla-y-andalucia-occidental", "l"),
+    C("Málaga", 36.72, -4.42, "malaga-y-costa-del-sol", "b"), C("Granada", 37.18, -3.60, "malaga-y-costa-del-sol", "r"), C("Almería", 36.84, -2.46, "malaga-y-costa-del-sol", "r"),
+    C("Bilbao", 43.26, -2.93, "bilbao-y-pais-vasco", "b"), C("San Sebastián", 43.32, -1.98, "bilbao-y-pais-vasco", "r"), C("Pamplona", 42.82, -1.64, "bilbao-y-pais-vasco", "r"),
+    C("Zaragoza", 41.65, -0.89, "zaragoza-y-aragon", "l"), C("Huesca", 42.14, -0.41, "zaragoza-y-aragon", "r"),
+    C("A Coruña", 43.36, -8.41, "galicia", "l"), C("Santiago", 42.88, -8.54, "galicia", "l"), C("Vigo", 42.24, -8.72, "galicia", "l"),
+    C("Oviedo", 43.36, -5.85, "asturias-y-cantabria", "t"), C("Santander", 43.46, -3.80, "asturias-y-cantabria", "t"),
+    C("Valladolid", 41.65, -4.72, "castilla-y-leon", "b"), C("Burgos", 42.34, -3.70, "castilla-y-leon", "r"), C("León", 42.60, -5.57, "castilla-y-leon", "t"), C("Salamanca", 40.97, -5.66, "castilla-y-leon", "l"),
+    C("Murcia", 37.99, -1.13, "murcia", "l"), C("Cartagena", 37.60, -0.99, "murcia", "r"),
+  ],
+};
+
 // ── Índice de zonas ─────────────────────────────────────────────────────────
 export const REGIONS_BLOCK = {
   t: "regions", id: "zonas",
@@ -445,7 +467,8 @@ const hub = {
     img: "goya-toros", phone: true,
   },
   blocks: [
-    { ...REGIONS_BLOCK, alt: false },
+    MAP_BLOCK,
+    { ...REGIONS_BLOCK, alt: true },
     {
       t: "split", side: "right", ratio: "land", alt: true,
       h2: "Cómo trabajamos en cualquier zona",

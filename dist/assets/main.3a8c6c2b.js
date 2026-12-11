@@ -163,4 +163,12 @@
   }));
   // Carga puntual del formulario, sin guardar el consentimiento
   $$("[data-tally-load]").forEach((btn) => btn.addEventListener("click", startTally));
+
+  // Mapa: al pasar por una ciudad se resaltan las demás de su zona
+  const cities = $$(".map__city");
+  cities.forEach((c) => {
+    const on = (v) => cities.forEach((o) => o.classList.toggle("is-on", v && o.dataset.zone === c.dataset.zone));
+    c.addEventListener("mouseenter", () => on(true)); c.addEventListener("mouseleave", () => on(false));
+    c.addEventListener("focus", () => on(true)); c.addEventListener("blur", () => on(false));
+  });
 })();
