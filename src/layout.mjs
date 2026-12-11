@@ -1,5 +1,5 @@
-import { SITE, CTA, PHONES } from "./config.mjs";
-import { esc, header, footer, actionBar, cookieBanner, phoneLinks, tallyForm, renderBlock, breadcrumbs, button, arrow } from "./components.mjs";
+import { SITE, CTA, PHONE_ZONES, PHONE_KEYS, phoneText, phoneHref } from "./config.mjs";
+import { esc, header, footer, actionBar, cookieBanner, phoneLinks, setPagePhones, tallyForm, renderBlock, breadcrumbs, button, arrow } from "./components.mjs";
 import { pic, imageInfo, ratioStyle, fitFor, frameRatio } from "./images.mjs";
 
 const abs = (p) => `${SITE.url}${p}`;
@@ -21,8 +21,8 @@ export const businessNode = (page) => ({
   image: abs(bigImg(page?.ogImage || "goya-maria-luisa")),
   description:
     "Anticuarios en toda España: tasación y compra de antigüedades, muebles, cuadros y joyas en toda España, y valoración de herencias con discreción.",
-  telephone: `+34 ${PHONES[0].slice(0, 3)} ${PHONES[0].slice(3, 6)} ${PHONES[0].slice(6)}`,
-  contactPoint: PHONES.map((n) => ({ "@type": "ContactPoint", telephone: `+34 ${n.slice(0, 3)} ${n.slice(3, 6)} ${n.slice(6)}`, contactType: "atención al cliente", areaServed: "ES", availableLanguage: ["es"] })),
+  telephone: phoneText(PHONE_ZONES.madrid.number),
+  contactPoint: PHONE_KEYS.map((k) => ({ "@type": "ContactPoint", telephone: phoneText(PHONE_ZONES[k].number), contactType: "atención al cliente", areaServed: PHONE_ZONES[k].areas, availableLanguage: ["es"] })),
   areaServed,
   knowsAbout: ["Antigüedades", "Muebles antiguos", "Vargueños y muebles renacentistas españoles", "Pintura antigua", "Plata antigua", "Bronces y esculturas", "Porcelana antigua", "Relojes antiguos", "Joyería española", "Numismática española", "Pieles y abrigos de piel"],
   makesOffer: [
@@ -44,7 +44,7 @@ function schemaGraph(page) {
   if (page.faq) webPage.mainEntity = page.faq.map((f) => ({ "@type": "Question", name: f.q.replace(/<[^>]+>/g, ""), acceptedAnswer: { "@type": "Answer", text: f.a.replace(/<[^>]+>/g, "") } }));
   graph.push(webPage);
   if (page.service) {
-    graph.push({ "@type": "Service", "@id": `${url}#servicio`, name: page.service.name, serviceType: page.service.type, description: page.description, provider: { "@id": BIZ_ID, "@type": "ProfessionalService", name: SITE.brand }, areaServed: page.service.area || areaServed, url, ...(page.service.free ? { offers: { "@type": "Offer", price: "0", priceCurrency: "EUR", description: "Estudio de la solicitud gratuito y sin compromiso" } } : {}) });
+    graph.push({ "@type": "Service", "@id": `${url}#servicio`, name: page.service.name, serviceType: page.service.type, description: page.description, provider: { "@id": BIZ_ID, "@type": "ProfessionalService", name: SITE.brand }, areaServed: page.service.area || areaServed, url, ...(page.phones?.length === 1 ? { availableChannel: { "@type": "ServiceChannel", servicePhone: phoneText(PHONE_ZONES[page.phones[0]].number), availableLanguage: "es" } } : {}), ...(page.service.free ? { offers: { "@type": "Offer", price: "0", priceCurrency: "EUR", description: "Estudio de la solicitud gratuito y sin compromiso" } } : {}) });
   }
   if (page.crumbs?.length > 1) {
     graph.push({ "@type": "BreadcrumbList", itemListElement: page.crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: abs(c.href) })) });
@@ -74,6 +74,7 @@ function hero(page) {
 }
 
 export function renderPage(page, css, js) {
+  setPagePhones(page.phones, page.phoneLabels);
   const hasForm = page.form !== false;
   page.formHref = hasForm ? "#formulario" : "/contacto/#formulario";
   const url = abs(page.path);
@@ -113,7 +114,7 @@ ${page.bare ? "" : `<link rel="preload" as="image" media="(min-width:1024px)" hr
 <style>${css}</style>
 <script type="application/ld+json">${JSON.stringify(schemaGraph(page))}</script>
 </head>
-<body${page.thanks ? ' class="is-thanks"' : ""}>
+<body${page.thanks ? ' class="is-thanks"' : ""}${page.geo ? ` data-geo="/api/region" data-phones='${JSON.stringify(Object.fromEntries(PHONE_KEYS.map((k) => [k, { text: phoneText(PHONE_ZONES[k].number), href: phoneHref(PHONE_ZONES[k].number) }])))}'` : ""}>
 ${header(page.path, page.formHref)}
 <main id="contenido">
 ${main}

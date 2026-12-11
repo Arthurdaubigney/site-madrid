@@ -21,7 +21,7 @@ const CATS = [
 
 export const ZONES = [
 {
-  slug: "madrid", path: P.comunidad, name: "Madrid y Comunidad de Madrid", short: "Madrid",
+  slug: "madrid", phone: "madrid", path: P.comunidad, name: "Madrid y Comunidad de Madrid", short: "Madrid",
   sub: "Madrid capital, Toledo, Guadalajara y Alcalá",
   title: "Vender antigüedades en Madrid y su Comunidad",
   description: "Vender antigüedades en Madrid y su Comunidad: compramos y tasamos muebles, cuadros, relojes, plata y joyas. Nos desplazamos a Madrid, Toledo y Guadalajara.",
@@ -54,7 +54,7 @@ export const ZONES = [
   near: ["castilla-y-leon", "valencia-y-alicante", "zaragoza-y-aragon"],
 },
 {
-  slug: "barcelona-y-cataluna", name: "Barcelona y Cataluña", short: "Barcelona",
+  slug: "barcelona-y-cataluna", phone: "barcelona", name: "Barcelona y Cataluña", short: "Barcelona",
   sub: "Barcelona, Girona, Tarragona y Lleida",
   title: "Vender antigüedades en Barcelona y Cataluña",
   description: "Vender antigüedades en Barcelona y Cataluña: compramos y tasamos mobiliario modernista, cuadros, cerámica y monedas. Nos desplazamos a toda la comunidad.",
@@ -87,7 +87,7 @@ export const ZONES = [
   near: ["zaragoza-y-aragon", "valencia-y-alicante", "bilbao-y-pais-vasco"],
 },
 {
-  slug: "valencia-y-alicante", name: "Valencia y Alicante", short: "Valencia",
+  slug: "valencia-y-alicante", phone: "barcelona", name: "Valencia y Alicante", short: "Valencia",
   sub: "Valencia, Alicante, Castellón y la costa",
   title: "Compramos antigüedades en Valencia y Alicante",
   description: "Compramos antigüedades en Valencia y Alicante: cerámica de Manises, azulejería, vargueños, cuadros y plata. Tasación gratuita y sin compromiso en la región.",
@@ -120,7 +120,7 @@ export const ZONES = [
   near: ["murcia", "barcelona-y-cataluna", "zaragoza-y-aragon"],
 },
 {
-  slug: "sevilla-y-andalucia-occidental", name: "Sevilla y Andalucía occidental", short: "Sevilla",
+  slug: "sevilla-y-andalucia-occidental", phone: "madrid", name: "Sevilla y Andalucía occidental", short: "Sevilla",
   sub: "Sevilla, Córdoba, Cádiz, Huelva y Jerez",
   title: "Tasación de antigüedades en Sevilla y Andalucía",
   description: "Tasación de antigüedades en Sevilla y Andalucía occidental: platería, cerámica de Triana, cuadros y arte colonial. Compramos en Córdoba, Cádiz y Huelva.",
@@ -153,7 +153,7 @@ export const ZONES = [
   near: ["malaga-y-costa-del-sol", "murcia", "castilla-y-leon"],
 },
 {
-  slug: "malaga-y-costa-del-sol", name: "Málaga y Costa del Sol", short: "Málaga",
+  slug: "malaga-y-costa-del-sol", phone: "madrid", name: "Málaga y Costa del Sol", short: "Málaga",
   sub: "Málaga, Marbella, Granada y Almería",
   title: "Vender antigüedades en Málaga y Costa del Sol",
   description: "Vender antigüedades en Málaga y la Costa del Sol: compramos y tasamos mobiliario, cuadros, joyas, plata y relojes en viviendas y villas. Granada y Almería.",
@@ -186,7 +186,7 @@ export const ZONES = [
   near: ["sevilla-y-andalucia-occidental", "murcia", "valencia-y-alicante"],
 },
 {
-  slug: "bilbao-y-pais-vasco", name: "Bilbao y País Vasco", short: "Bilbao",
+  slug: "bilbao-y-pais-vasco", phone: "barcelona", name: "Bilbao y País Vasco", short: "Bilbao",
   sub: "Bilbao, San Sebastián, Vitoria y Pamplona",
   title: "Compramos antigüedades en Bilbao y País Vasco",
   description: "Compramos antigüedades en Bilbao y el País Vasco: damasquinado de Éibar, arcas, plata y cuadros. Tasación gratuita en San Sebastián, Vitoria y Pamplona.",
@@ -219,7 +219,7 @@ export const ZONES = [
   near: ["zaragoza-y-aragon", "asturias-y-cantabria", "castilla-y-leon"],
 },
 {
-  slug: "zaragoza-y-aragon", name: "Zaragoza y Aragón", short: "Zaragoza",
+  slug: "zaragoza-y-aragon", phone: "barcelona", name: "Zaragoza y Aragón", short: "Zaragoza",
   sub: "Zaragoza, Huesca, Teruel y el Pirineo",
   title: "Tasación de antigüedades en Zaragoza y Aragón",
   description: "Tasación de antigüedades en Zaragoza y Aragón: mobiliario aragonés, cerámica de Muel, cuadros y grabados. Compramos en Huesca, Teruel y el Pirineo.",
@@ -252,7 +252,7 @@ export const ZONES = [
   near: ["barcelona-y-cataluna", "bilbao-y-pais-vasco", "castilla-y-leon"],
 },
 {
-  slug: "galicia", name: "Galicia", short: "Galicia",
+  slug: "galicia", phone: "madrid", name: "Galicia", short: "Galicia",
   sub: "A Coruña, Vigo, Santiago, Lugo y Ourense",
   title: "Vender antigüedades en Galicia",
   description: "Vender antigüedades en Galicia: compramos y tasamos azabache, cerámica de Sargadelos y Buño, mobiliario y cuadros en pazos, casas y pisos gallegos.",
@@ -285,7 +285,7 @@ export const ZONES = [
   near: ["asturias-y-cantabria", "castilla-y-leon", "bilbao-y-pais-vasco"],
 },
 {
-  slug: "asturias-y-cantabria", name: "Asturias y Cantabria", short: "Asturias y Cantabria",
+  slug: "asturias-y-cantabria", phone: ["madrid", "barcelona"], phoneLabels: { madrid: "Asturias", barcelona: "Cantabria" }, name: "Asturias y Cantabria", short: "Asturias y Cantabria",
   sub: "Oviedo, Gijón, Santander y los Picos de Europa",
   title: "Compramos antigüedades en Asturias y Cantabria",
   description: "Compramos antigüedades en Asturias y Cantabria: casonas, casas de indianos, azabache, plata y cuadros. Tasación gratuita en Oviedo, Gijón y Santander.",
@@ -318,7 +318,7 @@ export const ZONES = [
   near: ["galicia", "bilbao-y-pais-vasco", "castilla-y-leon"],
 },
 {
-  slug: "castilla-y-leon", name: "Castilla y León", short: "Castilla y León",
+  slug: "castilla-y-leon", phone: "madrid", name: "Castilla y León", short: "Castilla y León",
   sub: "Valladolid, Burgos, León, Salamanca y Segovia",
   title: "Tasación de antigüedades en Castilla y León",
   description: "Tasación de antigüedades en Castilla y León: escultura policromada, vargueños, cuadros y monedas. Nos desplazamos a Valladolid, Burgos, León y Salamanca.",
@@ -351,7 +351,7 @@ export const ZONES = [
   near: ["madrid", "galicia", "zaragoza-y-aragon"],
 },
 {
-  slug: "murcia", name: "Murcia", short: "Murcia",
+  slug: "murcia", phone: "madrid", name: "Murcia", short: "Murcia",
   sub: "Murcia, Cartagena, Lorca y Albacete",
   title: "Vender antigüedades en la Región de Murcia",
   description: "Vender antigüedades en la Región de Murcia: compramos y tasamos imaginería, seda, mobiliario, cuadros y plata en Murcia, Cartagena, Lorca y alrededores.",
@@ -402,6 +402,7 @@ const makeZone = (z) => ({
   description: z.description,
   crumbs: crumb(["Dónde trabajamos", P.donde], [z.name, z.path]),
   service: { name: `Tasación y compra de antigüedades en ${z.name}`, type: "Tasación y compra de antigüedades", free: true, area: z.area.map((n) => ({ "@type": "AdministrativeArea", name: n })) },
+  phones: [].concat(z.phone), phoneLabels: z.phoneLabels,
   hero: { eyebrow: z.eyebrow, h1: z.h1, lead: z.lead, img: z.hero, phone: true },
   blocks: [
     { t: "split", side: z.side, ratio: "land", h2: z.h2, paras: z.paras, list: z.list, img: z.img },

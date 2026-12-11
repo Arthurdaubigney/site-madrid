@@ -1,4 +1,9 @@
-import { SITE, NAV, CTA, TALLY_FORM_ID, GOOGLE_ADS_ID, LEGAL, PHONES, phoneText, phoneHref } from "./config.mjs";
+import { SITE, NAV, CTA, TALLY_FORM_ID, GOOGLE_ADS_ID, LEGAL, PHONE_ZONES, PHONE_KEYS, phoneText, phoneHref } from "./config.mjs";
+
+// Teléfonos de la página que se está generando (cada página de zona usa el de su territorio).
+let CUR = { keys: PHONE_KEYS, labels: {} };
+export const setPagePhones = (keys, labels = {}) => { CUR = { keys: keys || PHONE_KEYS, labels }; };
+const first = () => PHONE_ZONES[CUR.keys[0]].number;
 import { readFileSync } from "node:fs";
 import { pic, ratioStyle, imageInfo, fitFor, frameRatio } from "./images.mjs";
 
@@ -19,12 +24,15 @@ export function textLink(label, href) {
 /** Barra fija inferior en móvil: llamar o pedir tasación con un toque. */
 export function actionBar(formHref) {
   return `<nav class="actionbar" aria-label="Acciones rápidas">
-  <a class="btn btn--secondary" href="${phoneHref(PHONES[0])}">Llamar</a>
+  <a class="btn btn--secondary" href="${phoneHref(first())}" data-phone-swap>Llamar</a>
   <a class="btn btn--primary" href="${formHref}">Solicitar tasación</a>
 </nav>`;
 }
 
-export const phoneLinks = (cls = "phones") => `<span class="${cls}">${PHONES.map((n) => `<a href="${phoneHref(n)}" aria-label="Llamar al ${phoneText(n)}">${phoneText(n)}</a>`).join('<span aria-hidden="true"> · </span>')}</span>`;
+export const phoneLinks = (cls = "phones") => {
+  const many = CUR.keys.length > 1;
+  return `<span class="${cls}">${CUR.keys.map((k) => { const n = PHONE_ZONES[k].number; const lab = CUR.labels[k] || PHONE_ZONES[k].label; return `<a data-zone="${k}" href="${phoneHref(n)}" aria-label="Llamar${many ? ` (${lab})` : ""} al ${phoneText(n)}">${many ? `<span class="ph-label">${lab}: </span>` : ""}${phoneText(n)}</a>`; }).join('<span data-sep aria-hidden="true"> · </span>')}</span>`;
+};
 
 // ── Cabecera ───────────────────────────────────────────────────────────────
 export function header(current, formHref) {
@@ -41,7 +49,7 @@ export function header(current, formHref) {
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <a class="brand" href="/" aria-label="${esc(SITE.brand)}, inicio">${mark}<span class="brand__text"><span class="brand__name">${esc(SITE.short)}</span><span class="brand__sub">Tasación y compra en toda España</span></span></a>
     <nav class="nav__main" aria-label="Principal"><ul>${items}</ul></nav>
-    <a class="nav__tel" href="${phoneHref(PHONES[0])}" aria-label="Llamar al ${phoneText(PHONES[0])}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span>${phoneText(PHONES[0])}</span></a>
+    <a class="nav__tel" href="${phoneHref(first())}" aria-label="Llamar al ${phoneText(first())}" data-phone-swap><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span data-t>${phoneText(first())}</span></a>
     <a class="btn btn--primary nav__cta" href="${formHref}">${esc(CTA)}</a>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir el menú"><span></span><span></span></button>
   </div>

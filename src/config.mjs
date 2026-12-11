@@ -79,7 +79,17 @@ export const NAV = [
 ];
 
 // Teléfonos de contacto (9 dígitos). Formato español +34 000 000 000; el enlace tel: lleva el prefijo +34.
-export const PHONES = ["625201148", "625201448"];
+// Hay dos líneas, repartidas por territorio (según el reparto indicado por el titular):
+//   madrid    → Galicia, Asturias, Castilla y León, Madrid, Castilla-La Mancha, Extremadura, Andalucía y Murcia
+//   barcelona → Cantabria, País Vasco, Navarra, La Rioja, Aragón, Cataluña y Comunitat Valenciana
+// El número de Barcelona puede sobrescribirse con PHONE_BARCELONA al compilar (solo para pruebas).
+export const PHONE_ZONES = {
+  madrid: { label: "Madrid", number: "600524531", areas: ["Galicia", "Principado de Asturias", "Castilla y León", "Comunidad de Madrid", "Castilla-La Mancha", "Extremadura", "Andalucía", "Región de Murcia"] },
+  barcelona: { label: "Barcelona", number: process.env.PHONE_BARCELONA || "", areas: ["Cantabria", "País Vasco", "Navarra", "La Rioja", "Aragón", "Cataluña", "Comunitat Valenciana"] },
+};
+for (const [k, z] of Object.entries(PHONE_ZONES)) if (!/^[6-9]\d{8}$/.test(z.number)) throw new Error(`Teléfono «${k}» no válido: «${z.number}». Un número español tiene 9 dígitos.`);
+export const PHONE_KEYS = Object.keys(PHONE_ZONES);
+export const PHONES = PHONE_KEYS.map((k) => PHONE_ZONES[k].number);
 export const phoneText = (n) => `+34 ${n.slice(0, 3)} ${n.slice(3, 6)} ${n.slice(6)}`;
 export const phoneHref = (n) => `tel:+34${n}`;
 

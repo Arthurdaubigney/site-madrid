@@ -171,4 +171,22 @@
     c.addEventListener("mouseenter", () => on(true)); c.addEventListener("mouseleave", () => on(false));
     c.addEventListener("focus", () => on(true)); c.addEventListener("blur", () => on(false));
   });
+
+  // Página de inicio: teléfono de la zona del visitante (el servidor deduce la comunidad a partir de la IP; sin respuesta se muestran los dos)
+  const geo = document.body.dataset.geo;
+  if (geo && window.fetch) {
+    fetch(geo, { cache: "no-store", credentials: "omit" }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+      if (!d || !d.zone) return;
+      const all = JSON.parse(document.body.dataset.phones || "{}"), p = all[d.zone];
+      if (!p) return;
+      $$("[data-phone-swap]").forEach((a) => {
+        a.href = p.href; a.setAttribute("aria-label", "Llamar al " + p.text);
+        const t = a.querySelector("[data-t]"); if (t) t.textContent = p.text;
+      });
+      $$(".phones").forEach((w) => {
+        $$("a[data-zone]", w).forEach((a) => { a.hidden = a.dataset.zone !== d.zone; const l = $(".ph-label", a); if (l) l.hidden = true; });
+        $$("[data-sep]", w).forEach((s) => { s.hidden = true; });
+      });
+    }).catch(() => {});
+  }
 })();

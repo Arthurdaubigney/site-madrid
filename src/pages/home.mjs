@@ -6,6 +6,7 @@ export default [{
   title: "Anticuarios que compran en toda España | Grupo Anticuarios",
   description: "Anticuarios en toda España: compramos antigüedades, muebles, cuadros, plata, joyas y monedas y tasamos herencias. Estudio de su solicitud sin compromiso.",
   ogImage: "goya-maria-luisa",
+  geo: true,
   crumbs: [],
   hero: {
     eyebrow: "Tasación y compra de antigüedades en toda España",

@@ -1,5 +1,5 @@
 import { P, FAQ, crumb } from "./shared.mjs";
-import { SITE, LEGAL, PHONES, phoneText, phoneHref } from "../config.mjs";
+import { SITE, LEGAL, PHONE_ZONES, PHONE_KEYS, phoneText, phoneHref } from "../config.mjs";
 import { allImages } from "../images.mjs";
 
 const creditRows = Object.entries(allImages()).filter(([, m]) => m.credit).map(([, m]) => `<li><a href="${m.credit.page}" rel="noopener">${m.alt}</a>. ${m.credit.by.replace(/</g, "&lt;")}, licencia ${m.credit.licence}.</li>`).join("");
@@ -87,7 +87,7 @@ export default [
     {
       t: "facts", h2: "Cómo contactar",
       items: [
-        { h3: "Por teléfono", p: `Llame al <a href="${phoneHref(PHONES[0])}">${phoneText(PHONES[0])}</a> o al <a href="${phoneHref(PHONES[1])}">${phoneText(PHONES[1])}</a> y le atendemos.` },
+        { h3: "Por teléfono", p: `Llame a ${PHONE_KEYS.map((k) => `${PHONE_ZONES[k].label}: <a href="${phoneHref(PHONE_ZONES[k].number)}">${phoneText(PHONE_ZONES[k].number)}</a>`).join(" o a ")} y le atendemos. Cada línea atiende un territorio; si duda, llame a cualquiera de las dos.` },
         { h3: "Con fotografías", p: "Use el formulario y adjunte unas fotografías nítidas de la pieza. Estudiamos su solicitud y, si nos interesa, le contactamos." },
         { h3: "En toda España", p: "Nos desplazamos a cualquier zona de España." },
       ],
@@ -187,6 +187,7 @@ export default [
         ["Responsable del tratamiento", `<p>El responsable es el titular identificado en el <a href="/aviso-legal/">aviso legal</a>. Puede contactar a través del <a href="/contacto/#formulario">formulario de contacto</a>.</p>`],
         ["Qué datos tratamos y para qué", "<p>Cuando solicita una tasación o nos escribe, tratamos los datos que usted facilita (nombre y apellidos, correo electrónico, teléfono, código postal y fotografías de la pieza) para responder a su solicitud, valorar la pieza y, en su caso, formular una oferta de compra.</p>"],
         ["Base jurídica y conservación", "<p>La base jurídica es su consentimiento y la aplicación de medidas precontractuales a su petición. Conservamos los datos el tiempo necesario para atender su solicitud y durante los plazos legales aplicables.</p>"],
+        ["Teléfono de su zona en la página de inicio", "<p>En la página de inicio mostramos el teléfono que corresponde a su zona. Para ello, el servicio de alojamiento (Vercel) deduce de forma aproximada su comunidad autónoma a partir de la dirección IP en el momento de la visita. No guardamos esa información ni la asociamos a usted, y sin ella se muestran los dos teléfonos.</p>"],
         ["Servicio de formularios", "<p>El formulario de contacto se presta a través de Tally, que actúa como encargado del tratamiento. Los datos que usted introduce se transmiten a ese servicio para que nos lleguen. Consulte su política de privacidad para más información.</p>"],
         ["Sus derechos", "<p>Puede ejercer sus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiéndonos a través del formulario de contacto. Si considera que no hemos tratado sus datos correctamente, puede reclamar ante la autoridad de protección de datos competente.</p>"],
         ["Publicidad (Google Ads)", "<p>Si usted lo acepta en el aviso de cookies, utilizamos la etiqueta de Google Ads para medir la eficacia de nuestros anuncios. Google puede tratar datos técnicos y de navegación, también fuera del Espacio Económico Europeo, conforme a su propia política de privacidad. Puede retirar su permiso en cualquier momento con «Configurar cookies».</p>"],
