@@ -32,7 +32,7 @@ export function header(current, formHref) {
     const aria = active ? ' aria-current="page"' : "";
     if (!n.children) return `<li><a class="nav__link" href="${n.href}"${aria}>${esc(n.label)}</a></li>`;
     const sub = n.children.map((c) => `<li><a href="${c.href}"${current === c.href ? ' aria-current="page"' : ""}>${esc(c.label)}</a></li>`).join("");
-    return `<li class="nav__item has-sub"><a class="nav__link" href="${n.href}"${aria}>${esc(n.label)}<svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="m1 1 4 4 4-4" stroke="currentColor" stroke-width="1.3"/></svg></a><ul class="nav__sub">${sub}</ul></li>`;
+    return `<li class="nav__item has-sub"><a class="nav__link" href="${n.href}"${aria}>${esc(n.label)}<svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="m1 1 4 4 4-4" stroke="currentColor" stroke-width="1.3"/></svg></a><ul class="nav__sub${n.cols ? " nav__sub--cols" : ""}">${sub}</ul></li>`;
   }).join("");
   const sheet = NAV.map((n) => `<li><a href="${n.href}">${esc(n.label)}</a></li>`).join("");
   return `<header class="nav" id="top-nav">
@@ -74,6 +74,7 @@ export function cookieBanner() {
 // ── Pie ────────────────────────────────────────────────────────────────────
 export function footer() {
   const cats = NAV[1].children.map((c) => `<li><a href="${c.href}">${esc(c.label)}</a></li>`).join("");
+  const zones = NAV[2].children.map((c) => `<li><a href="${c.href}">${esc(c.label)}</a></li>`).join("");
   return `<div class="azulejo" aria-hidden="true"></div>
 <footer class="foot">
   <div class="wrap">
@@ -81,22 +82,20 @@ export function footer() {
       <div class="foot__brand">
         <a class="brand brand--foot" href="/" aria-label="${esc(SITE.brand)}, inicio">${mark}<span class="brand__text"><span class="brand__name">${esc(SITE.short)}</span><span class="brand__sub">Tasación y compra en toda España</span></span></a>
         <p>Anticuarios en toda España. Tasación y compra de antigüedades y valoración de herencias, con discreción.</p>
-        <p class="foot__place">Tasación y compra de antigüedades en Madrid.</p>
+        <p class="foot__place">Tasación y compra de antigüedades en toda España.</p>
         <p class="foot__tel">Teléfono: ${phoneLinks()}</p>
       </div>
       <div class="foot__col"><h3>Servicios</h3><ul>
         <li><a href="/tasacion-antiguedades-madrid/">Tasación de antigüedades</a></li>
         <li><a href="/compra-antiguedades-madrid/">Compra de antigüedades</a></li>
         <li><a href="/tasacion-herencias-madrid/">Tasación de herencias</a></li>
+        <li><a href="/donde-vender-antiguedades/">Dónde vender antigüedades</a></li>
         <li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li>
-      </ul></div>
-      <div class="foot__col"><h3>Qué compramos</h3><ul>${cats}</ul></div>
-      <div class="foot__col"><h3>Dónde trabajamos</h3><ul>
-        <li><a href="/tasacion-antiguedades-comunidad-de-madrid/">Comunidad de Madrid</a></li>
-        <li><a href="/tasacion-antiguedades-toda-espana/">Toda España</a></li>
         <li><a href="/quienes-somos/">Quiénes somos</a></li>
         <li><a href="/contacto/">Contacto</a></li>
       </ul></div>
+      <div class="foot__col"><h3>Qué compramos</h3><ul>${cats}</ul></div>
+      <div class="foot__col"><h3><a href="/donde-trabajamos/">Dónde trabajamos</a></h3><ul>${zones}</ul></div>
     </div>
     <div class="foot__legal">
       <span>© ${SITE.year} ${esc(SITE.brand)}</span>
@@ -143,7 +142,7 @@ export function tallyForm({ title = "Solicite su <em>tasación gratuita</em>", l
       <p class="lead">${esc(intro)}</p>
       <ul class="ticks">
         <li>Estudio de su solicitud gratuito y sin compromiso</li>
-        <li>Trabajamos en Madrid y toda España</li>
+        <li>Trabajamos en toda España</li>
         <li>Confidencialidad absoluta sobre la pieza y su propietario</li>
       </ul>
       <p class="form__tel">También puede llamarnos: ${phoneLinks()}</p>
@@ -222,7 +221,12 @@ const blocks = {
   places(b) {
     const chips = b.chips.map((c) => `<li>${esc(c)}</li>`).join("") + `<li class="chip--more">${esc(b.more)}</li>`;
     const links = (b.links || []).map(([label, href], i) => button(label, href, i === 0 ? "primary" : "secondary", { arrowIcon: i === 0 })).join("");
-    return `${secOpen(b, " places")}<div class="wrap grid"><div class="places__text"><h2>${b.h2}</h2><p class="lead">${b.intro}</p><p class="actions">${links}</p></div><ul class="chips" aria-label="Ciudades en las que trabajamos">${chips}</ul></div></section>`;
+    return `${secOpen(b, " places")}<div class="wrap grid"><div class="places__text"><h2>${b.h2}</h2><p class="lead">${b.intro}</p><p class="actions">${links}</p></div><ul class="chips" aria-label="${esc(b.label || "Ciudades en las que trabajamos")}">${chips}</ul></div></section>`;
+  },
+
+  regions(b) {
+    const items = b.items.map((i) => `<li><a class="region" href="${i.href}"><span class="region__name">${i.name}</span><span class="region__sub">${i.sub}</span>${arrow}</a></li>`).join("");
+    return `${secOpen(b, " regions")}<div class="wrap"><div class="sec__head"><h2>${b.h2}</h2>${b.intro ? `<p class="lead">${b.intro}</p>` : ""}</div><ul class="regions__grid">${items}</ul>${b.more ? `<p class="actions">${button(b.more[0], b.more[1], "secondary")}</p>` : ""}</div></section>`;
   },
 
   thanks(b) {

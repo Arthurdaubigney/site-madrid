@@ -6,20 +6,21 @@ const abs = (p) => `${SITE.url}${p}`;
 const bigImg = (slug) => `/img/${slug}-${Math.max(...imageInfo(slug).widths)}.webp`;
 const BIZ_ID = `${SITE.url}/#negocio`;
 
+// Ámbito de servicio: España y sus comunidades autónomas. Sin dirección postal ni LocalBusiness: nos desplazamos, no tenemos local abierto al público.
+const CCAA = ["Andalucía", "Aragón", "Principado de Asturias", "Islas Baleares", "Canarias", "Cantabria", "Castilla y León", "Castilla-La Mancha", "Cataluña", "Comunitat Valenciana", "Extremadura", "Galicia", "La Rioja", "Comunidad de Madrid", "Región de Murcia", "Navarra", "País Vasco"];
 const areaServed = [
-  { "@type": "City", name: "Madrid" },
-  { "@type": "AdministrativeArea", name: "Comunidad de Madrid" },
   { "@type": "Country", name: "España" },
+  ...CCAA.map((name) => ({ "@type": "AdministrativeArea", name })),
 ];
 
 export const businessNode = (page) => ({
-  "@type": ["ProfessionalService", "LocalBusiness"],
+  "@type": "ProfessionalService",
   "@id": BIZ_ID,
   name: SITE.brand,
   url: abs("/"),
   image: abs(bigImg(page?.ogImage || "goya-maria-luisa")),
   description:
-    "Anticuarios en toda España: tasación y compra de antigüedades, muebles, cuadros y joyas en Madrid y toda España, y valoración de herencias con discreción.",
+    "Anticuarios en toda España: tasación y compra de antigüedades, muebles, cuadros y joyas en toda España, y valoración de herencias con discreción.",
   telephone: `+34 ${PHONES[0].slice(0, 3)} ${PHONES[0].slice(3, 6)} ${PHONES[0].slice(6)}`,
   contactPoint: PHONES.map((n) => ({ "@type": "ContactPoint", telephone: `+34 ${n.slice(0, 3)} ${n.slice(3, 6)} ${n.slice(6)}`, contactType: "atención al cliente", areaServed: "ES", availableLanguage: ["es"] })),
   areaServed,
@@ -27,7 +28,7 @@ export const businessNode = (page) => ({
   makesOffer: [
     { "@type": "Offer", itemOffered: { "@type": "Service", name: "Tasación de antigüedades", serviceType: "Tasación de antigüedades" }, price: "0", priceCurrency: "EUR", description: "Estudio de la solicitud gratuito y sin compromiso" },
     { "@type": "Offer", itemOffered: { "@type": "Service", name: "Compra de antigüedades", serviceType: "Compra de antigüedades" } },
-    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Tasación de herencias y vaciado de viviendas", serviceType: "Tasación de herencias" } },
+    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Tasación de herencias", serviceType: "Tasación de herencias" } },
   ],
 });
 

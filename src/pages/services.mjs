@@ -3,14 +3,14 @@ import { P, FAQ, crumb, stepsTasacion, PLACES } from "./shared.mjs";
 export default [
 {
   path: P.tasacion,
-  title: "Tasación de antigüedades en Madrid | Grupo Anticuarios",
-  description: "Tasación y compra de antigüedades en Madrid y toda España: muebles, cuadros, plata, joyas y monedas. Estudio de su solicitud gratuito y sin compromiso.",
+  title: "Tasación de antigüedades en toda España | Grupo Anticuarios",
+  description: "Tasar antigüedades en toda España: muebles, cuadros, plata, joyas, relojes y monedas. Estudio de su solicitud gratuito y sin compromiso. Herencias incluidas.",
   crumbs: crumb(["Tasación de antigüedades", P.tasacion]),
   service: { name: "Tasación y compra de antigüedades", type: "Tasación de antigüedades", free: true },
   hero: {
     eyebrow: "Tasación de antigüedades",
-    h1: "Tasación y compra de antigüedades en <em>Madrid</em>",
-    lead: "Tasamos y compramos muebles, cuadros, joyas, monedas y objetos antiguos en Madrid y en toda España. Rellene el formulario con unas fotografías: estudiamos su solicitud, sin coste ni compromiso, y si nos interesa le contactamos.",
+    h1: "Tasación y compra de antigüedades en <em>toda España</em>",
+    lead: "Tasamos y compramos muebles, cuadros, joyas, monedas y objetos antiguos en toda España. Rellene el formulario con unas fotografías: estudiamos su solicitud, sin coste ni compromiso, y si nos interesa le contactamos.",
     img: "secreter-weisweiler", ratio: "portrait",
     secondary: ["Cómo funciona", "#como"],
     phone: true,
@@ -57,7 +57,8 @@ export default [
       items: [
         { label: "Compra de antigüedades", p: "Si después de la tasación quiere vender, le hacemos una oferta.", href: P.compra },
         { label: "Tasación de herencias", p: "Inventario y valoración de los bienes de una herencia.", href: P.herencias },
-        { label: "Tasación y compra en Madrid y su Comunidad", p: "Madrid capital y toda la región.", href: P.comunidad },
+        { label: "Dónde trabajamos", p: "Las zonas de España a las que nos desplazamos.", href: P.donde },
+        { label: "Dónde vender antigüedades", p: "Anticuario, subasta o particular: las opciones, comparadas.", href: P.vender },
       ],
     },
   ],
@@ -67,12 +68,12 @@ export default [
 {
   path: P.compra,
   title: "Compramos antigüedades en toda España | Grupo Anticuarios",
-  description: "Compramos antigüedades en Madrid y toda España: cuadros, plata, joyas, monedas y muebles antiguos. Oferta directa, sin intermediarios y con discreción.",
+  description: "Compra de antigüedades en toda España: anticuarios que compran cuadros, plata, joyas, monedas y muebles. Oferta directa, sin intermediarios y con discreción.",
   crumbs: crumb(["Compra de antigüedades", P.compra]),
   service: { name: "Compra de antigüedades", type: "Compra de antigüedades" },
   hero: {
     eyebrow: "Compra directa",
-    h1: "Compramos antigüedades en <em>Madrid y toda España</em>",
+    h1: "Compramos antigüedades en <em>toda España</em>",
     lead: "Somos anticuarios y compramos muebles, cuadros, plata, bronces, porcelana, joyas, monedas, pieles y objetos de colección. Le presentamos una oferta clara, sin intermediarios y con discreción.",
     img: "sopera-percier", ratio: "portrait",
     secondary: ["Ver qué compramos", "#que-compramos"],
@@ -127,14 +128,14 @@ export default [
 
 {
   path: P.herencias,
-  title: "Tasación de herencias y vaciado de viviendas en Madrid",
-  description: "Tasación de herencias en Madrid y toda España: inventario, valoración y compra de lo que tiene valor, y vaciado de la vivienda con discreción.",
+  title: "Tasación de herencias y objetos de herencia en toda España",
+  description: "Tasación de herencias en toda España: inventario, valoración y compra de los objetos de una herencia que tienen valor, con discreción y respeto.",
   crumbs: crumb(["Tasación de herencias", P.herencias]),
   service: { name: "Tasación de herencias y vaciado de viviendas", type: "Tasación de bienes de herencias", free: true },
   hero: {
-    eyebrow: "Herencias y vaciado de viviendas",
-    h1: "Tasación de herencias y vaciado de viviendas en <em>Madrid</em>",
-    lead: "Inventariamos y valoramos lo que tiene interés, compramos lo que quiera vender y nos ocupamos del vaciado. Con respeto por la familia y con discreción.",
+    eyebrow: "Tasación de herencias",
+    h1: "Tasación de herencias y venta de objetos de herencia en <em>toda España</em>",
+    lead: "Inventariamos y valoramos lo que tiene interés, compramos lo que quiera vender. Con respeto por la familia y con discreción.",
     img: "bargueno-valencia", ratio: "land",
     secondary: ["Cómo trabajamos", "#proceso"],
     phone: true,
@@ -184,6 +185,6 @@ export default [
       imgs: ["secreter-porcelana", "retrato-andaluz", "sopera-roettiers", "caja-oro-heric"],
     },
   ],
-  faq: [FAQ.herencia, { q: "¿Pueden vaciar una vivienda completa?", a: "Sí. Clasificamos los bienes, compramos lo que tiene valor y coordinamos la retirada del resto con empresas especializadas, hasta dejar la vivienda vacía. Se acuerda antes de empezar." }, FAQ.gratis, FAQ.discrecion],
+  faq: [FAQ.herencia, { q: "¿Cómo puedo vender los objetos de una herencia?", a: "Rellene el formulario con fotografías de las piezas que le interesa vender. Estudiamos su solicitud y, si nos interesa, un anticuario le llama; examinamos las piezas y le hacemos una oferta por ellas o por el conjunto. Si hay varios herederos, hablamos con todos los que usted indique. En <a href=\"/donde-vender-antiguedades/\">nuestra guía</a> comparamos las opciones de venta." }, { q: "¿Pueden vaciar una vivienda completa?", a: "Sí. Clasificamos los bienes, compramos lo que tiene valor y coordinamos la retirada del resto con empresas especializadas, hasta dejar la vivienda vacía. Se acuerda antes de empezar." }, FAQ.gratis, FAQ.discrecion],
 },
 ];

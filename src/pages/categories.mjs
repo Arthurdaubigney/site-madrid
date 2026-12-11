@@ -16,18 +16,18 @@ export const make = (c) => ({
     {
       t: "links",
       h2: "Otras piezas que compramos",
-      items: c.related.map(([label, p, href]) => ({ label, p, href })),
+      items: [...c.related.map(([label, p, href]) => ({ label, p, href })), { label: "Dónde trabajamos", p: "Zonas de toda España a las que nos desplazamos.", href: P.donde }],
     },
   ],
-  faq: c.faq,
+  faq: [...c.faq, { q: `¿Cuánto vale ${c.what}?`, a: "No se puede saber sin ver la pieza: el valor depende de la autoría, la época, el estado, las restauraciones, la procedencia y la demanda del mercado. Envíenos fotografías con el formulario; estudiamos su solicitud y, si nos interesa, la examinamos en persona y le decimos con claridad lo que vale." }],
 });
 
 const cats = [
 {
   path: P.muebles, name: "Muebles antiguos", what: "un mueble antiguo", service: "Compra y tasación de muebles antiguos",
-  title: "Compra de muebles antiguos y vargueños en Madrid y España",
-  description: "Compramos muebles antiguos en Madrid y toda España, con interés por vargueños y muebles renacentistas españoles. Tasación gratuita y discreta.",
-  eyebrow: "Muebles españoles y europeos", h1: "Compra de muebles antiguos y renacentistas españoles en <em>Madrid y toda España</em>",
+  title: "Vender muebles antiguos y vargueños en toda España",
+  description: "Vender muebles antiguos en toda España: compramos y tasamos muebles, con interés por vargueños y muebles renacentistas. Tasación gratuita y discreta.",
+  eyebrow: "Muebles españoles y europeos", h1: "Vender muebles antiguos y renacentistas españoles en <em>toda España</em>",
   lead: "Compramos y valoramos vargueños, bargueños, taquillones, sillones de fraileros y arcones del Renacimiento español, además de cómodas, consolas y secreteres europeos.",
   hero: "vargueno-taquillon", heroRatio: "portrait",
   first: [
@@ -78,9 +78,9 @@ const cats = [
 },
 {
   path: P.pintura, name: "Pintura antigua", what: "un cuadro antiguo", service: "Compra y tasación de pintura antigua",
-  title: "Compra de pintura antigua y cuadros en Madrid y toda España",
-  description: "Compramos cuadros antiguos en Madrid y toda España: óleos y tablas de escuelas españolas y europeas, siglos XVI al XIX. Tasación gratuita y sin compromiso.",
-  eyebrow: "Pintura clásica", h1: "Compra de pintura antigua en <em>Madrid y toda España</em>",
+  title: "Vender cuadros antiguos y tasación de cuadros en toda España",
+  description: "Vender cuadros antiguos y tasación de cuadros en toda España: óleos y tablas de escuelas españolas y europeas. Tasación gratuita y sin compromiso.",
+  eyebrow: "Pintura clásica", h1: "Vender cuadros antiguos y tasación de cuadros en <em>toda España</em>",
   lead: "Compramos y valoramos óleos sobre lienzo, tabla y cobre de escuelas españolas y europeas, de los siglos XVI al XIX. Miramos la atribución, el soporte y la procedencia.",
   hero: "goya-martinez", heroRatio: "portrait",
   h2: "Del retrato cortesano al bodegón y el paisaje", img: "bodegon-fantin", ratio: "land",
@@ -105,9 +105,9 @@ const cats = [
 },
 {
   path: P.plata, name: "Plata antigua", what: "una pieza de plata antigua", service: "Compra y tasación de plata antigua",
-  title: "Compra de plata antigua y platería en Madrid y toda España",
-  description: "Compramos plata antigua en Madrid y toda España: soperas, juegos de té, candelabros y bandejas con marcas de platero. Tasación gratuita y sin compromiso.",
-  eyebrow: "Platería antigua", h1: "Compra de plata antigua en <em>Madrid y toda España</em>",
+  title: "Vender plata antigua en toda España | Grupo Anticuarios",
+  description: "Vender plata antigua en toda España: compramos soperas, juegos de té, candelabros y bandejas con marcas de platero. Tasación gratuita y sin compromiso.",
+  eyebrow: "Platería antigua", h1: "Vender plata antigua en <em>toda España</em>",
   lead: "Compramos y valoramos soperas, juegos de té, candelabros, bandejas y cubiertos de plata europea. Leemos las marcas, miramos al platero y el estado.",
   hero: "sopera-roettiers", heroRatio: "land",
   h2: "Platería civil y de mesa", img: "sopera-percier", ratio: "land",
@@ -132,9 +132,9 @@ const cats = [
 },
 {
   path: P.bronces, name: "Bronces y esculturas", what: "un bronce o una escultura", service: "Compra y tasación de bronces y esculturas",
-  title: "Compra de bronces y esculturas antiguas en Madrid y España",
-  description: "Compramos bronces, mármoles y esculturas antiguas en Madrid y toda España. Miramos fundición, patina y autoría. Tasación gratuita y discreta.",
-  eyebrow: "Escultura y bronce", h1: "Compra de bronces y esculturas antiguas en <em>Madrid y toda España</em>",
+  title: "Vender bronces y esculturas antiguas en toda España",
+  description: "Vender bronces, mármoles y esculturas antiguas en toda España. Miramos fundición, patina y autoría. Tasación gratuita, discreta y sin compromiso.",
+  eyebrow: "Escultura y bronce", h1: "Vender bronces y esculturas antiguas en <em>toda España</em>",
   lead: "Compramos y valoramos bronces patinados, bustos de mármol, terracotas y esculturas de taller o de autor. Miramos la fundición, la patina y la autoría.",
   hero: "bronce-hercules", heroRatio: "portrait",
   h2: "Bronces de taller, mármoles y bustos", img: "busto-moro", ratio: "portrait",
@@ -159,9 +159,9 @@ const cats = [
 },
 {
   path: P.porcelana, name: "Porcelana y cerámica", what: "una porcelana antigua", service: "Compra y tasación de porcelana y cerámica antigua",
-  title: "Compra de porcelana antigua en toda España | Sèvres y Meissen",
-  description: "Compramos porcelana antigua en Madrid y toda España: Sèvres, Meissen, Buen Retiro y otras manufacturas europeas. Tasación gratuita y discreta.",
-  eyebrow: "Porcelana europea", h1: "Compra de porcelana y cerámica antigua en <em>Madrid y toda España</em>",
+  title: "Vender porcelana antigua en toda España | Sèvres y Meissen",
+  description: "Vender porcelana antigua en toda España: compramos Sèvres, Meissen, Buen Retiro y otras manufacturas europeas. Tasación gratuita y discreta.",
+  eyebrow: "Porcelana europea", h1: "Vender porcelana y cerámica antigua en <em>toda España</em>",
   lead: "Compramos y valoramos Sèvres, Meissen, Buen Retiro, Capodimonte y otras manufacturas europeas, además de porcelana de Compañía de Indias. Leemos marcas y miramos el estado.",
   hero: "sevres-elefante", heroRatio: "portrait",
   h2: "Manufacturas europeas y piezas de colección", img: "sevres-parisenfants", ratio: "portrait",
@@ -186,9 +186,9 @@ const cats = [
 },
 {
   path: P.relojes, name: "Relojes y objetos de arte", what: "un reloj u objeto de arte", service: "Compra y tasación de relojes y objetos de arte antiguos",
-  title: "Compra de relojes antiguos españoles | Grupo Anticuarios",
-  description: "Compramos relojes antiguos españoles, de sobremesa y de pared, y también tabaqueras, cofres y esmaltes, en Madrid y toda España. Tasación gratuita.",
-  eyebrow: "Relojes y objetos de vitrina", h1: "Compra de relojes antiguos españoles y objetos de arte en <em>Madrid y toda España</em>",
+  title: "Vender relojes antiguos en toda España | Grupo Anticuarios",
+  description: "Vender relojes antiguos españoles en toda España: compramos relojes de sobremesa y de pared, tabaqueras, cofres y esmaltes. Tasación gratuita.",
+  eyebrow: "Relojes y objetos de vitrina", h1: "Vender relojes antiguos españoles y objetos de arte en <em>toda España</em>",
   lead: "Compramos y valoramos relojes de sobremesa, de péndola y de pared de relojeros españoles, además de tabaqueras, cofres y esmaltes. Su valor depende de la firma, el mecanismo y la caja.",
   hero: "reloj-bellver-porcelana", heroRatio: "portrait",
   first: [

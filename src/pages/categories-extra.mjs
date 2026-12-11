@@ -4,9 +4,9 @@ import { make } from "./categories.mjs";
 const pages = [
 {
   path: P.joyeria, name: "Joyería española", what: "una joya española antigua", service: "Compra y tasación de joyería española antigua",
-  title: "Compra de joyería española antigua: perlas y damasquinado",
-  description: "Compramos joyas españolas antiguas en Madrid y toda España: perlas de Mallorca, damasquinado de Toledo, azabache, coral y camafeos. Tasación gratuita.",
-  eyebrow: "Joyería española", h1: "Compra de joyería española antigua en <em>Madrid y toda España</em>",
+  title: "Vender joyas antiguas y tasación de joyas | Grupo Anticuarios",
+  description: "Vender joyas antiguas y tasación de joyas en toda España: perlas de Mallorca, damasquinado de Toledo, azabache, coral y camafeos. Tasación gratuita.",
+  eyebrow: "Joyería española", h1: "Vender joyas antiguas y tasación de joyas en <em>toda España</em>",
   lead: "Compramos y valoramos perlas de Mallorca, damasquinado de Toledo, azabache, coral, camafeos y joyas de época. Piezas que cuentan la tradición artesana de cada región española.",
   hero: "joya-colgante-perlas", heroRatio: "portrait",
   h2: "Perlas de Mallorca, Toledo y joyería regional", img: "joya-collar-perlas", ratio: "square",
@@ -31,9 +31,9 @@ const pages = [
 },
 {
   path: P.monedas, name: "Monedas españolas", what: "una moneda española", service: "Compra y tasación de monedas españolas antiguas",
-  title: "Compra de monedas españolas antiguas | Grupo Anticuarios",
-  description: "Compramos monedas españolas de todas las épocas, materiales y tiradas, de Al-Ándalus a las pesetas, en Madrid y toda España. Tasación gratuita.",
-  eyebrow: "Numismática española", h1: "Compra de monedas españolas antiguas en <em>Madrid y toda España</em>",
+  title: "Vender monedas antiguas y valor de monedas | Grupo Anticuarios",
+  description: "Vender monedas antiguas y conocer su valor en toda España: monedas españolas de todas las épocas, de Al-Ándalus a las pesetas. Tasación gratuita.",
+  eyebrow: "Numismática española", h1: "Vender monedas antiguas y conocer su valor en <em>toda España</em>",
   lead: "Compramos y valoramos monedas españolas de todas las épocas, materiales y tiradas: de los visigodos y Al-Ándalus a los Reyes Católicos, los reales de a ocho y las pesetas.",
   hero: "moneda-excelentes", heroRatio: "land",
   h2: "Una colección, una moneda o un tesorillo", img: "moneda-cuatro-reales", ratio: "square",
@@ -74,9 +74,9 @@ const pages = [
 },
 {
   path: P.pieles, name: "Pieles y abrigos de piel", what: "un abrigo de piel antiguo", service: "Compra y tasación de abrigos de piel y pieles antiguas",
-  title: "Compra de abrigos de piel antiguos en Madrid y toda España",
-  description: "Compramos abrigos de piel, capas, estolas y manguitos antiguos y vintage en Madrid y toda España. Tasación gratuita, sin compromiso y discreta.",
-  eyebrow: "Pieles y abrigos de piel", h1: "Compra de abrigos de piel y pieles antiguas en <em>Madrid y toda España</em>",
+  title: "Vender abrigos de piel antiguos y vintage en toda España",
+  description: "Vender un abrigo de piel en toda España: compramos abrigos, capas, estolas y manguitos de piel antiguos y vintage. Tasación gratuita y discreta.",
+  eyebrow: "Pieles y abrigos de piel", h1: "Vender un abrigo de piel o pieles antiguas en <em>toda España</em>",
   lead: "Compramos y valoramos abrigos de piel, capas, estolas, manguitos y cuellos antiguos o vintage. Miramos la piel, la confección y la conservación.",
   hero: "piel-capa-negra", heroRatio: "portrait",
   h2: "Abrigos, capas y complementos de piel", img: "piel-capa-rojiza", ratio: "portrait",
@@ -92,7 +92,7 @@ const pages = [
   ],
   wallH2: "Abrigos, capas y manguitos", wallIntro: "Piezas de piel de los siglos XIX y XX.",
   wall: ["piel-manguito-marron", "piel-abrigo-blanco", "piel-manguito-negro", "piel-abrigo-gris"],
-  related: [["Joyería española", "Perlas de Mallorca, damasquinado de Toledo y joyas de época.", P.joyeria], ["Relojes y objetos de arte", "Relojes, tabaqueras, cofres y esmaltes.", P.relojes], ["Tasación de herencias", "Inventario, valoración y vaciado de viviendas.", P.herencias]],
+  related: [["Joyería española", "Perlas de Mallorca, damasquinado de Toledo y joyas de época.", P.joyeria], ["Relojes y objetos de arte", "Relojes, tabaqueras, cofres y esmaltes.", P.relojes], ["Tasación de herencias", "Inventario y valoración de los bienes de una herencia.", P.herencias]],
   faq: [
     { q: "¿Compran abrigos de piel antiguos?", a: "Sí. Miramos abrigos, capas, estolas y manguitos antiguos o vintage, con atención a la piel, la confección y el estado." },
     { q: "¿Qué ocurre con las pieles de especies protegidas?", a: "Solo compramos piezas que se puedan comercializar legalmente. Comprobamos la especie y la documentación, y le indicamos qué se necesita en cada caso." },

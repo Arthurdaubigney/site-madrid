@@ -1,18 +1,19 @@
-import { P, FAQ, PLACES } from "./shared.mjs";
+import { P, FAQ } from "./shared.mjs";
+import { REGIONS_BLOCK } from "./zonas.mjs";
 
 export default [{
   path: "/",
-  title: "Grupo Anticuarios | Compra de antigüedades en toda España",
-  description: "Anticuarios en toda España: compramos antigüedades en Madrid y toda España, muebles, cuadros, joyas y monedas. Tasación gratuita y valoración de herencias.",
+  title: "Anticuarios que compran en toda España | Grupo Anticuarios",
+  description: "Anticuarios en toda España: compramos antigüedades, muebles, cuadros, plata, joyas y monedas y tasamos herencias. Estudio de su solicitud sin compromiso.",
   ogImage: "goya-maria-luisa",
   crumbs: [],
   hero: {
-    eyebrow: "Tasación y compra de antigüedades en Madrid",
+    eyebrow: "Tasación y compra de antigüedades en toda España",
     h1: "Anticuarios en <em>toda España</em>",
-    lead: "Compramos antigüedades en Madrid y toda España: muebles, cuadros, plata, bronces, porcelana, joyas, monedas y pieles antiguas. Rellene el formulario con unas fotografías y le contactamos.",
+    lead: "Compramos antigüedades en toda España: muebles, cuadros, plata, bronces, porcelana, joyas, monedas y pieles antiguas. Rellene el formulario con unas fotografías y le contactamos.",
     img: "goya-maria-luisa",
     secondary: ["Qué compramos", P.compra],
-    facts: ["Tasación gratuita", "Madrid y toda España", "Compra directa y discreta"],
+    facts: ["Tasación gratuita", "Toda España", "Compra directa y discreta"],
     phone: true,
   },
   blocks: [
@@ -23,7 +24,7 @@ export default [{
       items: [
         { label: "Tasación de antigüedades", p: "Muebles, cuadros, plata, joyas y objetos de colección, con valoración por escrito si la necesita.", href: P.tasacion },
         { label: "Compra directa de antigüedades", p: "Una oferta clara por la pieza o por el conjunto, sin intermediarios y con discreción.", href: P.compra },
-        { label: "Herencias y vaciado de viviendas", p: "Inventario, valoración para el reparto, compra de lo que tiene valor y vaciado de la vivienda.", href: P.herencias },
+        { label: "Tasación de herencias", p: "Inventario, valoración para el reparto y compra de lo que tiene valor.", href: P.herencias },
       ],
     },
     {
@@ -49,14 +50,14 @@ export default [{
       items: [
         { h3: "Formulario y fotografías", p: "Rellene el formulario y adjunte unas fotografías nítidas de sus piezas." },
         { h3: "Estudio de su solicitud", p: "Nuestros anticuarios la estudian: identificación, época, autoría, estado de conservación, rareza y demanda del mercado." },
-        { h3: "Le contactamos", p: "Si su solicitud nos interesa, un anticuario le llama para hablar de los siguientes pasos, en Madrid o en cualquier punto de España." },
+        { h3: "Le contactamos", p: "Si su solicitud nos interesa, un anticuario le llama para hablar de los siguientes pasos, en cualquier punto de España." },
       ],
     },
     {
       t: "split", id: "anticuarios", moment: true, side: "right", ratio: "portrait",
       h2: "Anticuarios en <em>toda España</em>",
       paras: [
-        "Trabajamos en Madrid y en toda España. Estudiamos su solicitud y, si la pieza nos interesa, la examinamos en persona, le explicamos qué es y qué puede valer y, si quiere vender, le hacemos una oferta.",
+        "Trabajamos en toda España. Estudiamos su solicitud y, si la pieza nos interesa, la examinamos en persona, le explicamos qué es y qué puede valer y, si quiere vender, le hacemos una oferta.",
         "Todo lo que nos envía, la pieza, su propietario y su dirección, se trata con reserva.",
       ],
       list: ["Valoración por escrito cuando la necesita", "Sin intermediarios entre usted y quien compra", "Sin compromiso: usted decide si vende"],
@@ -69,7 +70,7 @@ export default [{
       intro: "Algunas de las piezas que valoramos, desde bronces del siglo XVI hasta retratos y porcelana del XVIII.",
       imgs: ["goya-martinez", "bronce-mono", "sevres-elefante", "comoda-laca"],
     },
-    { ...PLACES, alt: true },
+    { ...REGIONS_BLOCK, alt: true, more: ["Ver todas las zonas", P.donde] },
   ],
   faq: [FAQ.gratis, FAQ.domicilio, FAQ.fotos, FAQ.vender, FAQ.espana],
   faqMore: ["Ver todas las preguntas", P.faq],

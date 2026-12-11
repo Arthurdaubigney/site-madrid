@@ -12,13 +12,13 @@ export default [
 {
   path: P.nosotros,
   title: "Quiénes somos | Anticuarios en toda España | Grupo Anticuarios",
-  description: "Somos anticuarios y trabajamos en Madrid y en toda España: estudiamos, valoramos y compramos antigüedades con discreción, claridad y sin compromiso.",
+  description: "Somos anticuarios y trabajamos en toda España: estudiamos, valoramos y compramos antigüedades con discreción y sin compromiso. Tasación y compra.",
   schema: "about",
   crumbs: crumb(["Quiénes somos", P.nosotros]),
   hero: {
     eyebrow: "Quiénes somos",
     h1: "Somos anticuarios en <em>toda España</em>",
-    lead: "Compramos y valoramos antigüedades en Madrid y en toda España. Estudiamos cada pieza con atención y hablamos con claridad.",
+    lead: "Compramos y valoramos antigüedades en toda España. Estudiamos cada pieza con atención y hablamos con claridad.",
     img: "banco-cerralbo", ratio: "portrait",
     phone: true,
   },
@@ -27,7 +27,7 @@ export default [
       t: "split", side: "right", ratio: "portrait", moment: false,
       h2: "Anticuarios en toda España",
       paras: [
-        "Trabajamos en Madrid y en toda España. Estudiamos cada pieza con atención y le decimos con claridad lo que vemos.",
+        "Trabajamos en toda España. Estudiamos cada pieza con atención y le decimos con claridad lo que vemos.",
         "Atendemos a particulares y familias que quieren saber qué tienen en casa, vender una pieza, valorar una colección o repartir una herencia: muebles, cuadros, plata, bronces, porcelana, joyas, monedas, pieles y objetos de colección.",
       ],
       img: "busto-moro",
@@ -50,7 +50,7 @@ export default [
       items: [
         { label: "Tasación de antigüedades", p: "Con valoración por escrito si la necesita.", href: P.tasacion },
         { label: "Compra de antigüedades", p: "Oferta directa y sin intermediarios.", href: P.compra },
-        { label: "Tasación de herencias", p: "Inventario, valoración y vaciado de la vivienda.", href: P.herencias },
+        { label: "Tasación de herencias", p: "Inventario y valoración de los bienes de una herencia.", href: P.herencias },
       ],
     },
   ],
@@ -58,7 +58,7 @@ export default [
 {
   path: P.faq,
   title: "Preguntas frecuentes sobre tasación | Grupo Anticuarios",
-  description: "Respuestas a las preguntas más habituales sobre tasación, compra y venta de antigüedades en Madrid y toda España: coste, discreción y herencias.",
+  description: "Respuestas a las preguntas más habituales sobre tasación, compra y venta de antigüedades en toda España: coste, discreción, herencias y fotografías.",
   schema: "faq",
   crumbs: crumb(["Preguntas frecuentes", P.faq]),
   hero: {
@@ -74,13 +74,13 @@ export default [
 {
   path: P.contacto,
   title: "Contacto | Tasación de antigüedades | Grupo Anticuarios",
-  description: "Contacte con nosotros para pedir una tasación gratuita de antigüedades en Madrid y toda España. Llámenos o escríbanos con fotografías de la pieza.",
+  description: "Contacte con nosotros para pedir una tasación gratuita de antigüedades en toda España. Llámenos o escríbanos con fotografías de la pieza, sin compromiso.",
   schema: "contact",
   crumbs: crumb(["Contacto", P.contacto]),
   hero: {
     eyebrow: "Contacto",
     h1: "Contacte con nosotros y solicite su <em>tasación gratuita</em>",
-    lead: "Rellene el formulario y adjunte unas fotografías nítidas de la pieza que desea valorar. Estudiamos su solicitud y, si nos interesa, le contactamos, en Madrid o en cualquier punto de España.",
+    lead: "Rellene el formulario y adjunte unas fotografías nítidas de la pieza que desea valorar. Estudiamos su solicitud y, si nos interesa, le contactamos, en cualquier punto de España.",
     img: "reloj-brockbank", ratio: "portrait",
   },
   blocks: [
@@ -89,7 +89,7 @@ export default [
       items: [
         { h3: "Por teléfono", p: `Llame al <a href="${phoneHref(PHONES[0])}">${phoneText(PHONES[0])}</a> o al <a href="${phoneHref(PHONES[1])}">${phoneText(PHONES[1])}</a> y le atendemos.` },
         { h3: "Con fotografías", p: "Use el formulario y adjunte unas fotografías nítidas de la pieza. Estudiamos su solicitud y, si nos interesa, le contactamos." },
-        { h3: "En Madrid y toda España", p: "Trabajamos en Madrid y en toda España." },
+        { h3: "En toda España", p: "Nos desplazamos a cualquier zona de España." },
       ],
     },
   ],

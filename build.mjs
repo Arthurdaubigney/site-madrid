@@ -9,12 +9,13 @@ import home from "./src/pages/home.mjs";
 import services from "./src/pages/services.mjs";
 import categories from "./src/pages/categories.mjs";
 import categoriesExtra from "./src/pages/categories-extra.mjs";
+import zonas from "./src/pages/zonas.mjs";
 import zones from "./src/pages/zones.mjs";
 import info from "./src/pages/info.mjs";
 
 const root = dirname(new URL(import.meta.url).pathname);
 const dist = join(root, "dist");
-const pages = [...home, ...services, ...categories, ...categoriesExtra, ...zones, ...info];
+const pages = [...home, ...services, ...categories, ...categoriesExtra, ...zonas, ...zones, ...info];
 
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
@@ -42,12 +43,36 @@ const write = (rel, content) => {
 };
 
 const problems = [];
+const vaciadoPages = [];
 for (const p of pages) {
   const rel = p.path === "/" ? "index.html" : join(p.path, "index.html");
   write(rel, renderPage(p, css, jsPath));
   const t = p.title.length, d = p.description.length;
   if (t < 50 || t > 62) problems.push(`título ${t} car.: ${p.path}`);
   if (d < 140 || d > 158) problems.push(`descripción ${d} car.: ${p.path}`);
+}
+
+// Controles de calidad: duplicados, palabras prohibidas y parecido entre páginas de zona (doorway pages).
+{
+  const dup = (key, get) => { const seen = new Map(); for (const p of pages) { const v = get(p); if (!v) continue; if (seen.has(v)) problems.push(`${key} duplicado: ${p.path} y ${seen.get(v)}`); else seen.set(v, p.path); } };
+  dup("título", (p) => p.title);
+  dup("descripción", (p) => p.description);
+  dup("H1", (p) => (p.hero?.h1 || "").replace(/<[^>]+>/g, ""));
+  const banned = /despacho|\bsede\b|\btienda\b|\blocal\b|visítenos|a domicilio|su casa|vamos a su|perit|experto|especialista|tasador|riguroso|fiable|galería|gabinete|cita previa|francia|vaciado|valoración orientativa|horquilla/i;
+  for (const p of pages) {
+    if (/^\/(aviso-legal|politica-de-)/.test(p.path)) continue;
+    const text = renderPage(p, "", jsPath).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ");
+    const m = text.match(banned);
+    if (m && !(p.path === "/tasacion-herencias-madrid/" || p.path === "/" || p.path === "/preguntas-frecuentes/" || p.path === "/quienes-somos/") ) problems.push(`palabra no permitida «${m[0]}» en ${p.path}`);
+    else if (m && /vaciado/i.test(m[0])) vaciadoPages.push(p.path);
+    else if (m) problems.push(`palabra no permitida «${m[0]}» en ${p.path}`);
+  }
+  // Parecido entre zonas: porcentaje de frases de 5 palabras compartidas.
+  const zonePages = pages.filter((p) => /^\/tasacion-antiguedades-/.test(p.path) && p.path !== "/tasacion-antiguedades-madrid/" && p.path !== "/tasacion-antiguedades-toda-espana/");
+  const strs = (v) => (typeof v === "string" ? [v] : Array.isArray(v) ? v.flatMap(strs) : v && typeof v === "object" ? Object.entries(v).filter(([k]) => !["t", "href", "img", "ratio", "side", "alt", "id", "path", "label", "more"].includes(k)).flatMap(([, x]) => strs(x)) : []);
+  const grams = (p) => { const t = strs([p.hero, p.blocks.filter((b) => b.t !== "links" && b.t !== "steps"), p.faq]).join(" ").replace(/<[^>]+>/g, " ").toLowerCase().replace(/[^\p{L}\s]/gu, " ").split(/\s+/).filter(Boolean); const g = new Set(); for (let i = 0; i + 5 <= t.length; i++) g.add(t.slice(i, i + 5).join(" ")); return g; };
+  const G = zonePages.map(grams);
+  for (let i = 0; i < G.length; i++) for (let j = i + 1; j < G.length; j++) { let c = 0; for (const x of G[i]) if (G[j].has(x)) c++; const sim = c / Math.min(G[i].size, G[j].size); if (sim > 0.1) problems.push(`zonas parecidas ${(sim * 100).toFixed(0)} %: ${zonePages[i].path} y ${zonePages[j].path}`); }
 }
 
 // 404
@@ -70,4 +95,5 @@ write("version.txt", `commit ${sha.slice(0, 7)}\ncompilado ${new Date().toISOStr
 
 if (!/^https:\/\/www\.grupo-anticuarios\.es$/.test(SITE.url)) console.warn(`⚠ SITE.url es ${SITE.url}: la dirección oficial es https://www.grupo-anticuarios.es`);
 console.log(`✔ ${pages.length} páginas generadas en dist/ · Tally: ${TALLY_FORM_ID ? "configurado" : "pendiente (tarjeta de contacto)"}`);
+if (vaciadoPages.length) console.log("ℹ «vaciado» sigue en (pendiente de confirmar): " + vaciadoPages.join(", "));
 if (problems.length) console.log("⚠ SEO:\n  " + problems.join("\n  "));
