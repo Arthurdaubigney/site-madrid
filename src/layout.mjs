@@ -114,7 +114,7 @@ ${page.bare ? "" : `<link rel="preload" as="image" media="(min-width:1024px)" hr
 <style>${css}</style>
 <script type="application/ld+json">${JSON.stringify(schemaGraph(page))}</script>
 </head>
-<body${page.thanks ? ' class="is-thanks"' : ""}${page.geo ? ` data-geo="/api/region" data-phones='${JSON.stringify(Object.fromEntries(PHONE_KEYS.map((k) => [k, { text: phoneText(PHONE_ZONES[k].number), href: phoneHref(PHONE_ZONES[k].number) }])))}'` : ""}>
+<body${page.thanks ? ' class="is-thanks"' : ""}${page.geo ? ` data-geo="/api/region/" data-phones='${JSON.stringify(Object.fromEntries(PHONE_KEYS.map((k) => [k, { text: phoneText(PHONE_ZONES[k].number), href: phoneHref(PHONE_ZONES[k].number) }])))}'` : ""}>
 ${header(page.path, page.formHref)}
 <main id="contenido">
 ${main}
