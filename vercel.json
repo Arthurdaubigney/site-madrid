@@ -31,6 +31,16 @@
       "source": "/la-galeria/",
       "destination": "/quienes-somos/",
       "permanent": true
+    },
+    {
+      "source": "/tasacion-antiguedades-baleares/",
+      "destination": "/donde-trabajamos/",
+      "permanent": true
+    },
+    {
+      "source": "/tasacion-antiguedades-canarias/",
+      "destination": "/donde-trabajamos/",
+      "permanent": true
     }
   ]
 }

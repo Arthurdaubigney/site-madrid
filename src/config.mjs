@@ -71,8 +71,6 @@ export const NAV = [
       { label: "Galicia", href: "/tasacion-antiguedades-galicia/" },
       { label: "Asturias y Cantabria", href: "/tasacion-antiguedades-asturias-y-cantabria/" },
       { label: "Castilla y León", href: "/tasacion-antiguedades-castilla-y-leon/" },
-      { label: "Baleares", href: "/tasacion-antiguedades-baleares/" },
-      { label: "Canarias", href: "/tasacion-antiguedades-canarias/" },
       { label: "Murcia", href: "/tasacion-antiguedades-murcia/" },
       { label: "Toda España", href: "/tasacion-antiguedades-toda-espana/" },
     ],

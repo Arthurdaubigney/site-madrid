@@ -7,7 +7,7 @@ const bigImg = (slug) => `/img/${slug}-${Math.max(...imageInfo(slug).widths)}.we
 const BIZ_ID = `${SITE.url}/#negocio`;
 
 // Ámbito de servicio: España y sus comunidades autónomas. Sin dirección postal ni LocalBusiness: nos desplazamos, no tenemos local abierto al público.
-const CCAA = ["Andalucía", "Aragón", "Principado de Asturias", "Islas Baleares", "Canarias", "Cantabria", "Castilla y León", "Castilla-La Mancha", "Cataluña", "Comunitat Valenciana", "Extremadura", "Galicia", "La Rioja", "Comunidad de Madrid", "Región de Murcia", "Navarra", "País Vasco"];
+const CCAA = ["Andalucía", "Aragón", "Principado de Asturias", "Cantabria", "Castilla y León", "Castilla-La Mancha", "Cataluña", "Comunitat Valenciana", "Extremadura", "Galicia", "La Rioja", "Comunidad de Madrid", "Región de Murcia", "Navarra", "País Vasco"];
 const areaServed = [
   { "@type": "Country", name: "España" },
   ...CCAA.map((name) => ({ "@type": "AdministrativeArea", name })),

@@ -19,7 +19,7 @@ export default [
       t: "split", side: "right", ratio: "land",
       h2: "Compramos en toda España",
       paras: [
-        "Si su pieza o su colección está en una de nuestras zonas, o en Navarra, La Rioja, Extremadura, Castilla-La Mancha, Ceuta, Melilla o cualquier otro punto de España, el proceso es el mismo: formulario y fotografías, estudio de su solicitud y, si nos interesa, contacto con un anticuario.",
+        "Si su pieza o su colección está en una de nuestras zonas, o en Navarra, La Rioja, Extremadura, Castilla-La Mancha o cualquier otro punto de la España peninsular, el proceso es el mismo: formulario y fotografías, estudio de su solicitud y, si nos interesa, contacto con un anticuario.",
         "Examinamos la pieza en persona, que es cuando determinamos su valor. Para las compras coordinamos el embalaje y el transporte con empresas especializadas en obras de arte.",
       ],
       list: ["Compra y tasación en cualquier provincia", "Valoración siempre en persona", "Embalaje y transporte coordinados"],
@@ -37,7 +37,7 @@ export default [
     {
       t: "links", h2: "Más información",
       items: [
-        { label: "Dónde trabajamos", p: "Las trece zonas a las que nos desplazamos, una por una.", href: P.donde },
+        { label: "Dónde trabajamos", p: "Las once zonas a las que nos desplazamos, una por una.", href: P.donde },
         { label: "Dónde vender antigüedades", p: "Anticuario, subasta o particular: las opciones, comparadas.", href: P.vender },
         { label: "Compra de antigüedades", p: "Qué compramos y cómo es el proceso.", href: P.compra },
         { label: "Preguntas frecuentes", p: "Respuestas sobre tasación, compra y discreción.", href: P.faq },

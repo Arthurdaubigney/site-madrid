@@ -1,3 +1,3 @@
-commit e82200f
-compilado 2026-12-11T08:37:55.991Z
-paginas 38
+commit 591e8c7
+compilado 2026-12-11T08:45:34.196Z
+paginas 36
