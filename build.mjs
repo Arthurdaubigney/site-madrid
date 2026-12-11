@@ -43,7 +43,6 @@ const write = (rel, content) => {
 };
 
 const problems = [];
-const vaciadoPages = [];
 for (const p of pages) {
   const rel = p.path === "/" ? "index.html" : join(p.path, "index.html");
   write(rel, renderPage(p, css, jsPath));
@@ -58,14 +57,16 @@ for (const p of pages) {
   dup("título", (p) => p.title);
   dup("descripción", (p) => p.description);
   dup("H1", (p) => (p.hero?.h1 || "").replace(/<[^>]+>/g, ""));
-  const banned = /despacho|\bsede\b|\btienda\b|\blocal\b|visítenos|a domicilio|su casa|vamos a su|perit|experto|especialista|tasador|riguroso|fiable|galería|gabinete|cita previa|francia|vaciado|valoración orientativa|horquilla/i;
+  const banned = /despacho|\bsede\b|\btienda\b|\blocal\b|visítenos|a domicilio|su casa|vamos a su|perit|experto|especialista|tasador|riguroso|fiable|galería|gabinete|cita previa|francia|valoración orientativa|horquilla/i;
   for (const p of pages) {
     if (/^\/(aviso-legal|politica-de-)/.test(p.path)) continue;
     const text = renderPage(p, "", jsPath).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ");
     const m = text.match(banned);
-    if (m && !(p.path === "/tasacion-herencias-madrid/" || p.path === "/" || p.path === "/preguntas-frecuentes/" || p.path === "/quienes-somos/") ) problems.push(`palabra no permitida «${m[0]}» en ${p.path}`);
-    else if (m && /vaciado/i.test(m[0])) vaciadoPages.push(p.path);
-    else if (m) problems.push(`palabra no permitida «${m[0]}» en ${p.path}`);
+    if (m) problems.push(`palabra no permitida «${m[0]}» en ${p.path}`);
+    // «vaciado» solo en su página y en el cuerpo de herencias; nunca en títulos, H1 o descripciones de otras páginas, ni en las zonas.
+    const head = `${p.title} ${p.description} ${p.hero?.h1 || ""}`;
+    if (/vaciado/i.test(head) && p.path !== "/vaciado-de-pisos-con-compra/") problems.push(`«vaciado» en título/H1/descripción: ${p.path}`);
+    if (/vaciado/i.test(JSON.stringify([p.blocks, p.faq])) && !["/tasacion-herencias-madrid/", "/vaciado-de-pisos-con-compra/"].includes(p.path)) problems.push(`«vaciado» en el cuerpo de ${p.path}`);
   }
   // Parecido entre zonas: porcentaje de frases de 5 palabras compartidas.
   const zonePages = pages.filter((p) => /^\/tasacion-antiguedades-/.test(p.path) && p.path !== "/tasacion-antiguedades-madrid/" && p.path !== "/tasacion-antiguedades-toda-espana/");
@@ -95,5 +96,4 @@ write("version.txt", `commit ${sha.slice(0, 7)}\ncompilado ${new Date().toISOStr
 
 if (!/^https:\/\/www\.grupo-anticuarios\.es$/.test(SITE.url)) console.warn(`⚠ SITE.url es ${SITE.url}: la dirección oficial es https://www.grupo-anticuarios.es`);
 console.log(`✔ ${pages.length} páginas generadas en dist/ · Tally: ${TALLY_FORM_ID ? "configurado" : "pendiente (tarjeta de contacto)"}`);
-if (vaciadoPages.length) console.log("ℹ «vaciado» sigue en (pendiente de confirmar): " + vaciadoPages.join(", "));
 if (problems.length) console.log("⚠ SEO:\n  " + problems.join("\n  "));

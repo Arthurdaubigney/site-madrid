@@ -359,7 +359,8 @@ a.card:hover{border-color:var(--gold)}
 .nav__tel{display:none;align-items:center;gap:8px;font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap;padding:10px 4px;border-radius:var(--r);transition:color var(--d-fast) var(--ease)}
 .nav__tel svg{color:var(--accent)}
 .nav__tel:hover{color:var(--accent)}
-@media (min-width:1200px){.nav__tel{display:inline-flex}.nav__main{margin-left:auto}.nav__bar{gap:var(--s5)}}
+@media (min-width:1024px){.nav__tel{display:inline-flex}.nav__main{margin-left:auto}}
+@media (min-width:1200px){.nav__bar{gap:var(--s5)}}
 
 .actionbar{display:none}
 @media (max-width:639px){
@@ -442,14 +443,12 @@ a.card:hover{border-color:var(--gold)}
   .nav__main>ul{gap:18px}
   .nav__link{font-size:14.5px}
   .nav__cta{padding:0 16px;font-size:15px}
-  .nav__tel{display:none}
+  .nav__tel{font-size:14px}
+  .nav__tel svg{display:none}
 }
-@media (min-width:1024px) and (max-width:1399px){.nav__main li:nth-child(5){display:none}}
 @media (min-width:1024px) and (max-width:1139px){.nav__main>ul{gap:14px}.nav__link{font-size:14px}.nav__bar{gap:12px}.nav__cta{padding:0 12px;font-size:14px}}
-@media (min-width:1400px){.nav__main>ul{gap:26px}.nav__bar{gap:var(--s4)}.nav__tel{display:none}}
-@media (min-width:1400px) and (max-width:1599px){.nav__main li:nth-child(5){display:none}}
 @media (max-width:359px){.brand__sub{display:none}.brand__name{font-size:22px}}
-@media (min-width:1200px) and (max-width:1399px){.nav__tel{display:none}}
+
 @media (max-width:639px){.nav__bar{gap:var(--s3)}}
 @media (max-width:399px){.brand__sub{display:none}}
 @media (min-width:640px) and (max-width:767px){.brand__name{font-size:24px}.nav__cta{padding:0 14px;font-size:14px;min-height:44px}.brand__sub{display:none}}
@@ -540,3 +539,7 @@ a.card:hover{border-color:var(--gold)}
 .foot__col h3 a{color:var(--dark-ink)}
 @media (max-width:1023px){.regions__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.regions__grid{grid-template-columns:1fr}.region{padding:18px 20px}.region__name{font-size:24px}}
+/* Cabecera con teléfono visible: ajustes de espacio entre 1024 y 1399 px */
+@media (min-width:1024px) and (max-width:1399px){.nav__main>ul{gap:16px}.nav__link{font-size:14px}.nav__bar{gap:14px}.nav__cta{padding:0 14px;font-size:14px}.nav__tel{font-size:14px;padding:10px 0}.nav__tel svg{display:none}}
+@media (min-width:1024px) and (max-width:1139px){.brand__sub{display:none}}
+@media (min-width:1024px) and (max-width:1139px){.brand__name{font-size:22px}.brand .mark{height:32px}.nav__main>ul{gap:12px}.nav__link{font-size:13.5px}.nav__bar{gap:10px}.nav__cta{padding:0 10px;font-size:13.5px}}

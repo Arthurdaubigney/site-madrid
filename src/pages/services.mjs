@@ -177,6 +177,7 @@ export default [
       ],
       list: ["Clasificación de muebles, cuadros, objetos y enseres", "Compra de las piezas de valor", "Retirada y gestión del resto con empresas especializadas", "Vivienda vacía y lista para vender o alquilar"],
       img: "salon-luis-xv",
+      cta: ["Vaciado de pisos con compra", P.vaciado],
     },
     { ...PLACES, alt: true },
     {

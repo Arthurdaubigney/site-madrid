@@ -78,7 +78,6 @@ export const NAV = [
     ],
   },
   { label: "Herencias", href: "/tasacion-herencias-madrid/" },
-  { label: "Quiénes somos", href: "/quienes-somos/" },
 ];
 
 // Teléfonos de contacto (9 dígitos). Formato español +34 000 000 000; el enlace tel: lleva el prefijo +34.

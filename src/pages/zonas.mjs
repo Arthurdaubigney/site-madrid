@@ -601,4 +601,63 @@ const guide = {
   ],
 };
 
-export default [...ZONES.map(makeZone), hub, guide];
+
+// ── Vaciado de pisos con compra ─────────────────────────────────────────────
+const vaciado = {
+  path: P.vaciado,
+  title: "Vaciado de pisos con compra de antigüedades en toda España",
+  description: "Vaciado de pisos con compra: compramos lo que tiene valor y nos ocupamos del vaciado de la vivienda, con discreción. Sirve para herencias y ventas.",
+  crumbs: crumb(["Tasación de herencias", P.herencias], ["Vaciado de pisos con compra", P.vaciado]),
+  service: { name: "Vaciado de pisos con compra de antigüedades", type: "Vaciado de viviendas con compra de bienes", free: false, area: [{ "@type": "Country", name: "España" }] },
+  hero: {
+    eyebrow: "Vaciado con compra",
+    h1: "Vaciado de pisos con compra de <em>lo que tiene valor</em>",
+    lead: "Compramos lo que tiene valor y nos ocupamos del vaciado de la vivienda. Útil cuando hay que dejar libre un piso tras una herencia o antes de venderlo.",
+    img: "salon-tesse", phone: true,
+  },
+  blocks: [
+    {
+      t: "split", side: "right", ratio: "portrait",
+      h2: "Compramos lo que tiene valor y nos ocupamos del vaciado",
+      paras: [
+        "Cuando una vivienda debe quedar libre, suele haber de todo: muebles, cuadros, plata, porcelana, relojes, joyas y objetos sin interés. Separamos lo que tiene valor, le hacemos una oferta por ello y coordinamos la retirada del resto con empresas especializadas.",
+        "Usted decide en cada paso. La compra y el vaciado se acuerdan antes de empezar, y la vivienda queda vacía para venderla o alquilarla.",
+      ],
+      list: ["Compra de las piezas con valor", "Clasificación de lo que puede donarse o retirarse", "Retirada del resto con empresas especializadas", "Trabajamos en toda España"],
+      img: "salon-tesse",
+    },
+    {
+      t: "steps", h2: "Cómo se desarrolla",
+      items: [
+        { h3: "Formulario y fotografías", p: "Rellene el formulario, indique la localidad y adjunte unas fotografías de las estancias y de las piezas que más le interesen." },
+        { h3: "Estudio de su solicitud", p: "Nuestros anticuarios la estudian y ven si lo que nos envía puede interesarnos." },
+        { h3: "Le contactamos", p: "Si nos interesa, un anticuario le llama para acordar qué compramos, cómo se hace el vaciado y cuándo." },
+      ],
+    },
+    {
+      t: "facts", alt: true, h2: "Lo que conviene saber",
+      items: [
+        { h3: "Qué compramos", p: "Muebles, cuadros, plata, porcelana, relojes, joyas, monedas y objetos de colección con interés para nosotros." },
+        { h3: "Qué ocurre con el resto", p: "Lo que no compramos puede donarse o retirarse. Se acuerda con usted y se coordina con empresas especializadas." },
+        { h3: "Discreción", p: "No difundimos el contenido ni la ubicación de la vivienda. Todo queda entre usted y nosotros." },
+      ],
+    },
+    {
+      t: "links", h2: "Más información",
+      items: [
+        { label: "Tasación de herencias", p: "Inventario y valoración de los bienes de una herencia.", href: P.herencias },
+        { label: "Compra de antigüedades", p: "Qué compramos y cómo es una compra.", href: P.compra },
+        { label: "Dónde vender antigüedades", p: "Anticuario, subasta o particular: las opciones, comparadas.", href: P.vender },
+        { label: "Dónde trabajamos", p: "Las zonas de España a las que nos desplazamos.", href: P.donde },
+      ],
+    },
+  ],
+  faq: [
+    { q: "¿Qué incluye el vaciado de un piso con compra?", a: "Compramos lo que tiene valor y coordinamos la retirada del resto con empresas especializadas, hasta dejar la vivienda vacía. Se acuerda todo antes de empezar." },
+    { q: "¿Trabajan en toda España?", a: "Sí. Indíquenos la localidad en el formulario y organizamos el desplazamiento con usted." },
+    { q: "¿Tengo que vender todo?", a: "No. Usted decide qué se queda, qué vende y qué se retira. La compra es independiente y no le compromete." },
+    FAQ.discrecion,
+  ],
+};
+
+export default [...ZONES.map(makeZone), hub, guide, vaciado];

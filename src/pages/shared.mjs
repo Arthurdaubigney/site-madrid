@@ -10,6 +10,7 @@ export const P = {
   espana: "/tasacion-antiguedades-toda-espana/",
   donde: "/donde-trabajamos/",
   vender: "/donde-vender-antiguedades/",
+  vaciado: "/vaciado-de-pisos-con-compra/",
   nosotros: "/quienes-somos/",
   faq: "/preguntas-frecuentes/",
   contacto: "/contacto/",

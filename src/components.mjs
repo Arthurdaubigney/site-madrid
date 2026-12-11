@@ -45,7 +45,7 @@ export function header(current, formHref) {
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir el menú"><span></span><span></span></button>
   </div>
   <div class="sheet" id="menu-movil" hidden>
-    <nav aria-label="Menú móvil"><ul>${sheet}<li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li><li><a href="/contacto/">Contacto</a></li></ul></nav>
+    <nav aria-label="Menú móvil"><ul>${sheet}<li><a href="/quienes-somos/">Quiénes somos</a></li><li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li><li><a href="/contacto/">Contacto</a></li></ul></nav>
     <a class="btn btn--primary" href="${formHref}">${esc(CTA)}</a>
     <p class="sheet__tel">Llámenos: ${phoneLinks()}</p>
   </div>
@@ -89,6 +89,7 @@ export function footer() {
         <li><a href="/tasacion-antiguedades-madrid/">Tasación de antigüedades</a></li>
         <li><a href="/compra-antiguedades-madrid/">Compra de antigüedades</a></li>
         <li><a href="/tasacion-herencias-madrid/">Tasación de herencias</a></li>
+        <li><a href="/vaciado-de-pisos-con-compra/">Vaciado de pisos con compra</a></li>
         <li><a href="/donde-vender-antiguedades/">Dónde vender antigüedades</a></li>
         <li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li>
         <li><a href="/quienes-somos/">Quiénes somos</a></li>
