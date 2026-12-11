@@ -557,3 +557,5 @@ a.card:hover{border-color:var(--gold)}
 .map__city:focus-visible .map__dot{fill:#fff}
 .map__city:focus-visible .map__ring{stroke:var(--brass);stroke-width:1.5}
 @media (max-width:719px){.map{display:none}}
+.map__land{fill:rgba(212,175,104,.06);stroke:rgba(212,175,104,.55);stroke-width:1.4;stroke-linejoin:round;pointer-events:none}
+.map__svg{max-height:780px}
