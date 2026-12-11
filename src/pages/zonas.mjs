@@ -579,7 +579,7 @@ const guide = {
     {
       t: "facts", alt: true, h2: "Señales de alerta al vender",
       items: [
-        { h3: "Quien le ofrece mucho sin ver la pieza", p: "Ninguna oferta seria puede cerrarse sin examinar la pieza en persona. Desconfíe de los precios cerrados por mensaje." },
+        { h3: "Quien le ofrece mucho sin ver la pieza", p: "Ninguna oferta firme puede cerrarse sin examinar la pieza en persona. Desconfíe de los precios cerrados por mensaje." },
         { h3: "Quien le pide dinero por adelantado", p: "Para tasar o comprar no hace falta que usted pague por anticipado. Desconfíe de los intermediarios que cobran antes de vender." },
         { h3: "Piezas con restricciones", p: "Algunas piezas de interés histórico, o con material protegido, tienen restricciones de venta o exportación. Pregunte antes de venderlas." },
       ],
