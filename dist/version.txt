@@ -1,3 +1,3 @@
-commit fa2a241
-compilado 2026-12-11T09:07:40.804Z
+commit 27639ad
+compilado 2026-12-11T21:07:25.655Z
 paginas 36

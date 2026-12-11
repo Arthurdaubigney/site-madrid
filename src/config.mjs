@@ -85,7 +85,7 @@ export const NAV = [
 // El número de Barcelona puede sobrescribirse con PHONE_BARCELONA al compilar (solo para pruebas).
 export const PHONE_ZONES = {
   madrid: { label: "Madrid", number: "600524531", areas: ["Galicia", "Principado de Asturias", "Castilla y León", "Comunidad de Madrid", "Castilla-La Mancha", "Extremadura", "Andalucía", "Región de Murcia"] },
-  barcelona: { label: "Barcelona", number: process.env.PHONE_BARCELONA || "", areas: ["Cantabria", "País Vasco", "Navarra", "La Rioja", "Aragón", "Cataluña", "Comunitat Valenciana"] },
+  barcelona: { label: "Barcelona", number: process.env.PHONE_BARCELONA || "600119893", areas: ["Cantabria", "País Vasco", "Navarra", "La Rioja", "Aragón", "Cataluña", "Comunitat Valenciana"] },
 };
 for (const [k, z] of Object.entries(PHONE_ZONES)) if (!/^[6-9]\d{8}$/.test(z.number)) throw new Error(`Teléfono «${k}» no válido: «${z.number}». Un número español tiene 9 dígitos.`);
 export const PHONE_KEYS = Object.keys(PHONE_ZONES);
