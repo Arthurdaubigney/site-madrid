@@ -1,5 +1,5 @@
 import { SITE, CTA, PHONE_ZONES, PHONE_KEYS, phoneText, phoneHref, waHref } from "./config.mjs";
-import { esc, header, footer, actionBar, cookieBanner, phoneLinks, waLinks, setPagePhones, tallyForm, renderBlock, breadcrumbs, button, arrow } from "./components.mjs";
+import { esc, header, footer, actionBar, cookieBanner, phoneLinks, waLinks, waButtons, setPagePhones, tallyForm, renderBlock, breadcrumbs, button, arrow } from "./components.mjs";
 import { pic, imageInfo, ratioStyle, fitFor, frameRatio } from "./images.mjs";
 
 const abs = (p) => `${SITE.url}${p}`;
@@ -65,7 +65,7 @@ function hero(page) {
       <h1>${h.h1.includes("<em>") ? h.h1 : h.h1.replace(/ en ([^<]+)$/, " en <em>$1</em>")}</h1>
       <p class="lead">${h.lead}</p>
       <p class="actions">${button(CTA, page.formHref)}${second}</p>
-      ${h.phone ? `<p class="hero__phone">Llámenos: ${phoneLinks()}</p><p class="hero__phone hero__wa">También por WhatsApp: ${waLinks()}</p>` : ""}
+      ${h.phone ? `<p class="hero__phone">Llámenos: ${phoneLinks()}</p><p class="hero__wa">${waButtons()}</p>` : ""}
       ${facts}
     </div>
     <figure class="frame hero__media${frameRatio(h.img, 0.78, 1.3) < 1.05 ? " arch" : ""}" style="${ratioStyle(h.img, 0.78, 1.3)}">${pic(h.img, { sizes: "(min-width:1024px) 44vw, 100vw", eager: true, fit: fitFor(h.img, 0.78, 1.3) })}</figure>

@@ -567,3 +567,10 @@ a.card:hover{border-color:var(--gold)}
 .hero__wa{margin-top:var(--s2)}
 @media (max-width:1023px){.actionbar{grid-template-columns:1fr 56px 1.5fr!important}.actionbar__wa{padding:0!important}}
 @media (min-width:1024px){.actionbar__wa{display:none}}
+
+.wa-btns{display:inline-flex;flex-wrap:wrap;gap:12px}
+.wa-btns a[hidden]{display:none}
+.btn--wa svg{flex:none}
+.hero__wa{margin-top:var(--s3)}
+.form__wa{margin-top:var(--s3)}
+@media (max-width:639px){.wa-btns,.btn--wa{width:100%}}

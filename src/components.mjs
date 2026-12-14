@@ -36,6 +36,11 @@ export const waLinks = () => {
   const many = CUR.keys.length > 1;
   return `<span class="phones wa">${CUR.keys.map((k) => { const n = PHONE_ZONES[k].number; const lab = CUR.labels[k] || PHONE_ZONES[k].label; return `<a data-zone="${k}" href="${waHref(n)}" rel="noopener" aria-label="Escribir por WhatsApp${many ? ` (${lab})` : ""} al ${phoneText(n)}">${many ? `<span class="ph-label">${lab}: </span>` : ""}${phoneText(n)}</a>`; }).join('<span data-sep aria-hidden="true"> · </span>')}</span>`;
 };
+/** Botones «Escribir por WhatsApp»: abren el chat con un mensaje ya escrito. Con dos números, uno por territorio (el script deja el de la zona del visitante). */
+export const waButtons = () => {
+  const many = CUR.keys.length > 1;
+  return `<span class="wa-btns">${CUR.keys.map((k) => { const n = PHONE_ZONES[k].number; const lab = CUR.labels[k] || PHONE_ZONES[k].label; return `<a class="btn btn--secondary btn--wa" data-zone="${k}" href="${waHref(n)}" rel="noopener" aria-label="Escribir por WhatsApp${many ? ` (${lab})` : ""} al ${phoneText(n)}">${waIcon}<span>Escribir por WhatsApp${many ? `<span class="ph-label"> · ${lab}</span>` : ""}</span></a>`; }).join("")}</span>`;
+};
 export const waButton = (cls) => `<a class="${cls}" href="${waHref(first())}" rel="noopener" aria-label="Escribir por WhatsApp" data-wa-swap>${waIcon}</a>`;
 export const phoneLinks = (cls = "phones") => {
   const many = CUR.keys.length > 1;
@@ -166,7 +171,7 @@ export function tallyForm({ title = "Solicite su <em>tasación gratuita</em>", l
         <li>Confidencialidad absoluta sobre la pieza y su propietario</li>
       </ul>
       <p class="form__tel">También puede llamarnos: ${phoneLinks()}</p>
-      <p class="form__tel form__wa">O escribirnos por WhatsApp: ${waLinks()}</p>
+      <p class="form__tel form__wa">${waButtons()}</p>
     </div>
     <div class="form__frame">
       <div class="form__notice" role="note">
