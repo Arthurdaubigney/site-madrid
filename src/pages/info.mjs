@@ -1,5 +1,6 @@
 import { P, FAQ, crumb } from "./shared.mjs";
-import { SITE, LEGAL, PHONE_ZONES, PHONE_KEYS, phoneText, phoneHref, waHref } from "../config.mjs";
+import { SITE, LEGAL } from "../config.mjs";
+import { phoneLinks, waLinks } from "../components.mjs";
 import { allImages } from "../images.mjs";
 
 const creditRows = Object.entries(allImages()).filter(([, m]) => m.credit).map(([, m]) => `<li><a href="${m.credit.page}" rel="noopener">${m.alt}</a>. ${m.credit.by.replace(/</g, "&lt;")}, licencia ${m.credit.licence}.</li>`).join("");
@@ -87,8 +88,8 @@ export default [
     {
       t: "facts", h2: "Cómo contactar",
       items: [
-        { h3: "Por teléfono", p: `Llame a ${PHONE_KEYS.map((k) => `${PHONE_ZONES[k].label}: <a href="${phoneHref(PHONE_ZONES[k].number)}">${phoneText(PHONE_ZONES[k].number)}</a>`).join(" o a ")} y le atendemos. Cada línea atiende un territorio; si duda, llame a cualquiera de las dos.` },
-        { h3: "Por WhatsApp", p: `Escríbanos por WhatsApp a ${PHONE_KEYS.map((k) => `${PHONE_ZONES[k].label}: <a href="${waHref(PHONE_ZONES[k].number)}" rel="noopener">${phoneText(PHONE_ZONES[k].number)}</a>`).join(" o a ")} y adjunte unas fotografías de la pieza.` },
+        { h3: "Por teléfono", p: `Llame a ${phoneLinks()} y le atendemos. Cada línea atiende un territorio; si duda, llame a cualquiera de las dos.` },
+        { h3: "Por WhatsApp", p: `Escríbanos por WhatsApp a ${waLinks()} y adjunte unas fotografías de la pieza.` },
         { h3: "Con fotografías", p: "Use el formulario y adjunte unas fotografías nítidas de la pieza. Estudiamos su solicitud y, si nos interesa, le contactamos." },
         { h3: "En toda España", p: "Nos desplazamos a cualquier zona de España." },
       ],
