@@ -92,5 +92,8 @@ export const PHONE_KEYS = Object.keys(PHONE_ZONES);
 export const PHONES = PHONE_KEYS.map((k) => PHONE_ZONES[k].number);
 export const phoneText = (n) => `+34 ${n.slice(0, 3)} ${n.slice(3, 6)} ${n.slice(6)}`;
 export const phoneHref = (n) => `tel:+34${n}`;
+// WhatsApp: mismo número que el teléfono de cada territorio (enlace wa.me con un mensaje inicial).
+export const WA_TEXT = "Hola, quisiera solicitar la tasación de unas antigüedades.";
+export const waHref = (n) => `https://wa.me/34${n}?text=${encodeURIComponent(WA_TEXT)}`;
 
 export const CTA = "Solicitar tasación gratuita";

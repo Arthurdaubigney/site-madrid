@@ -559,3 +559,11 @@ a.card:hover{border-color:var(--gold)}
 @media (max-width:719px){.map{display:none}}
 .map__land{fill:rgba(212,175,104,.06);stroke:rgba(212,175,104,.55);stroke-width:1.4;stroke-linejoin:round;pointer-events:none}
 .map__svg{max-height:780px}
+
+/* ── WhatsApp ─────────────────────────────────────────── */
+.nav__wa{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;color:var(--accent);border:1px solid var(--line);border-radius:var(--r);transition:color var(--d-fast) var(--ease),border-color var(--d-fast) var(--ease)}
+.nav__wa:hover{color:var(--accent-hover);border-color:var(--accent)}
+@media (max-width:1023px){.nav__wa{display:none}}
+.hero__wa{margin-top:var(--s2)}
+@media (max-width:1023px){.actionbar{grid-template-columns:1fr 56px 1.5fr!important}.actionbar__wa{padding:0!important}}
+@media (min-width:1024px){.actionbar__wa{display:none}}

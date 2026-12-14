@@ -183,6 +183,7 @@
         a.href = p.href; a.setAttribute("aria-label", "Llamar al " + p.text);
         const t = a.querySelector("[data-t]"); if (t) t.textContent = p.text;
       });
+      $$("[data-wa-swap]").forEach((a) => { a.href = p.wa; });
       $$(".phones").forEach((w) => {
         $$("a[data-zone]", w).forEach((a) => { a.hidden = a.dataset.zone !== d.zone; const l = $(".ph-label", a); if (l) l.hidden = true; });
         $$("[data-sep]", w).forEach((s) => { s.hidden = true; });

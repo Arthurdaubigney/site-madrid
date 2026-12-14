@@ -1,5 +1,5 @@
-import { SITE, CTA, PHONE_ZONES, PHONE_KEYS, phoneText, phoneHref } from "./config.mjs";
-import { esc, header, footer, actionBar, cookieBanner, phoneLinks, setPagePhones, tallyForm, renderBlock, breadcrumbs, button, arrow } from "./components.mjs";
+import { SITE, CTA, PHONE_ZONES, PHONE_KEYS, phoneText, phoneHref, waHref } from "./config.mjs";
+import { esc, header, footer, actionBar, cookieBanner, phoneLinks, waLinks, setPagePhones, tallyForm, renderBlock, breadcrumbs, button, arrow } from "./components.mjs";
 import { pic, imageInfo, ratioStyle, fitFor, frameRatio } from "./images.mjs";
 
 const abs = (p) => `${SITE.url}${p}`;
@@ -65,7 +65,7 @@ function hero(page) {
       <h1>${h.h1.includes("<em>") ? h.h1 : h.h1.replace(/ en ([^<]+)$/, " en <em>$1</em>")}</h1>
       <p class="lead">${h.lead}</p>
       <p class="actions">${button(CTA, page.formHref)}${second}</p>
-      ${h.phone ? `<p class="hero__phone">Llámenos: ${phoneLinks()}</p>` : ""}
+      ${h.phone ? `<p class="hero__phone">Llámenos: ${phoneLinks()}</p><p class="hero__phone hero__wa">También por WhatsApp: ${waLinks()}</p>` : ""}
       ${facts}
     </div>
     <figure class="frame hero__media${frameRatio(h.img, 0.78, 1.3) < 1.05 ? " arch" : ""}" style="${ratioStyle(h.img, 0.78, 1.3)}">${pic(h.img, { sizes: "(min-width:1024px) 44vw, 100vw", eager: true, fit: fitFor(h.img, 0.78, 1.3) })}</figure>
@@ -114,7 +114,7 @@ ${page.bare ? "" : `<link rel="preload" as="image" media="(min-width:1024px)" hr
 <style>${css}</style>
 <script type="application/ld+json">${JSON.stringify(schemaGraph(page))}</script>
 </head>
-<body${page.thanks ? ' class="is-thanks"' : ""}${page.geo ? ` data-geo="/api/region/" data-phones='${JSON.stringify(Object.fromEntries(PHONE_KEYS.map((k) => [k, { text: phoneText(PHONE_ZONES[k].number), href: phoneHref(PHONE_ZONES[k].number) }])))}'` : ""}>
+<body${page.thanks ? ' class="is-thanks"' : ""}${page.geo ? ` data-geo="/api/region/" data-phones='${JSON.stringify(Object.fromEntries(PHONE_KEYS.map((k) => [k, { text: phoneText(PHONE_ZONES[k].number), href: phoneHref(PHONE_ZONES[k].number), wa: waHref(PHONE_ZONES[k].number) }])))}'` : ""}>
 ${header(page.path, page.formHref)}
 <main id="contenido">
 ${main}

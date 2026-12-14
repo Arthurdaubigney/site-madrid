@@ -1,4 +1,4 @@
-import { SITE, NAV, CTA, TALLY_FORM_ID, GOOGLE_ADS_ID, LEGAL, PHONE_ZONES, PHONE_KEYS, phoneText, phoneHref } from "./config.mjs";
+import { SITE, NAV, CTA, TALLY_FORM_ID, GOOGLE_ADS_ID, LEGAL, PHONE_ZONES, PHONE_KEYS, phoneText, phoneHref, waHref } from "./config.mjs";
 
 // Teléfonos de la página que se está generando (cada página de zona usa el de su territorio).
 let CUR = { keys: PHONE_KEYS, labels: {} };
@@ -25,10 +25,18 @@ export function textLink(label, href) {
 export function actionBar(formHref) {
   return `<nav class="actionbar" aria-label="Acciones rápidas">
   <a class="btn btn--secondary" href="${phoneHref(first())}" data-phone-swap>Llamar</a>
+  ${waButton("btn btn--secondary actionbar__wa")}
   <a class="btn btn--primary" href="${formHref}">Solicitar tasación</a>
 </nav>`;
 }
 
+const waIcon = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8.5c-.3 1.6.9 3.6 2.3 4.7 1.2 1 2.6 1.6 3.7 1.3l.8-1.2-1.9-1-.8.7c-.9-.3-1.9-1.3-2.2-2.2l.7-.8-1-1.9z" fill="currentColor"/></svg>`;
+/** Enlaces a WhatsApp (el mismo número que el teléfono de la zona de la página). */
+export const waLinks = () => {
+  const many = CUR.keys.length > 1;
+  return `<span class="phones wa">${CUR.keys.map((k) => { const n = PHONE_ZONES[k].number; const lab = CUR.labels[k] || PHONE_ZONES[k].label; return `<a data-zone="${k}" href="${waHref(n)}" rel="noopener" aria-label="Escribir por WhatsApp${many ? ` (${lab})` : ""} al ${phoneText(n)}">${many ? `<span class="ph-label">${lab}: </span>` : ""}${phoneText(n)}</a>`; }).join('<span data-sep aria-hidden="true"> · </span>')}</span>`;
+};
+export const waButton = (cls) => `<a class="${cls}" href="${waHref(first())}" rel="noopener" aria-label="Escribir por WhatsApp" data-wa-swap>${waIcon}</a>`;
 export const phoneLinks = (cls = "phones") => {
   const many = CUR.keys.length > 1;
   return `<span class="${cls}">${CUR.keys.map((k) => { const n = PHONE_ZONES[k].number; const lab = CUR.labels[k] || PHONE_ZONES[k].label; return `<a data-zone="${k}" href="${phoneHref(n)}" aria-label="Llamar${many ? ` (${lab})` : ""} al ${phoneText(n)}">${many ? `<span class="ph-label">${lab}: </span>` : ""}${phoneText(n)}</a>`; }).join('<span data-sep aria-hidden="true"> · </span>')}</span>`;
@@ -57,6 +65,7 @@ export function header(current, formHref) {
     <nav aria-label="Menú móvil"><ul>${sheet}<li><a href="/quienes-somos/">Quiénes somos</a></li><li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li><li><a href="/contacto/">Contacto</a></li></ul></nav>
     <a class="btn btn--primary" href="${formHref}">${esc(CTA)}</a>
     <p class="sheet__tel">Llámenos: ${phoneLinks()}</p>
+    <p class="sheet__tel">WhatsApp: ${waLinks()}</p>
   </div>
 </header>`;
 }
@@ -93,6 +102,7 @@ export function footer() {
         <p>Anticuarios en toda España. Tasación y compra de antigüedades y valoración de herencias, con discreción.</p>
         <p class="foot__place">Tasación y compra de antigüedades en toda España.</p>
         <p class="foot__tel">Teléfono: ${phoneLinks()}</p>
+        <p class="foot__tel">WhatsApp: ${waLinks()}</p>
       </div>
       <div class="foot__col"><h3>Servicios</h3><ul>
         <li><a href="/tasacion-antiguedades-madrid/">Tasación de antigüedades</a></li>
@@ -156,6 +166,7 @@ export function tallyForm({ title = "Solicite su <em>tasación gratuita</em>", l
         <li>Confidencialidad absoluta sobre la pieza y su propietario</li>
       </ul>
       <p class="form__tel">También puede llamarnos: ${phoneLinks()}</p>
+      <p class="form__tel form__wa">O escribirnos por WhatsApp: ${waLinks()}</p>
     </div>
     <div class="form__frame">
       <div class="form__notice" role="note">
@@ -262,6 +273,7 @@ const blocks = {
       <p class="thanks__note">${b.note}</p>
       <p class="actions">${button("Volver al inicio", "/", "primary")}${button("Qué compramos", "/compra-antiguedades-madrid/", "secondary", { arrowIcon: false })}</p>
       <p class="thanks__phone">¿Prefiere hablar con nosotros? Llámenos: ${phoneLinks()}</p>
+      <p class="thanks__phone">También por WhatsApp: ${waLinks()}</p>
     </div></div></section>`;
   },
 
