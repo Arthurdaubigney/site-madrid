@@ -34,14 +34,14 @@ const waIcon = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria
 /** Enlaces a WhatsApp (el mismo número que el teléfono de la zona de la página). */
 export const waLinks = () => {
   const many = CUR.keys.length > 1;
-  return `<span class="phones wa">${CUR.keys.map((k) => { const n = PHONE_ZONES[k].number; const lab = CUR.labels[k] || PHONE_ZONES[k].label; return `<a data-zone="${k}" href="${waHref(n)}" rel="noopener" aria-label="Escribir por WhatsApp${many ? ` (${lab})` : ""} al ${phoneText(n)}">${many ? `<span class="ph-label">${lab}: </span>` : ""}${phoneText(n)}</a>`; }).join('<span data-sep aria-hidden="true"> · </span>')}</span>`;
+  return `<span class="phones wa">${CUR.keys.map((k) => { const n = PHONE_ZONES[k].number; const lab = CUR.labels[k] || PHONE_ZONES[k].label; return `<a data-zone="${k}" href="${waHref(n)}" rel="noopener" aria-label="Contáctenos por WhatsApp${many ? ` (${lab})` : ""} al ${phoneText(n)}">${many ? `<span class="ph-label">${lab}: </span>` : ""}${phoneText(n)}</a>`; }).join('<span data-sep aria-hidden="true"> · </span>')}</span>`;
 };
-/** Botones «Escribir por WhatsApp»: abren el chat con un mensaje ya escrito. Con dos números, uno por territorio (el script deja el de la zona del visitante). */
+/** Botones «Contáctenos por WhatsApp»: abren el chat con un mensaje ya escrito. Con dos números, uno por territorio (el script deja el de la zona del visitante). */
 export const waButtons = () => {
   const many = CUR.keys.length > 1;
-  return `<span class="wa-btns">${CUR.keys.map((k) => { const n = PHONE_ZONES[k].number; const lab = CUR.labels[k] || PHONE_ZONES[k].label; return `<a class="btn btn--secondary btn--wa" data-zone="${k}" href="${waHref(n)}" rel="noopener" aria-label="Escribir por WhatsApp${many ? ` (${lab})` : ""} al ${phoneText(n)}">${waIcon}<span>Escribir por WhatsApp${many ? `<span class="ph-label"> · ${lab}</span>` : ""}</span></a>`; }).join("")}</span>`;
+  return `<span class="wa-btns">${CUR.keys.map((k) => { const n = PHONE_ZONES[k].number; const lab = CUR.labels[k] || PHONE_ZONES[k].label; return `<a class="btn btn--secondary btn--wa" data-zone="${k}" href="${waHref(n)}" rel="noopener" aria-label="Contáctenos por WhatsApp${many ? ` (${lab})` : ""} al ${phoneText(n)}">${waIcon}<span>Contáctenos por WhatsApp${many ? `<span class="ph-label"> · ${lab}</span>` : ""}</span></a>`; }).join("")}</span>`;
 };
-export const waButton = (cls) => `<a class="${cls}" href="${waHref(first())}" rel="noopener" aria-label="Escribir por WhatsApp" data-wa-swap>${waIcon}</a>`;
+export const waButton = (cls) => `<a class="${cls}" href="${waHref(first())}" rel="noopener" aria-label="Contáctenos por WhatsApp" data-wa-swap>${waIcon}</a>`;
 export const phoneLinks = (cls = "phones") => {
   const many = CUR.keys.length > 1;
   return `<span class="${cls}">${CUR.keys.map((k) => { const n = PHONE_ZONES[k].number; const lab = CUR.labels[k] || PHONE_ZONES[k].label; return `<a data-zone="${k}" href="${phoneHref(n)}" aria-label="Llamar${many ? ` (${lab})` : ""} al ${phoneText(n)}">${many ? `<span class="ph-label">${lab}: </span>` : ""}${phoneText(n)}</a>`; }).join('<span data-sep aria-hidden="true"> · </span>')}</span>`;
