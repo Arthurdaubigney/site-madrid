@@ -81,6 +81,18 @@
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
     document.head.appendChild(s);
   };
+  // Conversión de Google Ads en cada clic a WhatsApp (wa.me / api.whatsapp.com) o a un enlace tel:.
+  // Un solo escuchador delegado (cubre también los enlaces que cambia la geolocalización); no frena el clic.
+  // Solo se envía si el visitante aceptó las cookies de publicidad (la etiqueta ya está cargada).
+  document.addEventListener("click", (e) => {
+    if (!adsLoaded || !e.target.closest) return;
+    const a = e.target.closest("a[href]");
+    if (!a) return;
+    const h = a.getAttribute("href") || "";
+    if (/^tel:/i.test(h) || /^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(h)) {
+      gtag("event", "conversion", { send_to: "AW-18503417665/ayZmCJ7R7swdEMH-jvdE", transport_type: "beacon" });
+    }
+  });
   const banner = $("#cookies");
   const frames = $$("iframe[data-tally-src]");
   const gates = $$("[data-tally-gate]");
